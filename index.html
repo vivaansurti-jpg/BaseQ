@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Index studio</title>
+<meta name="claude:search" content="A no-scroll portfolio website for a small independent design studio, built as a real 3D room. Project photos line the back wall, side walls, ceiling and floor around a centred headline while the camera slowly drifts forward; clicking a photo dives into that project's own room with a slideshow, serif title, details and a thumbnail strip. Light, minimal and white, like a gallery building where every project is its own room. Photos are stock placeholders for now.">
+<script>try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&family=Bodoni+Moda:opsz,wght@6..96,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, confident studio; white air, tiny type, one big line.
+   IDEA: the portfolio is a building; every project is its own room.
+   PICTURE: a WebGL room of photos, calibrated to the reference frame, drifting slowly forward.
+   COLOUR and TYPE: white ground, black ink, each project tints its footer; Geist, Geist Mono, Bodoni Moda.
+   LAYOUT: no scroll; fixed nav, headline dead centre, project chrome pinned to the corners. */
+:root{color-scheme:light;--bg:#fff;--bgr:255,255,255;--ink:#111;--mute:#8d8d8d;--soft:#777;--line:#999;--panel:#fff;--rule:#e8e8e8;--tint:#fff;--tmix:100%}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c0c0d;--bgr:12,12,13;--ink:#ececea;--mute:#7c7c7a;--soft:#8a8a88;--line:#666;--panel:#151516;--rule:#2a2a2b;--tmix:42%}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);transition:background-color .6s ease,color .6s ease;font:12px/1.45 "Geist",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:1}
+.giant{position:fixed;left:0;top:0;width:100%;z-index:0;pointer-events:none;text-align:center;white-space:nowrap;font:400 100px/1 "Bodoni Moda",serif;text-transform:uppercase;letter-spacing:var(--ls,-.01em);color:var(--ink);opacity:0;transition:opacity .7s ease,letter-spacing .8s ease,filter .6s ease;will-change:transform}
+.proj .giant{opacity:.1}:root[data-theme=dark] .proj .giant{opacity:.17}
+.giant.out{opacity:0!important;letter-spacing:calc(var(--ls,0px) + .14em);filter:blur(5px)}
+.edge{position:fixed;inset:0;pointer-events:none;z-index:4;background:
+ linear-gradient(to bottom,var(--bg) 0,rgba(var(--bgr),.7) 2.5%,rgba(var(--bgr),0) 7.5%),
+ linear-gradient(to left,rgba(var(--bgr),.75) 0,rgba(var(--bgr),0) 3.5%),
+ linear-gradient(to right,rgba(var(--bgr),.45) 0,rgba(var(--bgr),0) 2.5%),
+ linear-gradient(to top,rgba(var(--bgr),.5) 0,rgba(var(--bgr),0) 3%)}
+.white{position:fixed;inset:0;z-index:6;background:var(--bg);opacity:0;pointer-events:none}
+</style>
+<div class="giant" id="giant" aria-hidden="true"></div>
+<canvas id="gl"></canvas>
+<div class="edge"></div>
+<div class="white" id="white"></div>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:8px 12px;pointer-events:none}
+.nav>*{pointer-events:auto}
+.mark{width:19px;height:19px;display:block}
+.logo{grid-column:2;display:flex;align-items:center;gap:7px;color:var(--ink);text-decoration:none;font-size:11px}
+.logo i{display:block;width:20px;height:7px;border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line);position:relative}
+.logo i::after{content:"";position:absolute;inset:1.3px 0 auto;border-top:1.5px solid var(--line)}
+.links{grid-column:3;justify-self:end;display:flex;align-items:center;gap:17px;font-size:9px;font-weight:500;letter-spacing:.03em}
+.links a{color:var(--ink);text-decoration:none}
+.theme{font:500 9px/1 "Geist Mono",monospace;letter-spacing:.04em;color:var(--ink);display:flex;align-items:center;gap:7px;padding:6px 0}
+.track{position:relative;width:26px;height:14px;border:1px solid var(--ink);border-radius:8px;transition:background .3s}
+.knob{position:absolute;top:2px;left:2px;width:8px;height:8px;border-radius:50%;background:var(--ink);transition:transform .35s cubic-bezier(.65,0,.35,1)}
+:root[data-theme=dark] .knob{transform:translateX(12px)}.links a:hover{opacity:.55}
+.links .cta{background:var(--ink);color:var(--bg);padding:7px 10px;display:flex;gap:6px;align-items:center}
+.back{position:fixed;left:12px;top:42px;z-index:30;font-size:9px;letter-spacing:.08em;display:flex;gap:6px;align-items:center;opacity:0;pointer-events:none;transition:opacity .4s}
+.proj .back{opacity:1;pointer-events:auto}
+</style>
+<nav class="nav">
+  <button id="home" aria-label="Home"><svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M12 1.5c.7 5.6 4.9 9.8 10.5 10.5-5.6.7-9.8 4.9-10.5 10.5-.7-5.6-4.9-9.8-10.5-10.5C7.1 11.3 11.3 7.1 12 1.5z"/><path d="M12 6.5v11M6.5 12h11" stroke-width=".7"/></svg></button>
+  <a class="logo" href="#" id="logo"><i></i>Index</a>
+  <div class="links">
+    <button class="theme" id="themeBtn" role="switch" aria-checked="false" aria-label="Dark mode"><span class="tlab" id="tlab">LIGHT</span><span class="track"><span class="knob"></span></span></button>
+    <a href="mailto:hello@example.com" title="hello@example.com">EMAIL</a>
+    <a href="https://instagram.com" target="_blank" rel="noopener">IG</a>
+    <a class="cta" href="#" id="bookBtn">BOOK A CALL <span aria-hidden="true">↗</span></a>
+  </div>
+</nav>
+<button class="back" id="back">← BACK</button>
+
+<style>
+.ov{position:fixed;inset:0;z-index:20;pointer-events:none;transition:opacity .5s ease}
+.hidden{opacity:0!important}
+.hero-t{display:grid;place-items:center;text-align:center;padding:0 24px}
+.hero-t>div{transform:translateY(-1.6vh)}
+.eyebrow{font-size:7.5px;letter-spacing:.17em;color:var(--soft);margin:0 0 15px}
+.hero-t h1{margin:0;font-weight:400;font-size:clamp(23px,3vw,45px);line-height:.92;letter-spacing:-.045em}
+.p button{pointer-events:auto}
+.arrow{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;font-size:13px}
+.cap{position:absolute;width:min(230px,30vw);font-size:10px;line-height:1.5;transition:opacity .35s}
+.cap b{display:block;font-weight:400;font-size:9px;margin-bottom:4px}
+.title{position:absolute;left:10px;bottom:11.5%;transition:opacity .45s,letter-spacing .7s,filter .45s}
+.title h2{margin:0;font:400 clamp(30px,4.15vw,64px)/.9 "Bodoni Moda",serif;text-transform:uppercase;letter-spacing:-.01em}
+.title p{margin:7px 0 0;color:var(--mute);font-size:9px}
+.title.ghost{opacity:.12;letter-spacing:.12em;filter:blur(2px)}
+.meta{position:absolute;right:16px;top:79%;width:min(230px,34vw);font-size:10px;transition:opacity .35s}
+.meta .n{font-size:9px;margin-bottom:6px}
+.meta dl{display:grid;grid-template-columns:repeat(3,auto);gap:2px 16px;margin:10px 0 0;font-size:9px}
+.meta dt{color:var(--mute)}.meta dd{margin:0;grid-row:2}
+.strip{position:absolute;left:50%;bottom:4.6%;transform:translateX(-50%);display:flex;gap:3px}
+.thumb{width:clamp(30px,4.1vw,58px);aspect-ratio:2/1;position:relative;background-size:cover;background-position:center;opacity:.85}
+.thumb:hover,.thumb.on{opacity:1}
+.thumb.on{outline:1.5px solid var(--ink);outline-offset:1px}
+.thumb span{position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:8px;letter-spacing:.06em;padding:3px 5px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
+.thumb:hover span,.thumb:focus-visible span{opacity:1}
+.strip:not(:hover) .thumb.on span{opacity:1}
+.foot{position:absolute;inset:auto 0 0;height:6.5%;display:flex;align-items:flex-end;justify-content:center;gap:28px;padding-bottom:6px;font-size:9px;background:linear-gradient(to top,color-mix(in srgb,var(--tint) var(--tmix),var(--bg)),rgba(var(--bgr),0));transition:background .6s}
+.foot button{display:flex;gap:6px;align-items:baseline}
+.fade{transition:opacity .35s}
+@media(max-width:700px){.cap,.meta{display:none}}
+</style>
+<div class="ov hero-t hidden" id="homeOv">
+  <div><p class="eyebrow">INDEPENDENT DESIGN STUDIO</p><h1>A small design studio<br>for ambitious ideas.</h1></div>
+</div>
+
+<style>
+.rebus{position:fixed;inset:0;z-index:25;display:grid;place-items:center;text-align:center;padding:0 6vw;pointer-events:none}
+.rebus p{margin:0;font:400 clamp(30px,4.6vw,68px)/1.1 "Geist",sans-serif;letter-spacing:-.045em;max-width:15em}
+.rebus .it{display:inline-block;opacity:0;transform:translateY(.35em);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1),filter .7s ease}
+.rebus.in .it{opacity:1;transform:none}
+.rebus svg{width:.8em;height:.8em;vertical-align:-.06em;margin:0 .06em;overflow:visible}
+.rebus svg path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s cubic-bezier(.65,0,.35,1)}
+.rebus.in svg path{stroke-dashoffset:0}
+.rebus .it.gone{opacity:0;transform:translateY(-.5em);filter:blur(5px)}
+.rebus .fly{position:fixed;margin:0;transition:transform 1.15s cubic-bezier(.65,0,.35,1),opacity .35s ease .9s}
+.skip{position:fixed;right:14px;bottom:12px;z-index:31;font:500 9px/1 "Geist Mono",monospace;letter-spacing:.06em;color:var(--mute);padding:8px 4px;transition:opacity .4s}
+.skip:hover{color:var(--ink)}
+.intro .nav,.intro .back{opacity:0;transition:opacity .8s}
+.nav{transition:opacity .8s}
+</style>
+<div class="rebus" id="rebus" aria-label="Vivaan designs and builds little things for the world wide web"><p id="rebusP" aria-hidden="true"></p></div>
+<button class="skip hidden" id="skip">SKIP INTRO →</button>
+<div class="ov p hidden" id="projOv">
+  <button class="arrow" id="prev" aria-label="Previous image">←</button>
+  <button class="arrow" id="next" aria-label="Next image">→</button>
+  <div class="cap" id="cap"><b class="mono" id="capN"></b><span id="capT"></span></div>
+  <div class="title" id="title"><h2 id="pName"></h2><p id="pSub"></p></div>
+  <div class="meta" id="meta"><div class="n mono" id="mN"></div><div id="mD"></div>
+    <dl><dt>Year</dt><dt>Discipline</dt><dt>Craft</dt><dd id="mY"></dd><dd id="mDi"></dd><dd id="mC"></dd></dl></div>
+  <div class="strip" id="strip"></div>
+  <div class="foot"><button id="fPb"><span class="mono">◁ PREV</span><b id="fP" style="font-weight:500"></b></button><button id="fNb"><span class="mono">NEXT</span><b id="fN" style="font-weight:500"></b></button></div>
+</div>
+<!-- Stock placeholder photos: Unsplash via Lorem Picsum (picsum.photos). Project text is placeholder. -->
+
+<style>
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(var(--bgr),.75);backdrop-filter:blur(6px)}
+.modal.on{display:grid}
+.box{background:var(--panel);border:1px solid var(--rule);padding:28px;width:min(360px,90vw)}
+.box h3{margin:0 0 6px;font-weight:400;font-size:24px;letter-spacing:-.03em}
+.box p{margin:0 0 18px;color:var(--mute);font-size:13px}
+.box button{font-size:11px;letter-spacing:.04em;background:var(--ink);color:var(--bg);padding:11px 14px}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="box"><h3 id="mt">Book a call</h3><p>Booking link goes here. For now, email hello@example.com.</p><button id="close">Close</button></div>
+</div>
+
+
+<style>
+@media (pointer:fine){html.reticle,html.reticle *{cursor:none!important}}
+.tr{position:fixed;inset:0;z-index:70;pointer-events:none;mix-blend-mode:difference;opacity:0;transition:opacity .25s}
+.tr.on{opacity:1}
+.tr i{position:absolute;background:#fff;opacity:.55;will-change:transform}
+.tr .v{top:0;bottom:0;width:1px;left:0}.tr .h{left:0;right:0;height:1px;top:0}
+.tr b{position:absolute;left:0;top:0;font:400 10px/1 "Geist Mono",monospace;color:#fff;white-space:nowrap;letter-spacing:.04em;opacity:0;transition:opacity .2s}
+.tr u{position:absolute;left:-1.5px;top:-1.5px;width:3px;height:3px;background:#fff}
+.tr em{position:absolute;left:0;top:0;width:14px;height:14px;opacity:0}
+.tr s{position:absolute;width:6px;height:6px;border:1.5px solid #fff}
+.tr s:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.tr s:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.tr s:nth-child(3){right:0;bottom:0;border-left:0;border-top:0}.tr s:nth-child(4){left:0;bottom:0;border-right:0;border-top:0}
+@media (pointer:coarse){.tr{display:none}}
+</style>
+<div class="tr" id="tr"><i class="v"></i><i class="v"></i><i class="h"></i><i class="h"></i><b id="trX"></b><u id="trD"></u><em id="trB"><s></s><s></s><s></s><s></s></em></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ---------- Content (placeholders) ----------
+const LBL=['Key visual','Logo','Film','Detail'];
+const P=[
+ {n:'Pebble',c:'#f4a6c6',s:[360,21,889,1080],d:'Website',y:'2025',cr:'Identity, Character, Web',t:'Placeholder: a friendly insurer and its site, with a mascot to match.'},
+ {n:'Orchard',c:'#e4df5a',s:[532,1025,237,659],d:'Branding',y:'2025',cr:'Identity, Packaging',t:'Placeholder: a curious, playful identity for a pet products maker.'},
+ {n:'Tidewater',c:'#7d9bd6',s:[1068,1031,948,881],d:'Branding',y:'2024',cr:'Identity, Luggage',t:'Placeholder: a travel goods brand built around a single blue.'},
+ {n:'Fern',c:'#c8dccb',s:[935,225,312,431],d:'Packaging',y:'2024',cr:'Packaging, Print',t:'Placeholder: a tea and wellness range with a calm, green system.'},
+ {n:'Kiln',c:'#e0a57c',s:[1059,26,30,1060],d:'Editorial',y:'2024',cr:'Book, Typography',t:'Placeholder: a book on ceramics and the people who fire them.'},
+ {n:'Slate',c:'#a9adb4',s:[669,1005,64,338],d:'Apparel',y:'2023',cr:'Art direction, Photo',t:'Placeholder: a small clothing label and its first lookbook.'},
+ {n:'Halo',c:'#c7b6e6',s:[823,453,452,158],d:'Website',y:'2023',cr:'Web, Motion',t:'Placeholder: a music venue that lives mostly online.'}
+];
+const owner={360:0,24:0,20:1,532:1,1068:2,948:2,677:2,1031:2,972:2,908:2,935:3,326:3,886:3,1059:4,405:4,64:4,911:4,669:5,1005:5,1082:5,1062:5,823:6,799:6,48:6,163:6,1058:4,1072:2,1063:5,1011:3};
+// Home layout traced from the reference frame (1179×717). Quads TL,TR,BR,BL. Wall: b back, l/r sides, c ceiling, f floor.
+const R=(x0,y0,x1,y1)=>[x0,y0,x1,y0,x1,y1,x0,y1];
+const HOME=[
+ ['c',1058,[163,0,237,0,276,42,205,42]],['c',886,[550,0,625,0,625,42,552,42]],
+ ['c',948,[662,0,727,0,700,43,636,43]],['c',677,[760,0,819,0,790,43,726,43]],
+ ['c',1031,[850,0,917,0,880,44,811,44]],['c',972,[945,0,1015,0,965,45,894,45]],
+ ['c',677,[1065,4,1142,4,1060,46,981,46]],['c',908,[1150,8,1179,8,1179,31,1143,31]],
+ ['f',1072,[180,678,280,678,262,717,149,717]],['f',1063,[352,688,452,688,446,717,344,717]],
+ ['f',799,[460,671,731,671,731,717,445,717]],['f',1011,[822,671,955,671,992,717,850,717]],
+ ['l',48,[0,112,24,124,24,212,0,205]],['l',163,[0,214,24,219,24,305,0,302]],['l',1062,[0,409,26,416,26,574,0,587]],
+ ['r',948,[1142,128,1179,118,1179,208,1142,214]],['r',669,[1145,316,1179,310,1179,407,1145,400]],['r',1082,[1146,584,1179,592,1179,690,1146,672]],
+ ['b',20,R(112,62,199,110)],['b',405,R(200,78,286,186)],['b',911,R(112,151,198,204)],['b',24,R(26,169,112,276)],
+ ['b',360,R(206,223,278,312)],['b',1059,R(292,43,452,132)],['b',64,R(292,132,452,222)],
+ ['b',669,R(551,44,623,133)],['b',823,R(723,44,795,133)],['b',326,R(885,170,972,280)],
+ ['b',405,R(1063,135,1134,224)],['b',405,R(1063,224,1134,314)],
+ ['b',1068,R(292,493,452,673)],['b',935,R(463,493,540,582)],['b',532,R(464,582,624,670)],
+ ['b',1005,R(722,492,795,581)],['b',669,R(893,492,965,581)],['b',935,R(976,492,1052,581)],
+ ['b',823,R(1062,492,1134,581)],['b',360,R(1062,581,1134,670)]
+];
+// ---------- Three.js setup ----------
+const RW=1179,RH=717,RA=RW/RH,V0=55,Z=10,TAN0=Math.tan(V0*Math.PI/360);
+const canvas=$('gl');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setClearColor(0xffffff,0);renderer.outputEncoding=THREE.sRGBEncoding;
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(V0,RA,.05,100);
+const homeG=new THREE.Group(),projG=new THREE.Group();scene.add(homeG,projG);
+// Rays through reference pixels (camera at origin, looking down -z).
+const ray=(sx,sy)=>new THREE.Vector3((sx/RW*2-1)*TAN0*RA,(1-sy/RH*2)*TAN0,-1);
+const xL=ray(24,0).x*Z,xR=ray(1144,0).x*Z,yT=ray(0,44).y*Z,yB=ray(0,672).y*Z;
+const imgs={};
+function img(src){if(!imgs[src]){const im=new Image();im.src=src;imgs[src]={im,wait:[]};im.onload=()=>imgs[src].wait.forEach(f=>f())}return imgs[src]}
+function texFor(src,pa){const r=img(src),t=new THREE.Texture(r.im);t.encoding=THREE.sRGBEncoding;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;
+  const fit=()=>{const ia=r.im.naturalWidth/r.im.naturalHeight;
+    if(pa>ia){t.repeat.set(1,ia/pa);t.offset.set(0,(1-ia/pa)/2)}else{t.repeat.set(pa/ia,1);t.offset.set((1-pa/ia)/2,0)}t.needsUpdate=true};
+  if(r.im.complete&&r.im.naturalWidth)fit();else r.wait.push(fit);return t}
+function card(src,w,h){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:texFor(src,w/h),transparent:true,opacity:1,depthWrite:true}));return m}
+// Walls are groups hinged where they meet the back wall, so they can fan open.
+const walls={b:new THREE.Group(),l:new THREE.Group(),r:new THREE.Group(),c:new THREE.Group(),f:new THREE.Group()};
+walls.l.position.set(xL,0,-Z);walls.r.position.set(xR,0,-Z);walls.c.position.set(0,yT,-Z);walls.f.position.set(0,yB,-Z);
+Object.values(walls).forEach(g=>homeG.add(g));
+const homeCards=[];
+for(const [k,id,q] of HOME){
+  const pts=[0,1,2,3].map(i=>{const d=ray(q[2*i],q[2*i+1]);let t;
+    if(k==='b')t=Z;else if(k==='l')t=xL/d.x;else if(k==='r')t=xR/d.x;else if(k==='c')t=yT/d.y;else t=yB/d.y;
+    if(!(t>0)||t>Z)t=Z;const p=d.multiplyScalar(t);
+    if(k==='l')p.x=xL;if(k==='r')p.x=xR;if(k==='c')p.y=yT;if(k==='f')p.y=yB;return p});
+  const mn=new THREE.Vector3(Infinity,Infinity,Infinity),mx=new THREE.Vector3(-Infinity,-Infinity,-Infinity);pts.forEach(p=>{mn.min(p);mx.max(p)});
+  let m,src='img/'+id+'.jpg';
+  if(k==='b'){m=card(src,mx.x-mn.x,mx.y-mn.y);m.position.set((mn.x+mx.x)/2,(mn.y+mx.y)/2,-Z+.002)}
+  else if(k==='l'||k==='r'){m=card(src,mx.z-mn.z,mx.y-mn.y);m.rotation.y=k==='l'?Math.PI/2:-Math.PI/2;m.position.set(0,(mn.y+mx.y)/2,(mn.z+mx.z)/2+Z)}
+  else{m=card(src,mx.x-mn.x,mx.z-mn.z);m.rotation.x=k==='c'?Math.PI/2:-Math.PI/2;m.position.set((mn.x+mx.x)/2,0,(mn.z+mx.z)/2+Z)}
+  m.userData={pi:owner[id]??0,k,base:m.position.clone()};walls[k].add(m);homeCards.push(m)}
+// ---------- Project room ----------
+const heroA=card('img/s360.jpg',1,1),heroB=card('img/s360.jpg',1,1);projG.add(heroA,heroB);
+const FLOAT=[[-5.6,2.5,-8.6,0,.25,1.5,.85],[-5.4,-.9,-7.6,0,.45,1,1.35],[5.6,2.7,-9.4,0,-.1,.9,.55],[6.3,1.2,-7.2,0,-.55,1.4,.95],[6.1,-1.7,-6.6,0,-.7,1.2,1.8],[4.3,-3.9,-7.6,-1.1,0,1.3,.8],[-1.8,3.5,-8.2,.95,0,1.9,.8]];
+const floats=FLOAT.map(()=>{const m=card('img/s360.jpg',1,1);projG.add(m);return m});
+projG.visible=false;
+// ---------- Layout ----------
+let heroCY=0,W=1,H=1,V=V0,tanV=TAN0,heroW=1,heroH=1,heroY=0;
+function resize(){W=innerWidth;H=innerHeight;renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(W,H,false);
+  const a=W/H;tanV=a>=RA?TAN0*RA/a:TAN0;V=Math.atan(tanV)*360/Math.PI;cam.fov=V;cam.aspect=a;cam.updateProjectionMatrix();
+  const hw=Z*tanV*a,hh=Z*tanV;heroW=.54*2*hw;heroH=heroW*9/16;const topF=.18;heroY=hh-(topF*2*hh)-heroH/2;
+  const fr=heroH/(2*hh);heroCY=(topF+fr/2)*H;fitGiant();
+  const px=(f,t)=>{const s=$(f).style;Object.assign(s,t)};
+  px('prev',{left:(23-2.3)+'%',top:(topF+fr/2)*100+'%'});px('next',{left:(77+2.3)+'%',top:(topF+fr/2)*100+'%'});
+  px('cap',{left:'23%',top:(topF+fr)*100+1.4+'%'});
+  [heroA,heroB].forEach(m=>{m.geometry.dispose();m.geometry=new THREE.PlaneGeometry(heroW,heroH);refit(m)});
+  FLOAT.forEach((f,i)=>{const m=floats[i];m.geometry.dispose();m.geometry=new THREE.PlaneGeometry(f[5],f[6])})}
+function fitGiant(){const g=$('giant'),sp=g.firstChild;if(!sp||!sp.textContent)return;
+  const fs=H*.9;g.style.fontSize=fs+'px';g.style.lineHeight='1';g.style.setProperty('--ls','-.01em');
+  const w=sp.offsetWidth,n=sp.textContent.length;if(w<W*.96&&n>1)g.style.setProperty('--ls',((W*.98-w)/n).toFixed(1)+'px');
+  g.style.top=(heroCY-fs*.5)+'px'}
+document.fonts&&document.fonts.load('400 100px "Bodoni Moda"').then(()=>fitGiant(),()=>{});document.fonts&&document.fonts.ready.then(()=>fitGiant());
+function refit(m){const t=m.material.map,src=t.image&&t.image.src;if(src){m.material.map=texFor(src,heroW/heroH);t.dispose()}}
+function setTex(m,src,pa){const old=m.material.map;m.material.map=texFor(src,pa);old&&old.dispose()}
+// ---------- Tiny tween engine ----------
+const tw=[];const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,out=t=>1-Math.pow(1-t,3);
+function anim(dur,fn,delay=0,e=ease){if(still){dur=Math.min(dur,120);delay=0}return new Promise(res=>tw.push({t0:performance.now()+delay,dur,fn,e,res}))}
+const wait=ms=>new Promise(r=>setTimeout(r,still?0:ms));
+const lerp=(a,b,t)=>a+(b-a)*t;
+// ---------- State ----------
+let mode='intro',cur=-1,slide=0,busy=true,drift=0,driftOn=false;
+const look=new THREE.Vector3(0,0,-Z),rig=new THREE.Vector3();
+let mx=0,my=0,ox=0,oy=0;
+addEventListener('pointermove',e=>{mx=e.clientX/W-.5;my=e.clientY/H-.5;hover(e)});
+// Intro: walls fan in, back wall fades up, headline arrives.
+async function intro(){
+  walls.l.rotation.y=-.42;walls.r.rotation.y=.42;walls.c.rotation.x=-.35;walls.f.rotation.x=.35;
+  homeCards.forEach(m=>m.material.opacity=0);
+  anim(500,t=>homeCards.forEach(m=>m.material.opacity=t),0,out);
+  await anim(1500,t=>{const k=1-t;walls.l.rotation.y=-.42*k;walls.r.rotation.y=.42*k;walls.c.rotation.x=-.35*k;walls.f.rotation.x=.35*k},150);
+  $('homeOv').classList.remove('hidden');driftOn=true;busy=false;mode='home'}
+// Hover + click on the room
+const rc=new THREE.Raycaster(),v2=new THREE.Vector2();
+function pick(e){v2.set(e.clientX/W*2-1,-(e.clientY/H)*2+1);rc.setFromCamera(v2,cam);const h=rc.intersectObjects(homeCards,false);return h[0]&&h[0].object}
+let hoverMesh=null,px=-99,py=-99,inside=false;
+function hover(e){px=e.clientX;py=e.clientY;inside=true;away=false;lastMove=performance.now();hoverMesh=(mode==='home'&&!busy&&e.target===canvas)?pick(e):null}
+canvas.addEventListener('click',e=>{if(mode==='home'&&!busy){const m=pick(e);if(m)dive(m)}});
+// Home -> project: the camera dives toward the clicked photo, the page whites out, the project arrives.
+async function dive(m){busy=true;driftOn=false;$('homeOv').classList.add('hidden');hoverMesh=null;
+  const tgt=new THREE.Vector3();m.getWorldPosition(tgt);const n=new THREE.Vector3(0,0,1).applyQuaternion(m.getWorldQuaternion(new THREE.Quaternion()));
+  const from=rig.clone(),fl=look.clone(),to=tgt.clone().add(n.multiplyScalar(1.6));
+  await anim(950,t=>{rig.lerpVectors(from,to,t);look.lerpVectors(fl,tgt,t);$('white').style.opacity=Math.max(0,(t-.55)/.45)});
+  openProject(m.userData.pi,true)}
+function showProject(i){cur=i;slide=0;const p=P[i],n=P.length;
+  document.documentElement.style.setProperty('--tint',p.c);
+  $('pName').textContent=p.n;$('pSub').textContent=p.d+' — '+p.y;$('giant').innerHTML='<span></span>';$('giant').firstChild.textContent=p.n;fitGiant();
+  $('mD').textContent=p.t;$('mY').textContent=p.y;$('mDi').textContent=p.d;$('mC').textContent=p.cr;
+  $('fP').textContent=P[(i-1+n)%n].n;$('fN').textContent=P[(i+1)%n].n;
+  $('strip').innerHTML=P.map((q,k)=>'<button class="thumb'+(k===i?' on':'')+'" data-i="'+k+'" style="background-image:url(img/s'+q.s[0]+'.jpg)" aria-label="'+q.n+'"><span>'+q.n.toUpperCase()+'</span></button>').join('');
+  slideText();try{history.replaceState(null,'',location.pathname+'#'+p.n.toLowerCase())}catch(e){}}
+function slideText(){const p=P[cur];$('capN').textContent='('+String(slide+1).padStart(2,'0')+') '+LBL[slide];
+  $('capT').textContent='Placeholder caption: a line or two about this image and the thinking behind it.';
+  $('mN').textContent=String(slide+1).padStart(2,'0')+' / '+String(p.s.length).padStart(2,'0')+'    '+LBL[slide]}
+let floatsOn=false;
+function placeFloats(t,dir=1){FLOAT.forEach((f,i)=>{const m=floats[i],k=1-t;
+  m.position.set(f[0]*(1+.35*k)*dir,f[1]*(1+.2*k),f[2]+2.5*k);m.rotation.set(f[3],f[4]+.4*k*dir,0);m.material.opacity=t})}
+function floatsArrive(){const p=P[cur],pool=p.s.concat(HOME.map(h=>h[1]).filter(x=>owner[x]===cur));
+  FLOAT.forEach((f,i)=>setTex(floats[i],(i<3?'img/s'+p.s[(i+1)%p.s.length]:'img/'+pool[(i*3)%pool.length])+'.jpg',f[5]/f[6]));
+  floatsOn=true;return anim(1100,t=>placeFloats(t),120,out)}
+function floatsLeave(){if(!floatsOn)return;floatsOn=false;return anim(700,t=>placeFloats(1-t),0)}
+function heroAt(m,x,z,ry,o){m.position.set(x,heroY,z);m.rotation.set(0,ry,0);m.material.opacity=o}
+async function openProject(i,fromHome){
+  mode='proj';homeG.visible=false;projG.visible=true;document.body.classList.add('proj');
+  rig.set(0,0,0);look.set(0,0,-Z);showProject(i);
+  front=heroA;backH=heroB;setTex(heroA,'img/s'+P[i].s[0]+'.jpg',heroW/heroH);heroAt(heroB,0,-Z,0,0);
+  anim(700,t=>$('white').style.opacity=1-t,100);
+  floatsArrive();
+  await anim(1000,t=>heroAt(heroA,heroW*.7*(1-t),-Z-3*(1-t),-.55*(1-t),t),100,out);
+  $('projOv').classList.remove('hidden');busy=false}
+// In-project slideshow: the image slides out, the next slides in.
+let front=heroA,backH=heroB;
+async function go(d){if(busy||mode!=='proj')return;busy=true;const p=P[cur];
+  slide=(slide+d+p.s.length)%p.s.length;floatsLeave();
+  setTex(backH,'img/s'+p.s[slide]+'.jpg',heroW/heroH);const a=front,b=backH;
+  $('cap').classList.add('hidden');
+  await anim(750,t=>{heroAt(a,-d*heroW*1.15*t,-Z-1.2*Math.sin(t*Math.PI),d*.35*t,1-t);heroAt(b,d*heroW*1.15*(1-t),-Z-1.2*Math.sin(t*Math.PI),-d*.35*(1-t),t)});
+  front=b;backH=a;slideText();$('cap').classList.remove('hidden');busy=false}
+// Project -> project: hero tilts and flies off, page whitens with a ghost title, next arrives among floating cards.
+async function switchTo(i){if(busy||i===cur)return;busy=true;const d=1;
+  document.documentElement.style.setProperty('--tint',P[i].c);
+  [...$('strip').children].forEach((b,k)=>b.classList.toggle('on',k===i));
+  $('title').classList.add('ghost');$('giant').classList.add('out');$('cap').classList.add('hidden');$('meta').classList.add('hidden');
+  floatsLeave();const a=front;
+  await anim(800,t=>heroAt(a,-heroW*.9*t,-Z+4.5*t,.75*t,1-t*t));
+  showProject(i);setTex(backH,'img/s'+P[i].s[0]+'.jpg',heroW/heroH);const b=backH;
+  floatsArrive();$('title').classList.remove('ghost');$('giant').classList.remove('out');
+  await anim(1000,t=>heroAt(b,heroW*.8*(1-t),-Z-2.5*(1-t),-.6*(1-t),t),50,out);
+  front=b;backH=a;$('cap').classList.remove('hidden');$('meta').classList.remove('hidden');busy=false}
+// Project -> home: the project fades back into the wall while the camera pulls out into the room.
+async function goHome(){if(busy||mode!=='proj')return;busy=true;$('projOv').classList.add('hidden');document.body.classList.remove('proj');
+  floatsLeave();try{history.replaceState(null,'',location.pathname)}catch(e){}
+  homeG.visible=true;homeCards.forEach(c=>c.material.opacity=0);look.set(0,0,-Z);const rz=rig.z;
+  const a=front,ah=a.material.opacity;mode='home';cur=-1;
+  walls.l.rotation.y=-.2;walls.r.rotation.y=.2;walls.c.rotation.x=-.16;walls.f.rotation.x=.16;
+  await anim(1300,t=>{rig.z=lerp(rz,0,t);const k=1-t;walls.l.rotation.y=-.2*k;walls.r.rotation.y=.2*k;walls.c.rotation.x=-.16*k;walls.f.rotation.x=.16*k;heroAt(a,0,-Z-2.5*t,0,ah*(1-Math.min(1,t*1.8)));homeCards.forEach(c=>c.material.opacity=Math.min(1,t*1.4))},0,out);
+  projG.visible=false;drift=0;driftOn=true;$('homeOv').classList.remove('hidden');busy=false}
+// ---------- Controls ----------
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+$('back').onclick=goHome;$('home').onclick=goHome;$('logo').onclick=e=>{e.preventDefault();goHome()};
+$('strip').onclick=e=>{const b=e.target.closest('.thumb');if(b)switchTo(+b.dataset.i)};
+$('fPb').onclick=()=>switchTo((cur-1+P.length)%P.length);$('fNb').onclick=()=>switchTo((cur+1)%P.length);
+const modal=$('modal');
+$('bookBtn').onclick=e=>{e.preventDefault();modal.classList.add('on')};
+$('close').onclick=()=>modal.classList.remove('on');
+modal.onclick=e=>{if(e.target===modal)modal.classList.remove('on')};
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(modal.classList.contains('on'))modal.classList.remove('on');else goHome()}
+  if(mode==='proj'&&e.key==='ArrowRight')go(1);if(mode==='proj'&&e.key==='ArrowLeft')go(-1)});
+addEventListener('resize',resize);
+// ---------- Tracking frame: four lines box the cursor, then close onto what it hovers ----------
+const fine=matchMedia('(pointer:fine)').matches;if(fine)document.documentElement.classList.add('reticle');
+const trEl=$('tr'),trL=trEl.querySelectorAll('i'),trX=$('trX'),trD=$('trD'),trB=$('trB'),pv=new THREE.Vector3();
+const fr={x:0,y:0,w:14,h:14,a:0,u:0},bk={x:0,y:0,w:14,h:14};let frInit=false;
+let away=false,awayT=0,lastMove=performance.now();const leave=()=>{inside=false;if(!away)awayT=performance.now();away=true;mx=0;my=0};
+addEventListener('pointerleave',leave);document.addEventListener('mouseleave',leave);addEventListener('blur',leave);
+document.addEventListener('mouseenter',()=>away=false);addEventListener('pointerdown',()=>away=false);
+function meshBox(m){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const a=m.geometry.attributes.position;
+  for(let i=0;i<4;i++){pv.fromBufferAttribute(a,i);m.localToWorld(pv);pv.project(cam);if(pv.z>1)return null;
+    const sx=(pv.x+1)/2*W,sy=(1-pv.y)/2*H;x0=Math.min(x0,sx);y0=Math.min(y0,sy);x1=Math.max(x1,sx);y1=Math.max(y1,sy)}
+  return{x0,y0,x1,y1}}
+const pad4=n=>String(Math.max(0,Math.round(n))).padStart(4,'0');
+function reticle(){if(!fine)return;
+  const ghost=idleOn&&spot;trEl.classList.toggle('on',inside||!!ghost);trD.style.opacity=ghost?0:1;if(!inside&&!ghost)return;
+  if(!frInit){fr.x=bk.x=px-7;fr.y=bk.y=py-7;frInit=true}
+  let box=null,ub=null,label='LOCK';
+  const el=!ghost&&document.elementFromPoint(px,py),ui=el&&el.closest&&el.closest('button,a');
+  if(ui&&(!modal.contains(ui)||modal.classList.contains('on'))){const r=ui.getBoundingClientRect();ub={x0:r.left-5,y0:r.top-5,x1:r.right+5,y1:r.bottom+5}}
+  else if(ghost||hoverMesh&&hoverMesh.material.opacity>.5){const hm=ghost?spot:hoverMesh;box=meshBox(hm);if(box&&ghost){box.x0-=6;box.y0-=6;box.x1+=6;box.y1+=6;label='LOCK · '+P[hm.userData.pi].n.toUpperCase()}else if(box){box.x0-=6;box.y0-=6;box.x1+=6;box.y1+=6;label='LOCK · '+P[hoverMesh.userData.pi].n.toUpperCase()}}
+  let tx,ty,tw,th;
+  if(box){tx=box.x0;ty=box.y0;tw=box.x1-box.x0;th=box.y1-box.y0}else{tw=th=14;tx=px-7;ty=py-7}
+  const kx=still?1:(box?.14:.24),ky=still?1:(box?.09:.17);
+  fr.x+=(tx-fr.x)*kx;fr.w+=(tw-fr.w)*kx;fr.y+=(ty-fr.y)*ky;fr.h+=(th-fr.h)*ky;fr.a+=((box?1:0)-fr.a)*(still?1:.12);fr.u+=((ub?1:0)-fr.u)*(still?1:.2);
+  {const t=ub||{x0:px-7,y0:py-7,x1:px+7,y1:py+7},k=still?1:.26;bk.x+=(t.x0-bk.x)*k;bk.y+=(t.y0-bk.y)*k;bk.w+=(t.x1-t.x0-bk.w)*k;bk.h+=(t.y1-t.y0-bk.h)*k;
+   trB.style.width=bk.w+'px';trB.style.height=bk.h+'px';trB.style.transform='translate('+bk.x+'px,'+bk.y+'px)';trB.style.opacity=fr.u}
+  const cx=fr.x+fr.w/2,cy=fr.y+fr.h/2,rr=Math.round(90+300*fr.a),op=(.28+.5*fr.a)*(1-fr.u);
+  const mv='linear-gradient(to bottom,transparent '+(cy-fr.h/2-rr)+'px,#000 '+(cy-fr.h/2-12)+'px,#000 '+(cy+fr.h/2+12)+'px,transparent '+(cy+fr.h/2+rr)+'px)',
+        mh='linear-gradient(to right,transparent '+(cx-fr.w/2-rr)+'px,#000 '+(cx-fr.w/2-12)+'px,#000 '+(cx+fr.w/2+12)+'px,transparent '+(cx+fr.w/2+rr)+'px)';
+  trL.forEach((l,i)=>{const m=i<2?mv:mh;l.style.webkitMaskImage=m;l.style.maskImage=m;l.style.opacity=op});
+  trL[0].style.transform='translateX('+fr.x+'px)';trL[1].style.transform='translateX('+(fr.x+fr.w)+'px)';
+  trL[2].style.transform='translateY('+fr.y+'px)';trL[3].style.transform='translateY('+(fr.y+fr.h)+'px)';
+  if(box)trX.textContent=label;trX.style.opacity=fr.a>.6?1:0;trX.style.transform='translate('+(fr.x+fr.w+6)+'px,'+(fr.y-15)+'px)';
+  trD.style.transform='translate('+px+'px,'+py+'px)'}
+// ---------- Idle: slow self-guided tour, lights dim, a spotlight hops between photos ----------
+let idleOn=false,tourT=0,spot=null,spotT=0;
+const backCards=homeCards.filter(c=>c.userData.k==='b');
+function nextSpot(){const vis=backCards.filter(c=>{const b=meshBox(c);return b&&b.x0>40&&b.x1<W-40&&b.y0>50&&b.y1<H-40&&c!==spot});
+  spot=vis.length?vis[Math.floor(Math.random()*vis.length)]:null}
+function idleTick(now,dt){
+  const want=!still&&mode==='home'&&!busy&&(away?now-awayT>1500:now-lastMove>9000);
+  if(want&&!idleOn){idleOn=true;tourT=0;spotT=now;nextSpot()}
+  if(!want&&idleOn){idleOn=false;spot=null}
+  if(idleOn){tourT+=dt/1000;mx=.36*Math.sin(tourT*.22);my=.13*Math.sin(tourT*.15+1);
+    if(now-spotT>2600){spotT=now;nextSpot()}}
+  const lit=idleOn?spot:(inside&&hoverMesh);
+  if(mode==='home'&&!busy)homeCards.forEach(c=>{const t=(lit?(c===lit?1:.14):1)*(1-lightsDown*.85);c.material.opacity+=(t-c.material.opacity)*(idleOn?.05:.1)})}
+// ---------- Light / dark ----------
+let lightsDown=0;
+function markTheme(){const d=document.documentElement.dataset.theme==='dark';$('themeBtn').setAttribute('aria-checked',d);$('tlab').textContent=d?'DARK':'LIGHT'}
+markTheme();
+$('themeBtn').onclick=async()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  const heroes=[heroA,heroB,...floats],keep=heroes.map(m=>m.material.opacity);
+  await anim(320,t=>{lightsDown=t;if(mode==='proj')heroes.forEach((m,i)=>m.material.opacity=keep[i]*(1-.85*t))},0);
+  document.documentElement.dataset.theme=next;markTheme();try{localStorage.setItem('theme',next)}catch(e){}
+  await wait(260);
+  await anim(520,t=>{lightsDown=1-t;if(mode==='proj')heroes.forEach((m,i)=>m.material.opacity=keep[i]*(1-.85*(1-t)))},0,out);lightsDown=0};
+// ---------- Rebus intro: a sentence of words and drawn glyphs that becomes the room ----------
+const GLYPH={
+ star:['M12 2.5c.7 5.2 4.3 8.8 9.5 9.5-5.2.7-8.8 4.3-9.5 9.5-.7-5.2-4.3-8.8-9.5-9.5C7.7 11.3 11.3 7.7 12 2.5z'],
+ pencil:['M4.5 19.5l1.2-4.4L15.6 5.2a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8l-9.9 9.9z','M14 6.8l3.2 3.2'],
+ hammer:['M5 5.5h9.5l3 2.5v2H5z','M10.5 10v10'],
+ bits:['M3.5 14.5h5v5h-5z','M10 6.5h5v5h-5z','M16 13.5h4.5v4.5H16z'],
+ globe:['M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18z','M3 12h18','M12 3c3.2 3.4 3.2 14.6 0 18','M12 3c-3.2 3.4-3.2 14.6 0 18']};
+const RB=[[['g','star'],['w','Vivaan'],['g','pencil'],['w','designs']],[['w','and'],['g','hammer'],['w','builds'],['w','little'],['g','bits'],['w','things']],[['w','for'],['w','the'],['w','world'],['w','wide'],['w','web'],['g','globe']]];
+let rebusSkip=null;
+function buildRebus(){let i=0;$('rebusP').innerHTML=RB.map(line=>line.map(([k,v])=>{const d='style="transition-delay:'+(0.12+(i++)*0.11).toFixed(2)+'s"';
+  return k==='w'?'<span class="it w" '+d+'>'+v+'</span>':'<span class="it g" data-g="'+v+'" '+d+'><svg viewBox="0 0 24 24">'+GLYPH[v].map(p=>'<path pathLength="1" d="'+p+'"/>').join('')+'</svg></span>'}).join(' ')).join('<br>')}
+async function rebus(){
+  buildRebus();document.body.classList.add('intro');homeCards.forEach(m=>m.material.opacity=0);
+  const el=$('rebus');el.offsetWidth;el.classList.add('in');$('skip').classList.remove('hidden');
+  await new Promise(res=>{rebusSkip=res;setTimeout(res,still?1600:3700)});rebusSkip=null;
+  $('skip').classList.add('hidden');
+  intro();
+  await wait(60);
+  // Glyphs fly into the room: each one lands on a photo; the star becomes the logo.
+  const targets=['360','1068','935','823'].map(id=>homeCards.find(c=>c.userData.k==='b'&&c.material.map.image.src.endsWith('/'+id+'.jpg')));
+  let gi=0;
+  el.querySelectorAll('.g').forEach(g=>{const r=g.getBoundingClientRect();let tx,ty,sc;
+    if(g.dataset.g==='star'){const h=$('home').getBoundingClientRect();tx=h.left+h.width/2;ty=h.top+h.height/2;sc=h.width/r.width}
+    else{const c=targets[gi++%targets.length],b=c&&meshBox(c);if(!b)return;tx=(b.x0+b.x1)/2;ty=(b.y0+b.y1)/2;sc=Math.min(2.2,(b.x1-b.x0)*.5/r.width)}
+    const f=g.cloneNode(true);f.classList.add('fly');Object.assign(f.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',transitionDelay:'0s',opacity:1,transform:'none'});
+    document.body.appendChild(f);g.style.visibility='hidden';f.offsetWidth;
+    f.style.transform='translate('+(tx-r.left-r.width/2)+'px,'+(ty-r.top-r.height/2)+'px) scale('+sc+')';f.style.opacity=0;
+    setTimeout(()=>f.remove(),1500)});
+  // Words lift away in reading order while the interface comes up.
+  el.querySelectorAll('.w').forEach((w,i)=>{w.style.transitionDelay=(i*0.035)+'s';w.classList.add('gone')});
+  setTimeout(()=>document.body.classList.remove('intro'),500);
+  setTimeout(()=>el.remove(),1800)}
+$('skip').onclick=()=>rebusSkip&&rebusSkip();
+addEventListener('keydown',()=>rebusSkip&&rebusSkip());addEventListener('wheel',()=>rebusSkip&&rebusSkip(),{passive:true});
+canvas.addEventListener('pointerdown',()=>rebusSkip&&rebusSkip());
+// ---------- Loop ----------
+let last=performance.now();
+function frame(now){const dt=Math.min(64,now-last);last=now;
+  for(let i=tw.length-1;i>=0;i--){const a=tw[i];if(now<a.t0)continue;const t=Math.min(1,(now-a.t0)/a.dur);a.fn(a.e(t));if(t>=1){tw.splice(i,1);a.res()}}
+  if(!still){ox+=(mx-ox)*.035;oy+=(my-oy)*.035}
+  idleTick(now,dt);
+  if(driftOn&&!still&&(!away||idleOn)){drift+=dt/1000;rig.z=-0.75*(0.5-0.5*Math.cos(drift*2*Math.PI/18))}
+  const s3=mode==='proj'?.45:1;
+  cam.position.set(rig.x+ox*.36*s3,rig.y-oy*.24*s3,rig.z);
+  cam.lookAt(look.x+ox*1.45*s3,look.y-oy*.7*s3,look.z);
+  cam.rotateZ(-ox*.008*s3);
+  $('giant').style.transform='translateX('+(-ox*16).toFixed(2)+'px)';renderer.render(scene,cam);reticle();requestAnimationFrame(frame)}
+resize();requestAnimationFrame(frame);
+const start=P.findIndex(p=>p.n.toLowerCase()===location.hash.slice(1));
+if(start>=0){homeG.visible=false;$('rebus').remove();openProject(start,false)}else rebus();
+}
+</script>
+</body>
+</html>
