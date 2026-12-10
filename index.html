@@ -118,7 +118,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #f5ff3a;outline-offset:3p
 .rebus svg path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s cubic-bezier(.65,0,.35,1)}
 .loader.in .rebus svg path{stroke-dashoffset:0}
 .loader.wash .rebus .it{animation:wash 1.1s cubic-bezier(.4,0,.2,1) both;animation-delay:var(--wd,0s)}
-/* The line arrives grey, then a white wash sweeps across it left to right and leaves it soft white. */
+/* The line arrives grey, then a white wash rises through it from the bottom, unevenly, and leaves it soft white. */
 @keyframes wash{0%{color:var(--t2)}45%{color:#fff}100%{color:var(--t1)}}
 .loader .rebus .it.gone{opacity:0;transform:translateY(-.5em);filter:blur(5px)}
 .fly{position:fixed;z-index:61;margin:0;color:var(--t2);transition:transform 1s cubic-bezier(.65,0,.35,1),opacity .3s ease .8s}
@@ -410,9 +410,10 @@ async function playIntro(first){
   let i=0;$('rebus').innerHTML=RB.map(line=>line.map(([k,v])=>{const d=' aria-hidden="true" style="transition-delay:'+(0.12+(i++)*0.1).toFixed(2)+'s"';
     return k==='w'?'<span class="it w"'+d+'>'+v+'</span>':'<span class="it g" data-g="'+v+'"'+d+'>'+svgOf(v)+'</span>'}).join(' ')).join('<br>');
   ld.offsetWidth;ld.classList.add('in');
-  // Time the wash by where each word sits across the line, so it reads as one sweep over all three lines.
+  // The wash rises from the bottom line up, unevenly: each word catches it a little early or late.
   const rb=$('rebus').getBoundingClientRect();
-  $('rebus').querySelectorAll('.it').forEach(w=>{const r=w.getBoundingClientRect();w.style.setProperty('--wd',(((r.left+r.width/2-rb.left)/rb.width)*0.9).toFixed(2)+'s')});
+  $('rebus').querySelectorAll('.it').forEach(w=>{const r=w.getBoundingClientRect(),up=(rb.bottom-(r.top+r.height/2))/rb.height;
+    w.style.setProperty('--wd',Math.max(0,up*0.8+(Math.random()-.5)*0.45).toFixed(2)+'s')});
   const washT=setTimeout(()=>ld.classList.add('wash'),first?2000:1700);
   let skip;const skipped=new Promise(r=>skip=r),sk=()=>skip();
   addEventListener('keydown',sk);addEventListener('wheel',sk,{passive:true});
