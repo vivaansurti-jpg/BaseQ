@@ -18,6 +18,7 @@
 :root{color-scheme:light;--page:#fafafa;--para:#626262;--pill:#e8e8e8;--pilltx:#626262;--pillhi:#dedede;--ml:#9a9a9a;--bgr:8,8,8;--ink:#fff;
   /* Text is grey at rest. Near-white only for hover/active, softened white only on photos. */
   --t1:#d4d4d4;--t2:#8e8e8e;--t3:#6b6b6b;--hi:#ededed;--onphoto:rgba(255,255,255,.88);--onphoto2:rgba(255,255,255,.6)}
+:root{--wash:#1c1c1c}:root[data-theme=dark]{--wash:#f2f2f2}
 :root[data-theme=dark]{color-scheme:dark;--page:#0b0b0b;--para:#8c8c8c;--pill:#1c1c1c;--pilltx:#8e8e8e;--pillhi:#262626;--ml:#6b6b6b}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -189,6 +190,8 @@ body.case{background:#080808}
 /* Journal, posts and about */
 :root{--body:#3b3b3b}:root[data-theme=dark]{--body:#c9c9c9}
 .casev .cp{transition:opacity .28s ease,transform .28s ease}
+/* Big grey type fills in word by word as it scrolls up the page: deep ink on light pages, white in dark mode. */
+.ww{--k:0;color:color-mix(in srgb,var(--wash) calc(var(--k)*100%),var(--para));transition:color .35s ease}
 .casev.swap .cp{opacity:0;transform:translateY(10px)}
 .bhead{height:52svh;min-height:380px}
 .bhead .intro,.bhead .meta{margin-left:50%}
@@ -566,13 +569,27 @@ async function settleJournal(h){busy=true;const cv=$('casev'),old=cv.querySelect
   na.style.transition='transform 1s cubic-bezier(.2,.7,.2,1),opacity .7s ease';na.style.transform='none';na.style.opacity='1';
   await wait(1000);na.style.transition=na.style.transform=na.style.opacity=na.style.transformOrigin='';busy=false}
 
+// Scroll wash: each word of the big grey text gets a 0..1 fill from where it sits relative to a line low in the screen.
+const WASH='.para p,.foot .copy p,.pq blockquote,.rd p.big';
+function splitWash(root){root.querySelectorAll(WASH).forEach(p=>{
+  [...p.childNodes].forEach(n=>{if(n.nodeType!==3||!n.textContent.trim())return;const f=document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}
+      const w=document.createElement('span');w.className='ww';w.textContent=t;w.dataset.j=((Math.random()-.5)*60).toFixed(0);f.appendChild(w)});
+    n.replaceWith(f)})})}
+let washQ=false;
+function updateWash(){washQ=false;const cv=$('casev');if(view==='wall')return;const H=innerHeight,line=H*.78,span=H*.22;
+  cv.querySelectorAll(WASH).forEach(p=>{const pr=p.getBoundingClientRect();if(pr.bottom<-H||pr.top>H*1.5)return;
+    p.querySelectorAll('.ww').forEach(w=>{const r=w.getBoundingClientRect();const k=still?1:Math.max(0,Math.min(1,(line-(r.top+ +w.dataset.j))/span));w.style.setProperty('--k',k.toFixed(3))})})}
+$('casev').addEventListener('scroll',()=>{if(!washQ){washQ=true;requestAnimationFrame(updateWash)}},{passive:true});
+addEventListener('resize',()=>requestAnimationFrame(updateWash));
+
 // ---------- Pages and routing ----------
 let shown='',busy=false,pending='';
 const ease='cubic-bezier(.76,0,.24,1)';
 function pageFor(h){const i=P.findIndex(p=>slug(p.n)===h);if(i>=0)return{html:()=>caseHTML(P[i],i),title:P[i].n};
   if(h==='blog')return{html:blogHTML,title:'Journal'};if(h==='about')return{html:aboutHTML,title:'About'};
   if(h.startsWith('blog/')){const j=B.findIndex(p=>slug(p.n)===h.slice(5));if(j>=0)return{html:()=>postHTML(j),title:B[j].n}}return null}
-function render(h){const pg=pageFor(h),cv=$('casev');cv.innerHTML=pg.html();cv.scrollTop=0;cv.querySelectorAll('[data-px],.dz').forEach(el=>io.observe(el));document.title=pg.title+' · BaseQ Labs'}
+function render(h){const pg=pageFor(h),cv=$('casev');cv.innerHTML=pg.html();cv.scrollTop=0;splitWash(cv);cv.querySelectorAll('[data-px],.dz').forEach(el=>io.observe(el));requestAnimationFrame(updateWash);document.title=pg.title+' · BaseQ Labs'}
 function setTab(){const k=!shown||P.some(p=>slug(p.n)===shown)?'work':shown.split('/')[0];
   document.querySelectorAll('.ctl .tab').forEach(t=>t.toggleAttribute('aria-current',false)||t.dataset.tab===k&&t.setAttribute('aria-current','page'))}
 function arrive(h){shown=h;view='case';document.body.classList.add('case');if(location.hash.slice(1)!==h)location.hash=h;setTab()}
