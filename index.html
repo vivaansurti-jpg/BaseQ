@@ -80,20 +80,20 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 <nav class="nav">
   <button id="home" aria-label="Home"><svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M12 1.5c.7 5.6 4.9 9.8 10.5 10.5-5.6.7-9.8 4.9-10.5 10.5-.7-5.6-4.9-9.8-10.5-10.5C7.1 11.3 11.3 7.1 12 1.5z"/><path d="M12 6.5v11M6.5 12h11" stroke-width=".7"/></svg></button>
   <div class="idx" id="idx"><button class="logo" id="logo" aria-expanded="false" aria-controls="idxMenu"><i></i><span id="idxLab">Index</span><b class="car">▾</b></button>
-    <div class="menu" id="idxMenu" role="menu"><button role="menuitem" data-room="work"><span class="mono">01</span>Work</button><button role="menuitem" data-room="blog"><span class="mono">02</span>Blog</button></div></div>
+    <div class="menu" id="idxMenu" role="menu"><button role="menuitem" data-room="work" data-cursor="enter"><span class="mono">01</span>Work</button><button role="menuitem" data-room="blog" data-cursor="enter"><span class="mono">02</span>Blog</button></div></div>
   <div class="links">
     <button class="theme" id="themeBtn" role="switch" aria-checked="false" aria-label="Dark mode"><span class="tlab" id="tlab">Light</span><span class="track"><span class="knob"></span></span></button>
-    <a href="mailto:hello@example.com" title="hello@example.com">Email</a>
-    <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+    <a href="mailto:hello@example.com" title="hello@example.com" data-cursor="external">Email</a>
+    <a href="https://instagram.com" target="_blank" rel="noopener" data-cursor="external">Instagram</a>
     <a class="cta" href="#" id="bookBtn">Book a call <span aria-hidden="true">↗</span></a>
   </div>
 </nav>
-<button class="back" id="back">← Back</button>
+<button class="back" id="back" data-cursor="previous">← Back</button>
 <details class="music" id="music">
   <summary>♫ Music</summary>
   <div class="music-panel">
     <iframe title="Thanks for Listening by Memorex Memories" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-    <a href="https://www.youtube.com/watch?v=VIPk_bBD6zU" target="_blank" rel="noopener">Thanks for Listening · Memorex Memories ↗</a>
+    <a href="https://www.youtube.com/watch?v=VIPk_bBD6zU" target="_blank" rel="noopener" data-cursor="external">Thanks for Listening · Memorex Memories ↗</a>
   </div>
 </details>
 <script>
@@ -221,20 +221,20 @@ body.naming #homeOv{opacity:0;transition:opacity .25s}
 </style>
 <section class="reader" id="reader" aria-label="Article" aria-hidden="true">
   <div class="rbar" id="rbar"></div>
-  <div class="rtop"><button class="mono" id="rclose">← Back to post</button><span class="mono" id="rpct">0%</span></div>
-  <article class="rart" id="rart"></article>
+  <div class="rtop"><button class="mono" id="rclose" data-cursor="close">← Back to post</button><span class="mono" id="rpct">0%</span></div>
+  <article class="rart" id="rart" data-cursor="native"></article>
 </section>
 <div class="ov p hidden" id="projOv">
-  <button class="arrow" id="prev" aria-label="Previous image">←</button>
-  <button class="arrow" id="next" aria-label="Next image">→</button>
+  <button class="arrow" id="prev" aria-label="Previous image" data-cursor="previous">←</button>
+  <button class="arrow" id="next" aria-label="Next image" data-cursor="next">→</button>
   <div class="ptype" id="ptype"><h2 id="pBig"><span></span></h2><p class="pdesc" id="pDesc"></p><p class="pmeta mono" id="pMeta"></p>
-    <div class="pctl"><button id="pPrev" aria-label="Previous image">←</button><span class="mono" id="pCount"></span><button id="pNext" aria-label="Next image">→</button></div></div>
-  <div class="cap" id="cap"><b class="mono" id="capN"></b><span id="capT"></span><button class="readbtn mono" id="readBtn">Read post ↓</button></div>
+    <div class="pctl"><button id="pPrev" aria-label="Previous image" data-cursor="previous">←</button><span class="mono" id="pCount"></span><button id="pNext" aria-label="Next image" data-cursor="next">→</button></div></div>
+  <div class="cap" id="cap"><b class="mono" id="capN"></b><span id="capT"></span><button class="readbtn mono" id="readBtn" data-cursor="read">Read post ↓</button></div>
   <div class="title" id="title"><h2 id="pName"></h2><p id="pSub"></p></div>
   <div class="meta" id="meta"><div class="n mono" id="mN"></div><div id="mD"></div>
     <dl><dt id="dt0">Year</dt><dt id="dt1">Discipline</dt><dt id="dt2">Craft</dt><dd id="mY"></dd><dd id="mDi"></dd><dd id="mC"></dd></dl></div>
   <div class="strip" id="strip"></div>
-  <div class="foot"><button id="fPb"><span class="mono">← Prev</span><b id="fP" style="font-weight:500"></b></button><button id="fNb"><span class="mono">Next →</span><b id="fN" style="font-weight:500"></b></button></div>
+  <div class="foot"><button id="fPb" data-cursor="previous"><span class="mono">← Prev</span><b id="fP" style="font-weight:500"></b></button><button id="fNb" data-cursor="next"><span class="mono">Next →</span><b id="fN" style="font-weight:500"></b></button></div>
 </div>
 <!-- Stock placeholder photos: Unsplash via Lorem Picsum (picsum.photos). Project text is placeholder. -->
 
@@ -247,25 +247,34 @@ body.naming #homeOv{opacity:0;transition:opacity .25s}
 .box button{font-size:13px;letter-spacing:0;background:var(--ink);color:var(--bg);padding:11px 14px}
 </style>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
-  <div class="box"><h3 id="mt">Book a call</h3><p>Booking link goes here. For now, email hello@example.com.</p><button id="close">Close</button></div>
+  <div class="box"><h3 id="mt">Book a call</h3><p>Booking link goes here. For now, email hello@example.com.</p><button id="close" data-cursor="close">Close</button></div>
 </div>
 
 
 <style>
-@media (pointer:fine){html.reticle,html.reticle *{cursor:none!important}}
-.tr{position:fixed;inset:0;z-index:70;pointer-events:none;mix-blend-mode:difference;opacity:0;transition:opacity .25s}
-.tr.on{opacity:1}
-.tr i{position:absolute;background:#fff;opacity:.55;will-change:transform}
-.tr .v{top:0;bottom:0;width:1px;left:0}.tr .h{left:0;right:0;height:1px;top:0}
-.tr b{display:none;position:absolute;left:0;top:0;font:400 10px/1 "Inter",sans-serif;color:#fff;white-space:nowrap;letter-spacing:.04em;opacity:0;transition:opacity .2s}
-.tr u{position:absolute;left:-1.5px;top:-1.5px;width:3px;height:3px;background:#fff}
-.tr em{position:absolute;left:0;top:0;width:14px;height:14px;opacity:0}
-.tr s{position:absolute;width:6px;height:6px;border:1.5px solid #fff}
-.tr s:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.tr s:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
-.tr s:nth-child(3){right:0;bottom:0;border-left:0;border-top:0}.tr s:nth-child(4){left:0;bottom:0;border-right:0;border-top:0}
-@media (pointer:coarse){.tr{display:none}}
+/* Cursor: one small instrument. Native cursor is hidden only once this layer is running (html.cur-on). */
+@media (pointer:fine){html.cur-on,html.cur-on *{cursor:none!important}
+ html.cur-on [data-cursor=native],html.cur-on [data-cursor=native] *{cursor:auto!important}
+ html.cur-on [data-cursor=native] [data-cursor]:not([data-cursor=native]),html.cur-on [data-cursor=native] [data-cursor]:not([data-cursor=native]) *{cursor:none!important}}
+.cur{position:fixed;left:0;top:0;width:80px;height:80px;margin:-40px 0 0 -40px;z-index:90;pointer-events:none;opacity:0;transition:opacity .18s;will-change:transform}
+.cur.vis{opacity:1}.cur.hid{opacity:0!important;transition:none}
+.cur svg{display:block;width:80px;height:80px;overflow:visible;transition:transform .12s ease}
+.cur.press svg{transform:scale(.86)}
+.c-halo{fill:none;stroke:rgba(var(--bgr),.5);stroke-width:2.6}
+.c-ring{fill:rgba(var(--bgr),0);stroke:var(--ink);stroke-width:.9;transition:fill .18s}
+.cur[data-s=read] .c-ring{fill:rgba(var(--bgr),.75)}
+.c-dot,.c-doth{transform-box:view-box;transform-origin:50% 50%;transition:transform .17s cubic-bezier(.2,.7,.2,1),opacity .17s}
+.c-dot{fill:var(--ink)}.c-doth{fill:rgba(var(--bgr),.5)}
+.cur[data-s=hover] .c-dot{transform:scale(.7);opacity:.55}
+.cur.sym .c-dot,.cur.sym .c-doth{transform:scale(0);opacity:0}
+.cur [data-sym]{opacity:0;transform:scale(.55);transform-box:view-box;transform-origin:50% 50%;transition:transform .17s cubic-bezier(.2,.7,.2,1),opacity .14s}
+.cur [data-sym].on{opacity:1;transform:none}
+.cur [data-sym] path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cur [data-sym] .h{stroke:rgba(var(--bgr),.62);stroke-width:3}.cur [data-sym] .k{stroke:var(--ink);stroke-width:1.15}
+.cur text{font:500 10px "Inter",sans-serif;letter-spacing:.08em;fill:var(--ink)}
+@media (pointer:coarse),(hover:none),(forced-colors:active){.cur{display:none}}
 </style>
-<div class="tr" id="tr"><i class="v"></i><i class="v"></i><i class="h"></i><i class="h"></i><b id="trX"></b><u id="trD"></u><em id="trB"><s></s><s></s><s></s><s></s></em></div>
+<div class="cur" id="cur" aria-hidden="true"><svg viewBox="-40 -40 80 80"><circle class="c-halo" r="8.5"/><circle class="c-ring" r="8.5"/><circle class="c-doth" r="2.6"/><circle class="c-dot" r="1.75"/><g id="curSym"></g></svg></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
@@ -414,7 +423,7 @@ function showProject(i){cur=i;slide=0;document.body.classList.toggle('blogpost',
   $('mD').textContent=p.t;$('mY').textContent=p.y;$('mDi').textContent=p.d;$('mC').textContent=p.cr;
   $('fP').textContent=L[(i-1+n)%n].n;$('fN').textContent=L[(i+1)%n].n;
   R0().meta.forEach((t,k)=>$('dt'+k).textContent=t);
-  $('strip').innerHTML=L.map((q,k)=>'<button class="thumb'+(k===i?' on':'')+'" data-i="'+k+'" style="background-image:url('+src(q.s[0])+')" aria-label="'+q.n+'"><span>'+q.n+'</span></button>').join('');
+  $('strip').innerHTML=L.map((q,k)=>'<button class="thumb'+(k===i?' on':'')+'" data-cursor="open" data-i="'+k+'" style="background-image:url('+src(q.s[0])+')" aria-label="'+q.n+'"><span>'+q.n+'</span></button>').join('');
   slideText();try{history.replaceState(null,'',location.pathname+'#'+slug(p.n))}catch(e){}}
 function slideText(){const p=it()[cur],LB=R0().lbl;$('capN').textContent='('+String(slide+1).padStart(2,'0')+') '+LB[slide];
   $('capT').textContent='Placeholder caption: a line or two about this image and the thinking behind it.';
@@ -479,10 +488,8 @@ addEventListener('keydown',e=>{
   if(readerOpen)return;
   if(mode==='proj'&&e.key==='ArrowRight')go(1);if(mode==='proj'&&e.key==='ArrowLeft')go(-1)});
 addEventListener('resize',resize);
-// ---------- Tracking frame: four lines box the cursor, then close onto what it hovers ----------
-const fine=matchMedia('(pointer:fine)').matches;if(fine)document.documentElement.classList.add('reticle');
-const trEl=$('tr'),trL=trEl.querySelectorAll('i'),trX=$('trX'),trD=$('trD'),trB=$('trB'),pv=new THREE.Vector3();
-const fr={x:0,y:0,w:14,h:14,a:0,u:0},bk={x:0,y:0,w:14,h:14};let frInit=false;
+// ---------- Pointer presence (used by idle mode) ----------
+const pv=new THREE.Vector3();
 let away=false,awayT=0,lastMove=performance.now();const leave=()=>{inside=false;if(!away)awayT=performance.now();away=true;mx=0;my=0};
 addEventListener('pointerleave',leave);document.addEventListener('mouseleave',leave);addEventListener('blur',leave);
 document.addEventListener('mouseenter',()=>away=false);addEventListener('pointerdown',()=>away=false);
@@ -490,28 +497,6 @@ function meshBox(m){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const a=m.geometry.attribu
   for(let i=0;i<4;i++){pv.fromBufferAttribute(a,i);m.localToWorld(pv);pv.project(cam);if(pv.z>1)return null;
     const sx=(pv.x+1)/2*W,sy=(1-pv.y)/2*H;x0=Math.min(x0,sx);y0=Math.min(y0,sy);x1=Math.max(x1,sx);y1=Math.max(y1,sy)}
   return{x0,y0,x1,y1}}
-const pad4=n=>String(Math.max(0,Math.round(n))).padStart(4,'0');
-function reticle(){if(!fine)return;
-  const ghost=idleOn&&spot;trEl.classList.toggle('on',inside||!!ghost);trD.style.opacity=ghost?0:1;if(!inside&&!ghost)return;
-  if(!frInit){fr.x=bk.x=px-7;fr.y=bk.y=py-7;frInit=true}
-  let box=null,ub=null,label='LOCK';
-  const el=!ghost&&document.elementFromPoint(px,py),ui=el&&el.closest&&el.closest('button,a');
-  if(ui&&(!modal.contains(ui)||modal.classList.contains('on'))){const r=ui.getBoundingClientRect();ub={x0:r.left-5,y0:r.top-5,x1:r.right+5,y1:r.bottom+5}}
-  else if(ghost||hoverMesh&&hoverMesh.material.opacity>.5){const hm=ghost?spot:hoverMesh;box=meshBox(hm);if(box&&ghost){box.x0-=6;box.y0-=6;box.x1+=6;box.y1+=6;label='LOCK · '+it()[cardIdx(hm)].n.toUpperCase()}else if(box){box.x0-=6;box.y0-=6;box.x1+=6;box.y1+=6;label='LOCK · '+it()[cardIdx(hoverMesh)].n.toUpperCase()}}
-  let tx,ty,tw,th;
-  if(box){tx=box.x0;ty=box.y0;tw=box.x1-box.x0;th=box.y1-box.y0}else{tw=th=14;tx=px-7;ty=py-7}
-  const kx=still?1:(box?.14:.24),ky=still?1:(box?.09:.17);
-  fr.x+=(tx-fr.x)*kx;fr.w+=(tw-fr.w)*kx;fr.y+=(ty-fr.y)*ky;fr.h+=(th-fr.h)*ky;fr.a+=((box?1:0)-fr.a)*(still?1:.12);fr.u+=((ub?1:0)-fr.u)*(still?1:.2);
-  {const t=ub||{x0:px-7,y0:py-7,x1:px+7,y1:py+7},k=still?1:.26;bk.x+=(t.x0-bk.x)*k;bk.y+=(t.y0-bk.y)*k;bk.w+=(t.x1-t.x0-bk.w)*k;bk.h+=(t.y1-t.y0-bk.h)*k;
-   trB.style.width=bk.w+'px';trB.style.height=bk.h+'px';trB.style.transform='translate('+bk.x+'px,'+bk.y+'px)';trB.style.opacity=fr.u}
-  const cx=fr.x+fr.w/2,cy=fr.y+fr.h/2,rr=Math.round(90+300*fr.a),op=(.28+.5*fr.a)*(1-fr.u);
-  const mv='linear-gradient(to bottom,transparent '+(cy-fr.h/2-rr)+'px,#000 '+(cy-fr.h/2-12)+'px,#000 '+(cy+fr.h/2+12)+'px,transparent '+(cy+fr.h/2+rr)+'px)',
-        mh='linear-gradient(to right,transparent '+(cx-fr.w/2-rr)+'px,#000 '+(cx-fr.w/2-12)+'px,#000 '+(cx+fr.w/2+12)+'px,transparent '+(cx+fr.w/2+rr)+'px)';
-  trL.forEach((l,i)=>{const m=i<2?mv:mh;l.style.webkitMaskImage=m;l.style.maskImage=m;l.style.opacity=op});
-  trL[0].style.transform='translateX('+fr.x+'px)';trL[1].style.transform='translateX('+(fr.x+fr.w)+'px)';
-  trL[2].style.transform='translateY('+fr.y+'px)';trL[3].style.transform='translateY('+(fr.y+fr.h)+'px)';
-  if(box)trX.textContent=label;trX.style.opacity=fr.a>.6?1:0;trX.style.transform='translate('+(fr.x+fr.w+6)+'px,'+(fr.y-15)+'px)';
-  trD.style.transform='translate('+px+'px,'+py+'px)'}
 // ---------- Hover a photo: its name fills the empty middle of the room ----------
 let shownName='';
 function showName(n){if(n===shownName)return;shownName=n;const h=$('hname'),sp=h.firstChild;
@@ -634,7 +619,7 @@ function buildArticle(p,i){const n=B.length,nx=B[(i+1)%n],lede=p.t.replace(/^Pla
    '<figure class="wide rp"><img alt="" src="'+src(p.s[2])+'"><figcaption class="mono">Fig. 2 — placeholder caption.</figcaption></figure>'+
    P_('End with something the reader can take away: a question, a link, or what you are trying next. The next post is waiting just below.')+
    '<div class="sig rp"><b>Vivaan</b></div>'+
-   '<button class="rnext rp" id="rnext"><span class="mono">Next post →</span><b>'+esc(nx.n)+'</b></button>'}
+   '<button class="rnext rp" id="rnext" data-cursor="read"><span class="mono">Next post →</span><b>'+esc(nx.n)+'</b></button>'}
 function openReader(){if(readerOpen||mode!=='proj'||room!=='blog'||busy)return;readerOpen=true;
   const r=$('reader');$('rart').innerHTML=buildArticle(it()[cur],cur);r.scrollTop=0;
   rObs&&rObs.disconnect();rObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rObs.unobserve(e.target)}}),{root:r,threshold:.12});
@@ -649,6 +634,51 @@ $('readBtn').onclick=openReader;$('rclose').onclick=closeReader;
 // Scrolling down on a post page opens the article; scrolling up at the very top closes it.
 addEventListener('wheel',e=>{if(mode==='proj'&&room==='blog'&&!readerOpen&&e.deltaY>18&&!busy)openReader()},{passive:true});
 $('reader').addEventListener('wheel',e=>{if($('reader').scrollTop<=0&&e.deltaY<-30)closeReader()},{passive:true});
+// ---------- Cursor: a small circle and precision dot that morphs with context ----------
+// Opt in anywhere with data-cursor="hover|open|read|drag|grabbing|zoom-in|zoom-out|next|previous|enter|external|close|native|default".
+// Disable globally with BaseQCursor.disable() (remembered) or BaseQCursor.enable().
+const BaseQCursor=(()=>{
+  const root=document.documentElement,mq=q=>matchMedia(q).matches,el=$('cur');
+  let off=!el||!mq('(pointer:fine)')||mq('(hover:none)')||mq('(forced-colors: active)');
+  try{if(localStorage.getItem('cursor')==='native')off=true}catch(e){}
+  const SIZE={default:17,hover:25,open:40,external:40,next:40,previous:40,enter:40,close:38,'zoom-in':38,'zoom-out':38,drag:44,grabbing:38,read:54};
+  const SYM={open:'ne',external:'ne',next:'r',previous:'l',enter:'r',close:'x','zoom-in':'plus','zoom-out':'minus',drag:'lr',grabbing:'lr',read:'read'};
+  const PATH={ne:'M-4.5 4.5L4.5-4.5M-1.5-4.5h6v6',r:'M-6 0h12M2.5-4l4 4-4 4',l:'M6 0h-12M-2.5-4l-4 4 4 4',lr:'M-8 0h16M-4.5-3.5l-3.5 3.5 3.5 3.5M4.5-3.5l3.5 3.5-3.5 3.5',
+    x:'M-4-4l8 8M4-4l-8 8',plus:'M-5 0h10M0-5v10',minus:'M-5 0h10'};
+  if(el)$('curSym').innerHTML=Object.entries(PATH).map(([k,d])=>'<g data-sym="'+k+'"><path class="h" d="'+d+'"/><path class="k" d="'+d+'"/></g>').join('')+'<g data-sym="read"><text text-anchor="middle" dominant-baseline="central">READ</text></g>';
+  const rings=el?el.querySelectorAll('.c-halo,.c-ring'):[],syms=el?el.querySelectorAll('[data-sym]'):[];
+  let x=-100,y=-100,state='',r=8.5,tr=8.5,shown=false,ready=false,pressing=false,canvasFn=()=>null,lastT=performance.now();
+  const reduce=mq('(prefers-reduced-motion: reduce)');
+  function setState(st){if(st===state)return;state=st;el.dataset.s=st;tr=(SIZE[st]||17)/2;const sy=SYM[st];
+    el.classList.toggle('sym',!!sy);syms.forEach(g=>g.classList.toggle('on',g.dataset.sym===sy));
+    const nat=st==='native';el.classList.toggle('hid',nat)}
+  function resolve(){const t=document.elementFromPoint(x,y);if(!t)return'default';
+    const d=t.closest('[data-cursor]');if(d){const v=d.dataset.cursor;return v==='drag'&&pressing?'grabbing':v}
+    if(t===canvas){const c=canvasFn(x,y);if(c)return c}
+    if(t.closest('button,a[href],summary,[role=button],[role=menuitem],[role=switch]'))return'hover';
+    if(t.closest('input,textarea,select,[contenteditable],[contenteditable] *'))return'native';
+    return'default'}
+  function move(e){if(off||e.pointerType==='touch')return;x=e.clientX;y=e.clientY;
+    el.style.transform='translate3d('+x+'px,'+y+'px,0)';
+    if(!ready){ready=true;root.classList.add('cur-on');setState(resolve())}
+    if(!shown){shown=true;el.classList.add('vis')}}
+  function hide(){shown=false;el&&el.classList.remove('vis')}
+  function loop(now){if(off)return;const dt=Math.min(64,now-lastT);lastT=now;
+    try{if(shown){setState(resolve());r=reduce?tr:r+(tr-r)*(1-Math.exp(-dt/40));if(Math.abs(tr-r)<.01)r=tr;rings.forEach(c=>c.setAttribute('r',r.toFixed(2)))}}
+    catch(err){disable(true);return}
+    requestAnimationFrame(loop)}
+  function disable(temp){off=true;root.classList.remove('cur-on');if(el)el.style.display='none';if(!temp)try{localStorage.setItem('cursor','native')}catch(e){}}
+  function enable(){try{localStorage.removeItem('cursor')}catch(e){}location.reload()}
+  if(!off){
+    addEventListener('pointermove',move,{passive:true});addEventListener('pointerdown',e=>{move(e);pressing=true;el.classList.add('press')},{passive:true});
+    addEventListener('pointerup',()=>{pressing=false;el.classList.remove('press')});addEventListener('pointercancel',()=>{pressing=false;el.classList.remove('press')});
+    document.addEventListener('mouseleave',hide);addEventListener('blur',hide);document.addEventListener('visibilitychange',()=>{if(document.hidden)hide()});
+    requestAnimationFrame(loop)}
+  return{disable,enable,set canvas(fn){canvasFn=fn},get state(){return state}};
+})();
+window.BaseQCursor=BaseQCursor;
+// The 3D room reports what is under the cursor every frame, so it stays right while the room drifts.
+BaseQCursor.canvas=(cx,cy)=>{if(mode!=='home'||busy)return null;const m=pick({clientX:cx,clientY:cy});hoverMesh=m||null;return m?(room==='blog'?'read':'open'):null};
 // ---------- Loop ----------
 let last=performance.now();
 function frame(now){const dt=Math.min(64,now-last);last=now;
@@ -660,7 +690,7 @@ function frame(now){const dt=Math.min(64,now-last);last=now;
   cam.position.set(rig.x+ox*.36*s3,rig.y-oy*.24*s3,rig.z);
   cam.lookAt(look.x+ox*1.45*s3,look.y-oy*.7*s3,look.z);
   cam.rotateZ(-ox*.008*s3);
-  renderer.render(scene,cam);reticle();requestAnimationFrame(frame)}
+  renderer.render(scene,cam);requestAnimationFrame(frame)}
 resize();requestAnimationFrame(frame);
 const hs=location.hash.slice(1);let start=P.findIndex(p=>slug(p.n)===hs);
 if(start<0){const bs=B.findIndex(p=>slug(p.n)===hs);if(bs>=0||hs==='blog'){room='blog';homeCards.forEach(m=>setTex(m,m.userData.blog,m.userData.pa));setHeadline(false);start=bs}}
