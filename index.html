@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BaseQ</title>
-<meta name="claude:search" content="BaseQ, a personal design portfolio. The home page is a dark, curved wall of project cards that you drag, scroll or arrow through, bulging gently like a dome, with a soft flashlight that follows the cursor and darkens the cards around it; each project opens a case-study page of rounded image and text blocks on a dark stage, with images and text resolving from pixel mosaics as you scroll. Similar to studio portfolio sites with a pannable project gallery. Photos and text are placeholders.">
+<meta name="claude:search" content="BaseQ Labs, a small design studio portfolio with work, a journal and an about page. The home page is a dark, curved wall of project cards that you drag, scroll or arrow through, bulging gently like a dome, with a soft flashlight that follows the cursor and darkens the cards around it; each project opens a case-study page of rounded image and text blocks on a dark stage, with images and text resolving from pixel mosaics as you scroll. Similar to studio portfolio sites with a pannable project gallery. Photos and text are placeholders.">
 <script>try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist+Mono:wght@400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a studio portfolio; quiet, photographic, confident.
    IDEA: the work is a wall you can pan across; each project is a case study laid out as a mosaic on a dark stage.
@@ -33,31 +33,46 @@ a:focus-visible,button:focus-visible{outline:2px solid #f5ff3a;outline-offset:3p
 
 <style>
 .mark{position:fixed;top:18px;left:20px;z-index:40;font:600 15px/1 "Inter",sans-serif;letter-spacing:-.04em;color:#fff;mix-blend-mode:difference;text-decoration:none;display:inline-flex;align-items:baseline}
-.mark .wd,.mark .st{display:inline-block;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1),filter .35s ease}
-.mark .st{font-size:.7em;margin:0 1px;transform-origin:50% 55%;align-self:flex-start}
+.mark .wd{display:inline-block;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1),filter .35s ease}
 .mark .rb{position:absolute;left:0;top:50%;display:flex;align-items:center;gap:3px;transform:translateY(-50%);pointer-events:none}
 .mark .rb svg{width:19px;height:19px;overflow:visible}
 .mark .rb path{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s cubic-bezier(.65,0,.35,1)}
 .mark .rb .q path{transition-delay:.12s}.mark .rb .butt{stroke-width:3.2}
-.mark .rb .rst{font-size:.7em;opacity:0;transition:opacity .3s .08s;align-self:flex-start;margin-top:-2px}
 .mark:hover .wd,.mark:focus-visible .wd{opacity:0;transform:translateY(-.35em);filter:blur(3px)}
-.mark:hover .st,.mark:focus-visible .st{opacity:0}
 .mark:hover .rb path,.mark:focus-visible .rb path{stroke-dashoffset:0}
-.mark:hover .rb .rst,.mark:focus-visible .rb .rst{opacity:1}
-.ctl{position:fixed;top:14px;right:16px;z-index:40;display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(64,64,64,.35);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
-.ctl>*{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:#0d0d0d;color:#fff;font-size:13px;text-decoration:none}
-.ctl .yel{background:#f5ff3a;color:#0d0d0d;font-weight:600;letter-spacing:-.05em}
+
+.ctl{position:fixed;top:14px;right:16px;z-index:40;display:flex;align-items:center;padding:4px;border-radius:14px;background:rgba(64,64,64,.35);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.ctl .btn{flex:0 0 auto;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:#0d0d0d;color:#fff;font-size:13px;text-decoration:none;transition:background-color .3s ease,color .3s ease,transform .2s ease}
+.ctl .btn:hover{background:#1c1c1c}
+.ctl .btn:active{transform:scale(.94)}
+/* Collapsed it is just the yellow mark; opening slides the rest out to the left of it. */
+.ctl .more{display:flex;align-items:center;gap:4px;width:0;overflow:hidden;opacity:0;transition:width .6s cubic-bezier(.76,0,.24,1),opacity .35s ease .1s,margin .6s cubic-bezier(.76,0,.24,1)}
+.ctl.open .more{opacity:1;margin-right:4px;transition:width .6s cubic-bezier(.76,0,.24,1),opacity .25s ease,margin .6s cubic-bezier(.76,0,.24,1)}
+.ctl .more>*{flex:0 0 auto;opacity:0;transform:translateX(14px);transition:opacity .25s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.ctl.open .more>*{opacity:1;transform:none}
+.ctl.open .more>:nth-child(1){transition-delay:.08s}.ctl.open .more>:nth-child(2){transition-delay:.14s}.ctl.open .more>:nth-child(3){transition-delay:.2s}
+.ctl .tabs{height:38px;display:flex;align-items:center;gap:2px;padding:0 3px;border-radius:10px;background:#0d0d0d}
+.ctl .tab{height:32px;padding:0 11px;border-radius:7px;display:flex;align-items:center;color:#8f8f8f;font:500 13px/1 "Inter",sans-serif;letter-spacing:-.03em;text-decoration:none;white-space:nowrap;transition:background-color .3s ease,color .3s ease}
+.ctl .tab:hover{color:#fff}
+.ctl .tab[aria-current=page]{background:#262626;color:#fff}
+.ctl .yel{background:#f5ff3a;color:#0d0d0d;font-weight:600;letter-spacing:-.05em;gap:0;display:flex;align-items:center;justify-content:center}
+.ctl .yel:hover{background:#eaff00}
+.ctl .yel .ys{display:inline-block;transition:transform .6s cubic-bezier(.76,0,.24,1)}
+.ctl.open .yel .ys{transform:rotate(135deg)}
 .ctl svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.4}
 .backpill{position:fixed;top:58px;left:20px;z-index:40;display:none;align-items:center;gap:7px;padding:9px 14px 9px 10px;border-radius:20px;background:rgba(64,64,64,.6);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);font-size:13px;color:#cfcfcf;text-decoration:none}
 .case .backpill{display:flex}
 .ring{width:16px;height:16px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:9px;line-height:1}
 </style>
-<a class="mark" href="#" id="mark" data-cursor="hover" aria-label="BaseQ, all projects"><span class="wd" aria-hidden="true">Base</span><span class="st" id="markStar" aria-hidden="true">✳</span><span class="wd" aria-hidden="true">Q</span>
-  <span class="rb" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M6.5 10.2a.9.9 0 1 1 0-.1M6.4 9.8C6.6 6 10 4.3 13 5.4c3.6 1.4 3.2 6.6.1 9.6-2.1 2-4.6 3.4-7.6 4.6"/><path pathLength="1" d="M18.6 8.2v.1M18.6 13v.1"/></svg><span class="rst">✳</span><svg class="q" viewBox="0 0 24 24"><path pathLength="1" d="M3 21L14.2 9.8"/><path class="butt" pathLength="1" d="M3.4 20.6l3.6-3.6"/><path pathLength="1" d="M20.6 5.6a2.3 2.3 0 1 1-4.6 0a2.3 2.3 0 1 1 4.6 0"/></svg></span></a>
-<nav class="ctl" aria-label="Site">
-  <a class="yel" href="#" id="homeBtn" aria-label="All projects">B✳</a>
-  <button id="themeBtn" aria-label="Switch light or dark mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5v15" /><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor" stroke="none"/></svg></button>
-  <a href="mailto:hello@example.com" title="hello@example.com" aria-label="Email" data-cursor="external"><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="1.5"/><path d="M4 7l8 6 8-6"/></svg></a>
+<a class="mark" href="#" id="mark" data-cursor="hover" aria-label="BaseQ, all projects"><span class="wd" aria-hidden="true">BaseQ</span>
+  <span class="rb" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M6.5 10.2a.9.9 0 1 1 0-.1M6.4 9.8C6.6 6 10 4.3 13 5.4c3.6 1.4 3.2 6.6.1 9.6-2.1 2-4.6 3.4-7.6 4.6"/><path pathLength="1" d="M18.6 8.2v.1M18.6 13v.1"/></svg><svg class="q" viewBox="0 0 24 24"><path pathLength="1" d="M3 21L14.2 9.8"/><path class="butt" pathLength="1" d="M3.4 20.6l3.6-3.6"/><path pathLength="1" d="M20.6 5.6a2.3 2.3 0 1 1-4.6 0a2.3 2.3 0 1 1 4.6 0"/></svg></span></a>
+<nav class="ctl" id="nav" aria-label="Site">
+  <div class="more" id="navMore">
+    <span class="tabs"><a class="tab" href="#" data-tab="intro">Intro</a><a class="tab" href="#" data-tab="work">Work</a><a class="tab" href="#blog" data-tab="blog">Blog</a><a class="tab" href="#about" data-tab="about">About</a></span>
+    <button class="btn" id="themeBtn" aria-label="Switch light or dark mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5v15" /><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor" stroke="none"/></svg></button>
+    <a class="btn" href="mailto:hello@example.com" title="hello@example.com" aria-label="Email" data-cursor="external"><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="1.5"/><path d="M4 7l8 6 8-6"/></svg></a>
+  </div>
+  <button class="btn yel" id="homeBtn" aria-expanded="false" aria-controls="navMore" aria-label="Menu"><span>B</span><span class="ys">✳</span></button>
 </nav>
 <a class="backpill" href="#" id="backPill" data-cursor="previous"><span class="ring">←</span>Back</a>
 
@@ -80,18 +95,21 @@ a:focus-visible,button:focus-visible{outline:2px solid #f5ff3a;outline-offset:3p
 .card{position:absolute;inset:0;display:block;color:#fff;text-decoration:none}
 .card img{position:absolute;left:-3%;top:-3%;width:106%;height:106%;object-fit:cover;display:block;pointer-events:none}
 .card canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
-.card .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;padding:22px 24px 22px;background:linear-gradient(to top,rgba(0,0,0,.22),rgba(0,0,0,0));pointer-events:none}
-.card h3{margin:0;font:500 clamp(20px,1.7vw,26px)/1 "Inter",sans-serif;letter-spacing:-.04em}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(128,78,13,0) 55%,rgba(26,16,3,.5))}
+.card .cap{position:absolute;left:calc(20px*var(--ps,1));right:calc(20px*var(--ps,1));bottom:calc(20px*var(--ps,1));z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;pointer-events:none}
+.card h3{margin:0;font:500 calc(24px*var(--ps,1))/1.1 "Inter",sans-serif;letter-spacing:-.04em}
+.card .cap .mono{font-size:calc(10px*var(--ps,1))}
 .card .mono{text-align:right;color:#d0d0d0}
-.pills{position:fixed;left:50%;bottom:7.5%;transform:translateX(-50%);z-index:30;display:flex;gap:8px;transition:opacity .3s}
+.pills{position:fixed;left:50%;bottom:7.5%;transform:translateX(-50%);z-index:30;display:flex;gap:8px;pointer-events:none;transition:opacity .3s}
 .case .pills,.case .tagline,.case .hint{display:none}
-.pills button{display:flex;align-items:center;gap:8px;padding:11px 15px 11px 11px;border-radius:22px;background:rgba(255,255,255,.09);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);font-size:13px;color:#e5e5e5}
+.hint .ht{display:none}@media (hover:none),(pointer:coarse){.hint .hm{display:none}.hint .ht{display:inline}}
+.pills button{pointer-events:auto;display:flex;align-items:center;gap:8px;padding:11px 15px 11px 11px;border-radius:22px;background:rgba(255,255,255,.09);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);font-size:13px;color:#e5e5e5}
 .pills button:last-child{padding:11px 11px 11px 15px}
-.tagline{position:fixed;left:20px;bottom:16px;z-index:30;color:rgba(255,255,255,.4);display:flex;gap:8px;align-items:center}
-.hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;color:rgba(255,255,255,.45);transition:opacity .8s}
+.tagline{position:fixed;left:20px;bottom:16px;z-index:30;pointer-events:none;color:rgba(255,255,255,.4);display:flex;gap:8px;align-items:center}
+.hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;pointer-events:none;color:rgba(255,255,255,.45);transition:opacity .8s}
 .loader{position:fixed;inset:0;z-index:60;background:#080808;display:grid;place-items:center;padding:0 6vw;text-align:center;transition:opacity .7s ease}
 .loader.done{opacity:0;pointer-events:none}
-.rebus{margin:0;font:500 clamp(30px,4.4vw,64px)/1.08 "Inter",sans-serif;letter-spacing:-.05em;color:#fff;max-width:15em}
+.rebus{margin:0;font:500 clamp(23px,6.2vw,64px)/1.08 "Inter",sans-serif;letter-spacing:-.05em;color:#fff;max-width:15em}
 .rebus .it{display:inline-block;opacity:0;transform:translateY(.35em);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1),filter .6s ease}
 .loader.in .rebus .it{opacity:1;transform:none}
 .rebus svg{width:.8em;height:.8em;vertical-align:-.06em;margin:0 .06em;overflow:visible}
@@ -100,14 +118,29 @@ a:focus-visible,button:focus-visible{outline:2px solid #f5ff3a;outline-offset:3p
 .loader .rebus .it.gone{opacity:0;transform:translateY(-.5em);filter:blur(5px)}
 .fly{position:fixed;z-index:61;margin:0;color:#fff;transition:transform 1s cubic-bezier(.65,0,.35,1),opacity .3s ease .8s}
 .fly svg{width:100%;height:100%;overflow:visible}.fly path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.loadbar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);color:rgba(255,255,255,.4);transition:opacity .4s}
+.loadbar{pointer-events:none;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);color:rgba(255,255,255,.4);transition:opacity .4s}
 .loader.out .loadbar{opacity:0}
+.loader{grid-template-rows:1fr auto 1fr}.loader .rebus{grid-row:2}
+.pick{grid-row:3;align-self:start;display:flex;justify-content:center;gap:8px;margin-top:44px;opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.loader.ask .pick{opacity:1;transform:none;pointer-events:auto}
+.loader.out .pick{opacity:0;transform:translateY(-8px);transition-duration:.35s}
+.loader.gone{visibility:hidden}
+.pick button{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;padding:12px 12px 12px 18px;border-radius:24px;background:rgba(255,255,255,.08);color:#e5e5e5;font-size:15px;
+  opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.7,.2,1),background-color .3s ease,color .3s}
+.loader.ask .pick button{opacity:1;transform:none}
+.loader.ask .pick button:nth-child(2){transition-delay:.09s,.09s,0s,0s}.loader.ask .pick button:nth-child(3){transition-delay:.18s,.18s,0s,0s}
+.pick button .ring{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.pick button:hover,.pick button:focus-visible{background:rgba(255,255,255,.16);color:#fff}
+.pick button:hover .ring,.pick button:focus-visible .ring{transform:translateX(3px)}
+.pick button:active{transform:scale(.96)}
+.pick button canvas.dither{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated}
+.loader.ask .loadbar{opacity:0}
 </style>
 <div class="wallbg"></div><main class="wall" id="wall" data-cursor="drag" aria-label="Projects. Drag, scroll or use the arrow keys to explore."><div class="plane" id="plane"></div><div class="spot" id="spot"></div></main>
 <div class="pills" id="pills"><button id="wallBack" data-cursor="previous"><span class="ring">←</span>Back</button><button id="wallGo" data-cursor="open">Continue<span class="ring">→</span></button></div>
 <p class="tagline mono" aria-hidden="true">✳ Independent design studio</p>
-<p class="hint mono" id="hint" aria-hidden="true">Drag to explore · Scroll to move · Enter to open</p>
-<div class="loader" id="loader"><p class="rebus" id="rebus" aria-label="Vivaan designs and builds little things for the world wide web"></p><p class="loadbar mono" id="loadTxt" aria-hidden="true">Loading 0%</p></div>
+<p class="hint mono" id="hint" aria-hidden="true"><span class="hm">Drag to explore · Scroll to move · Enter to open</span><span class="ht">Swipe to explore · Tap to open</span></p>
+<div class="loader" id="loader"><p class="rebus" id="rebus" aria-label="BaseQ Labs designs and builds little things for the world wide web"></p><nav class="pick" id="pick" aria-label="Where to"><button data-go="work" data-cursor="open">Work<span class="ring">→</span></button><button data-go="blog" data-cursor="open">Blog<span class="ring">→</span></button><button data-go="about" data-cursor="open">About<span class="ring">→</span></button></nav><p class="loadbar mono" id="loadTxt" aria-hidden="true">Loading 0%</p></div>
 
 <style>
 .casev{display:none;position:fixed;inset:4px;border-radius:20px;overflow:hidden auto;overscroll-behavior:contain;background:var(--page);transition:background-color .5s ease}
@@ -146,37 +179,92 @@ body.case{background:#080808}
 .tobck .ring{width:22px;height:22px;font-size:11px}
 .dz{position:relative}
 .dz>canvas.dither{position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);pointer-events:none;image-rendering:pixelated;z-index:2}
-@media(max-width:760px){
-  .hero{grid-template-columns:1fr;height:auto}.hero>.fig{height:70svh}.rcol{grid-template-rows:auto 40svh}
-  .desc .intro,.meta{max-width:none}.desc h1{margin-top:28px}
-  .row,.row.r{grid-template-columns:1fr;height:auto}.row>.fig{height:60svh;order:-1}.tblock{min-height:46svh}.tblock p{margin-left:0}
-  .wide{height:60svh;min-height:0}.para,.foot{padding:72px 20px}.para p,.foot .copy p{max-width:none}.foot{grid-template-columns:1fr}
-  .portraits{grid-template-columns:1fr;height:auto}.portraits>.fig{height:80svh}
-  .ctl{top:10px;right:10px}.backpill{top:52px;left:12px}.mark{left:14px}
+/* Journal, posts and about */
+:root{--body:#3b3b3b}:root[data-theme=dark]{--body:#c9c9c9}
+.casev .cp{transition:opacity .28s ease,transform .28s ease}
+.casev.swap .cp{opacity:0;transform:translateY(10px)}
+.bhead{height:52svh;min-height:380px}
+.bhead .intro,.bhead .meta{margin-left:50%}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.bcard{display:block;height:66svh;min-height:380px;color:#fff;text-decoration:none}
+.bcard.feat{grid-column:1/-1;height:88svh}
+.bcard img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+/* The Work wall's flashlight, cut to each card: one viewport-sized gradient, so the gaps stay light. */
+.bcard .sl{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .65s ease;
+  background:radial-gradient(circle clamp(260px,25vw,420px) at var(--lx,50vw) var(--ly,50vh),rgba(0,0,0,0) 0%,rgba(0,0,0,.07) 30%,rgba(0,0,0,.65) 100%) fixed}
+.bgrid.lit .bcard .sl{opacity:1}
+.bcard::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(128,78,13,0) 50%,rgba(26,16,3,.55))}
+.bcap{position:absolute;left:20px;right:20px;bottom:20px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.bcap h3{margin:0;font:500 clamp(22px,2vw,32px)/1.05 "Inter",sans-serif;letter-spacing:-.04em;max-width:16ch}
+.bcap .mono{text-align:right;color:#d0d0d0}
+.rd{padding:96px 58px;color:var(--body);transition:color .5s}
+.rd .col{max-width:640px;margin-left:45.5%}
+.rd p{margin:0 0 1em;font:400 18px/1.6 "Inter",sans-serif;letter-spacing:-.01em}
+.rd p:last-child{margin-bottom:0}
+.rd p.big{font:500 clamp(22px,2.2vw,32px)/1.05 "Inter",sans-serif;letter-spacing:-.04em;color:var(--para);margin-bottom:1.2em}
+.rd .sig{margin:1.4em 0 0;font:400 46px/1 "Mrs Saint Delafield",cursive;letter-spacing:0;color:var(--body)}
+.pq{padding:56px 58px 0}
+.pq blockquote{margin:0 0 0 45.5%;max-width:16em;font:500 clamp(24px,2.6vw,38px)/1.02 "Inter",sans-serif;letter-spacing:-.045em;color:var(--para);transition:color .5s}
+.nextl{display:block;margin:0 58px;padding:40px 0 0;border-top:1px solid rgba(128,128,128,.25);color:var(--body);text-decoration:none}
+.nextl .mono{display:block;color:var(--para);margin-bottom:12px}
+.nextl b{font:500 clamp(28px,3.2vw,48px)/1 "Inter",sans-serif;letter-spacing:-.05em;transition:color .3s}
+.nextl:hover b{color:var(--para)}
+.mlink{color:#fff;text-decoration:none;border-bottom:1px solid #555;padding-bottom:2px}
+.mlink:hover{border-color:#fff}
+
+/* Phones: the same blocks stacked in one column, each photo at its own shape (as garcy.studio does under 700px) */
+@media(max-width:700px){
+  .hero{grid-template-columns:1fr;grid-template-rows:auto;height:auto;min-height:0}
+  .rcol{grid-template-rows:auto auto}
+  .desc{min-height:360px;padding:90px 24px 24px;gap:40px}
+  .desc .intro{font-size:12px;max-width:none}
+  .meta{font-size:8px;grid-template-columns:44px 1fr;gap:3px;max-width:none}
+  .desc h1{font-size:23px}
+  .logo{min-height:260px}
+  .fig,.wide,.hero>.fig{height:auto;min-height:0;aspect-ratio:var(--ar,16/9)}
+  .row,.row.r,.row.compact,.portraits{grid-template-columns:1fr;height:auto;min-height:0}
+  .tblock{min-height:380px;gap:48px;padding:24px}
+  .tblock p{margin-left:0;max-width:65%;font-size:13px;line-height:1.15}
+  .tblock h2{max-width:75%;font-size:22px}
+  .para{padding:65px 24px}
+  .para p,.foot .copy p{font-size:25px;max-width:none}
+  .foot{grid-template-columns:1fr;padding:65px 24px 110px;gap:40px}
+  .tobck{margin-top:40px}
+  .backpill{top:58px;left:16px}
+  .pills{left:auto;right:12px;bottom:90px;transform:none}
+  .bhead .intro,.bhead .meta{margin-left:0}.bhead{padding-top:110px}
+  .bgrid{grid-template-columns:1fr}.bcard,.bcard.feat{height:auto;min-height:0;aspect-ratio:var(--ar)}.bhead{height:auto;min-height:360px}
+  .rd{padding:56px 24px}.rd .col{margin-left:0}.rd p{font-size:17px}.pq{padding:40px 24px 0}.pq blockquote{margin-left:0}.nextl{margin:0 24px}
+  .ctl .tab{padding:0 8px;font-size:12px}
 }
+@media(max-width:520px){
+  .casev,.wall{border-radius:16px}
+  .mark{top:16px;left:12px}
+  .ctl{right:10px;top:10px;transform:scale(.86);transform-origin:right top}
+  .tagline{left:14px}
+}
+
 </style>
 <div class="casev" id="casev"></div>
 
-<div class="cur" id="cur" aria-hidden="true"><svg viewBox="-40 -40 80 80"><circle class="c-halo" r="8.5"/><circle class="c-ring" r="8.5"/><circle class="c-doth" r="2.6"/><circle class="c-dot" r="1.75"/><g id="curSym"></g></svg></div>
+<div class="cur" id="cur" aria-hidden="true"><svg viewBox="-40 -40 80 80"><circle class="c-ring" r="8.5"/><circle class="c-dot" r="1.75"/><g id="curSym"></g></svg></div>
 <style>
 /* Cursor: one small instrument. Native cursor is hidden only once this layer is running (html.cur-on). */
 @media (pointer:fine){html.cur-on,html.cur-on *{cursor:none!important}
  html.cur-on [data-cursor=native],html.cur-on [data-cursor=native] *{cursor:auto!important}
+ html.cur-on :is(input,textarea,select,[contenteditable]){cursor:text!important}
  html.cur-on [data-cursor=native] [data-cursor]:not([data-cursor=native]),html.cur-on [data-cursor=native] [data-cursor]:not([data-cursor=native]) *{cursor:none!important}}
-.cur{position:fixed;left:0;top:0;width:80px;height:80px;margin:-40px 0 0 -40px;z-index:90;pointer-events:none;opacity:0;transition:opacity .18s;will-change:transform}
+.cur{position:fixed;left:0;top:0;width:80px;height:80px;margin:-40px 0 0 -40px;z-index:90;pointer-events:none;opacity:0;transition:opacity .2s ease;mix-blend-mode:difference;will-change:transform}
 .cur.vis{opacity:1}.cur.hid{opacity:0!important;transition:none}
-.cur svg{display:block;width:80px;height:80px;overflow:visible;transition:transform .12s ease}
+.cur svg{display:block;width:80px;height:80px;overflow:visible;transition:transform .2s cubic-bezier(.2,.7,.2,1)}
 .cur.press svg{transform:scale(.86)}
-.c-halo{fill:none;stroke:rgba(var(--bgr),.5);stroke-width:2.6}
-.c-ring{fill:rgba(var(--bgr),0);stroke:var(--ink);stroke-width:.9;transition:fill .18s}
-.c-dot,.c-doth{transform-box:view-box;transform-origin:50% 50%;transition:transform .17s cubic-bezier(.2,.7,.2,1),opacity .17s}
-.c-dot{fill:var(--ink)}.c-doth{fill:rgba(var(--bgr),.5)}
-.cur[data-s=hover] .c-dot{transform:scale(.7);opacity:.55}
-.cur.sym .c-dot,.cur.sym .c-doth{transform:scale(0);opacity:0}
-.cur [data-sym]{opacity:0;transform:scale(.55);transform-box:view-box;transform-origin:50% 50%;transition:transform .17s cubic-bezier(.2,.7,.2,1),opacity .14s}
-.cur [data-sym].on{opacity:1;transform:none}
-.cur [data-sym] path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.cur [data-sym] .h{stroke:rgba(var(--bgr),.62);stroke-width:3}.cur [data-sym] .k{stroke:var(--ink);stroke-width:1.15}
+.c-ring{fill:none;stroke:#fff;stroke-width:1.15}
+.c-dot{fill:#fff;transform-box:view-box;transform-origin:50% 50%;transition:transform .2s cubic-bezier(.2,.7,.2,1),opacity .2s ease}
+.cur[data-s=hover] .c-dot{transform:scale(.6)}
+.cur.sym .c-dot{transform:scale(0);opacity:0}
+.cur [data-sym]{opacity:0;transform:scale(.5);transform-box:view-box;transform-origin:50% 50%;transition:transform .2s cubic-bezier(.2,.7,.2,1),opacity .14s ease}
+.cur [data-sym].on{opacity:1;transform:none;transition-delay:.03s}
+.cur [data-sym] path{fill:none;stroke:#fff;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 @media (pointer:coarse),(hover:none),(forced-colors:active){.cur{display:none}}
 </style>
 
@@ -219,7 +307,7 @@ function ditherReveal(el){if(still)return;const w=el.clientWidth+4,h=el.clientHe
   const step=now=>{const n=Math.min(ord.length,Math.floor((now-t0)/dur*ord.length));for(;done<n;done++){const i=ord[done];g.clearRect((i%cols)*b,Math.floor(i/cols)*b,b,b)}
     if(done<ord.length)requestAnimationFrame(step);else c.remove()};requestAnimationFrame(step)}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;io.unobserve(t);
-  if(t.dataset.px)pixelReveal(t,t.dataset.px);else ditherReveal(t)}),{threshold:.12});
+  if(t.dataset.px)pixelReveal(t,t.dataset.px,+(t.dataset.d||0));else ditherReveal(t)}),{threshold:.12});
 
 // ---------- Home: the project wall ----------
 // A flat grid drawn as if on a shallow dome: every card's corners are pushed outwards by how far they sit from the
@@ -229,7 +317,7 @@ let x=0,y=0,tx=0,ty=0,vx=0,vy=0,dragging=false,moved=0,litKey='',intro=true;
 let mx=-1e4,my=-1e4,lens=0,lensT=0,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const cells=new Map();
 function sizes(){const r=wall.getBoundingClientRect();W=r.width;H=r.height;cw=Math.min(560,Math.max(245,innerWidth/3.12));ch=cw*1.087;gap=Math.max(4,cw*.014);sx=cw+gap;sy=ch+gap;
-  wall.style.setProperty('--rad',(cw*.036).toFixed(1)+'px')}
+  wall.style.setProperty('--rad',(cw*.036).toFixed(1)+'px');wall.style.setProperty('--ps',(cw/458).toFixed(3))}
 const itemAt=(c,r)=>((c+r*3)%P.length+P.length)%P.length;
 function cardEl(c,r){const k=c+','+r;let e=cells.get(k);if(e)return e;const p=P[itemAt(c,r)];
   e=document.createElement('div');e.className='cardw';e.dataset.c=c;e.dataset.r=r;
@@ -265,6 +353,9 @@ function layoutWall(){
 const centred=()=>itemAt(Math.round(x/sx),Math.round(y/sy));
 function nudge(dc,dr){tx+=dc*sx*.7;ty+=dr*sy*.7}
 function glideTo(c,r){tx=c*sx;ty=r*sy}
+// The top and bottom bands of the wall step one row up or down; the cursor shows an arrow there.
+function edgeZone(px,py,t){if(view!=='wall'||intro||busy||!t||!t.closest('#wall'))return '';const cd=t.closest('.card');if(cd&&cd.dataset.cursor==='open')return '';const r=wall.getBoundingClientRect(),band=Math.max(64,r.height*.13);
+  return py<r.top+band?'up':py>r.bottom-band?'down':''}
 addEventListener('wheel',e=>{if(view!=='wall')return;e.preventDefault();const m=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;tx+=e.deltaX*m;ty+=e.deltaY*m},{passive:false});
 let dx0=0,dy0=0,tx0=0,ty0=0,mult=1.5,lastPt=0,lpx=0,lpy=0;
 wall.addEventListener('pointerdown',e=>{if(e.button)return;dragging=true;moved=0;mult=e.pointerType==='mouse'?1.5:2.5;dx0=e.clientX;dy0=e.clientY;tx0=tx;ty0=ty;vx=vy=0;lpx=e.clientX;lpy=e.clientY;lastPt=performance.now();wall.setPointerCapture(e.pointerId)});
@@ -278,10 +369,12 @@ wall.addEventListener('pointermove',e=>{
 wall.addEventListener('pointerleave',()=>{lensT=0;spot.classList.remove('on')});
 const endDrag=()=>{if(!dragging)return;dragging=false;if(performance.now()-lastPt>80)vx=vy=0};
 wall.addEventListener('pointerup',endDrag);wall.addEventListener('pointercancel',endDrag);
-wall.addEventListener('click',e=>{const hit=document.elementFromPoint(e.clientX,e.clientY),a=(hit||e.target).closest('.card');if(!a)return;e.preventDefault();if(e.detail&&moved>5)return;
+wall.addEventListener('click',e=>{const hit=document.elementFromPoint(e.clientX,e.clientY);
+  if(e.pointerType!=='touch'&&fine&&!(e.detail&&moved>5)){const z=edgeZone(e.clientX,e.clientY,hit);if(z){e.preventDefault();glideTo(Math.round(tx/sx),Math.round(ty/sy)+(z==='up'?-1:1));return}}
+  const a=(hit||e.target).closest('.card');if(!a)return;e.preventDefault();if(e.detail&&moved>5)return;
   const w=a.parentElement,c=+w.dataset.c,r=+w.dataset.r;if(c+','+r===litKey)openCase(itemAt(c,r),w);else glideTo(c,r)});
 $('wallBack').onclick=()=>glideTo(Math.round(tx/sx)-1,Math.round(ty/sy));$('wallGo').onclick=()=>openCase(centred(),cells.get(litKey));
-addEventListener('keydown',e=>{if(view!=='wall')return;const k={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key];
+addEventListener('keydown',e=>{if(view!=='wall'||intro||busy)return;const k={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key];
   if(k){e.preventDefault();nudge(k[0],k[1])}else if(e.key===' '&&!e.target.closest('button,a')){e.preventDefault();ty+=innerHeight*.85}
   else if(e.key==='Enter'&&!e.target.closest('button,.ctl,.backpill,.mark')){e.preventDefault();openCase(centred())}else if(e.key==='Home'){tx=ty=0}});
 let lastT=performance.now(),px=0,py=0;
@@ -301,33 +394,50 @@ const GLYPH={
  hammer:['M5 5.5h9.5l3 2.5v2H5z','M10.5 10v10'],
  bits:['M3.5 14.5h5v5h-5z','M10 6.5h5v5h-5z','M16 13.5h4.5v4.5H16z'],
  globe:['M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18z','M3 12h18','M12 3c3.2 3.4 3.2 14.6 0 18','M12 3c-3.2 3.4-3.2 14.6 0 18']};
-const RB=[[['g','star'],['w','Vivaan'],['g','pencil'],['w','designs']],[['w','and'],['g','hammer'],['w','builds'],['w','little'],['g','bits'],['w','things']],[['w','for'],['w','the'],['w','world'],['w','wide'],['w','web'],['g','globe']]];
+const RB=[[['g','star'],['w','BaseQ'],['w','Labs'],['g','pencil'],['w','designs']],[['w','and'],['g','hammer'],['w','builds'],['w','little'],['g','bits'],['w','things']],[['w','for'],['w','the'],['w','world'],['w','wide'],['w','web'],['g','globe']]];
 const svgOf=v=>'<svg viewBox="0 0 24 24">'+GLYPH[v].map(p=>'<path pathLength="1" d="'+p+'"/>').join('')+'</svg>';
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-async function startWall(){sizes();layoutWall();
+// The intro plays on arrival and again from the Intro tab. It resolves with where the visitor chose to go.
+async function playIntro(first){
+  intro=true;const ld=$('loader');ld.className='loader';ld.offsetWidth;
   let i=0;$('rebus').innerHTML=RB.map(line=>line.map(([k,v])=>{const d=' aria-hidden="true" style="transition-delay:'+(0.12+(i++)*0.1).toFixed(2)+'s"';
     return k==='w'?'<span class="it w"'+d+'>'+v+'</span>':'<span class="it g" data-g="'+v+'"'+d+'>'+svgOf(v)+'</span>'}).join(' ')).join('<br>');
-  const ld=$('loader');ld.offsetWidth;ld.classList.add('in');
+  ld.offsetWidth;ld.classList.add('in');
   let skip;const skipped=new Promise(r=>skip=r),sk=()=>skip();
-  addEventListener('keydown',sk);addEventListener('pointerdown',sk);addEventListener('wheel',sk,{passive:true});
-  const imgs=[...new Set(P.map(p=>V(p.s[0])))];let n=0;
-  const loaded=Promise.race([Promise.all(imgs.map(s=>loadImg(s).then(()=>{n++;$('loadTxt').textContent='Loading '+Math.round(n/imgs.length*100)+'%'}))),wait(6000)]);
-  await Promise.race([Promise.all([loaded,wait(still?900:3300)]),skipped.then(()=>wait(60))]);
-  removeEventListener('keydown',sk);removeEventListener('pointerdown',sk);removeEventListener('wheel',sk);
+  addEventListener('keydown',sk);addEventListener('wheel',sk,{passive:true});
+  let loaded=wait(0);
+  if(first){const imgs=[...new Set(P.map(p=>V(p.s[0])))];let n=0;
+    loaded=Promise.race([Promise.all(imgs.map(s=>loadImg(s).then(()=>{n++;$('loadTxt').textContent='Loading '+Math.round(n/imgs.length*100)+'%'}))),wait(6000)])}
+  else $('loadTxt').textContent='';
+  await Promise.race([Promise.all([loaded,wait(still?900:first?2900:2400)]),skipped.then(()=>loaded)]);
+  removeEventListener('keydown',sk);removeEventListener('wheel',sk);
+  // A direct link on first load goes straight there; otherwise the visitor picks where to go.
+  let dest=null;
+  if(!(first&&location.hash)){ld.classList.add('ask');
+    if(!still)[...$('pick').children].forEach((b,j)=>setTimeout(()=>ditherReveal(b),j*90));
+    dest=await new Promise(res=>{$('pick').onclick=e=>{const b=e.target.closest('[data-go]');if(b)res(b.dataset.go)};
+      const k=e=>{if(e.key==='Enter'&&!e.target.closest('button')){removeEventListener('keydown',k);res('work')}};addEventListener('keydown',k);
+      if(first)addEventListener('hashchange',()=>res(null),{once:true})})}
   // Outro: the star flies into the wordmark, the other drawings and the words lift away.
   ld.classList.add('out');
-  if(!still){const st=$('markStar').getBoundingClientRect();
+  if(!still){const st=$('mark').getBoundingClientRect();
     ld.querySelectorAll('.g').forEach(g=>{const r=g.getBoundingClientRect();
       if(g.dataset.g==='star'){const f=document.createElement('div');f.className='fly';f.innerHTML=svgOf('star');
         Object.assign(f.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.appendChild(f);g.style.visibility='hidden';f.offsetWidth;
-        const sc=st.width/r.width;f.style.transform='translate('+(st.left+st.width/2-r.left-r.width/2)+'px,'+(st.top+st.height/2-r.top-r.height/2)+'px) scale('+sc+')';f.style.opacity=0;
+        const sc=st.height/r.height;f.style.transform='translate('+(st.left+st.width/2-r.left-r.width/2)+'px,'+(st.top+st.height/2-r.top-r.height/2)+'px) scale('+sc+')';f.style.opacity=0;
         setTimeout(()=>f.remove(),1300)}else g.classList.add('gone')});
     ld.querySelectorAll('.w').forEach((w,i)=>{w.style.transitionDelay=(i*0.03)+'s';w.classList.add('gone')});
     await wait(650)}
-  ld.classList.add('done');intro=false;setTimeout(()=>ld.remove(),900);
+  ld.classList.add('done');intro=false;setTimeout(()=>{if(ld.classList.contains('done'))ld.classList.add('gone')},800);
+  return dest}
+async function startWall(){sizes();layoutWall();
+  const dest=await playIntro(true);
   [...cells.values()].map(e=>{const r=e.getBoundingClientRect();return[e,Math.hypot(r.left+r.width/2-W/2,r.top+r.height/2-H/2)]}).sort((a,b)=>a[1]-b[1])
     .forEach(([e,d])=>{const c=+e.dataset.c,r=+e.dataset.r;pixelReveal(e.firstChild,V(P[itemAt(c,r)].s[0]),Math.min(900,d*.9))});
+  if(dest&&dest!=='work')go(dest);
+  setTab();navHint();
   setTimeout(()=>$('hint').style.opacity=0,4200)}
+async function replayIntro(){if(busy||intro)return;navOpen(false);const dest=await playIntro(false);if(dest)go(dest==='work'?'':dest)}
 
 // ---------- Project case studies ----------
 // One recipe of blocks, the same order for every project. Placeholder text marks what to write.
@@ -335,7 +445,7 @@ function caseHTML(p,i){
   const meta='<dl class="meta mono"><dt>Client</dt><dd>'+esc(p.n)+'</dd><dt>Field</dt><dd>'+esc(p.d)+'</dd><dt>Services</dt><dd>'+p.cr.map(esc).join(', ')+'</dd><dt>Year</dt><dd>'+esc(p.y)+'</dd></dl>';
   const lede=p.t.replace(/^Placeholder:\s*/,'').replace(/^./,c=>c.toUpperCase());
   const pool=[p.s[1],p.s[2],p.x[0],p.s[3],p.x[1],p.x[2],p.s[0]];let k=0;const nextImg=()=>L(pool[k++%pool.length]);
-  const fig=(src,cls)=>'<figure class="fig'+(cls?' '+cls:'')+'" data-px="'+src+'"><img alt="" src="'+src+'"></figure>';
+  const fig=(src,cls)=>'<figure class="fig'+(cls?' '+cls:'')+'" style="--ar:'+(src.includes('/v')?'900/1250':'16/9')+'" data-px="'+src+'"><img alt="" src="'+src+'"></figure>';
   const wide=()=>fig(nextImg(),'wide');
   const tb=(h,ps)=>'<div class="tblock"><div>'+ps.map(t=>'<p class="dz">'+t+'</p>').join('')+'</div><h2 class="dz">'+h+'</h2></div>';
   const row=(side,h,ps,extra)=>{const im=fig(nextImg());return '<div class="row'+(side==='r'?' r':'')+(extra?' '+extra:'')+'">'+(side==='r'?im+tb(h,ps):tb(h,ps)+im)+'</div>'};
@@ -359,89 +469,211 @@ function caseHTML(p,i){
    para(['Placeholder: what the work set out to prove, in a sentence or two.','Placeholder: one more line before the close.'])+
    wide()+
    '<footer class="foot"><div class="copy"><p class="dz">Placeholder: where the project stands now.</p><p class="dz">Placeholder: one more line to close.</p>'+
-     '<a class="tobck" href="#" data-cursor="previous"><span class="ring">←</span>Back to projects</a></div><div>'+meta+'</div></footer></article>'}
+     back('','Back to work')+'</div><div>'+meta+'</div></footer></article>'}
 let view='wall';
-let shown='',busy=false;
+// ---------- Journal and About (placeholders: replace with your own) ----------
+const B=[
+ {n:'On building in public',c:'#d9c9a8',s:[180,0,3],d:'Process',y:'Nov 2026',r:'6 min read',t:'Why I share unfinished work, and what it has taught me.'},
+ {n:'Notes on type',c:'#c9c3b8',s:[486,885,403],d:'Typography',y:'Oct 2026',r:'4 min read',t:'Small lessons from setting a lot of letters.'},
+ {n:'Why I make tiny tools',c:'#b7c4d6',s:[668,366,119],d:'Making',y:'Sep 2026',r:'5 min read',t:'The case for apps that do one thing well.'},
+ {n:'A reading list',c:'#d8b9a0',s:[1073,367,1010],d:'Reading',y:'Aug 2026',r:'3 min read',t:'Books that changed how I think about design.'},
+ {n:'Designing for the screen',c:'#c3d0c2',s:[535,531,250],d:'Design',y:'Jul 2026',r:'7 min read',t:'What a website gains when it moves like an object.'},
+ {n:'Small studios, big ideas',c:'#d6c2d8',s:[528,526,533],d:'Essay',y:'Jun 2026',r:'5 min read',t:'On doing ambitious work with a tiny team.'},
+ {n:'Field notes',c:'#c8c8c0',s:[1008,175,39],d:'Journal',y:'May 2026',r:'2 min read',t:'Odds and ends from the last few months.'}];
+const PI=id=>'img/p'+id+'.jpg';
+const figT=(src,cls,ar)=>'<figure class="fig'+(cls?' '+cls:'')+'" style="--ar:'+(ar||'16/9')+'" data-px="'+src+'"><img alt="" src="'+src+'"></figure>';
+const back=(to,label)=>'<a class="tobck" href="#'+to+'" data-to="'+to+'" data-cursor="previous"><span class="ring">←</span>'+label+'</a>';
+function blogHTML(){
+  const card=(p,i)=>'<a class="fig bcard'+(i===0?' feat':'')+'" href="#blog/'+slug(p.n)+'" data-cursor="open" style="--ar:'+(i===0?'16/9':'4/3')+'" data-d="'+i*70+'" data-px="'+PI(p.s[0])+'"><img alt="" src="'+PI(p.s[0])+'"><span class="sl"></span><span class="bcap"><h3>'+esc(p.n)+'</h3><span class="mono">'+esc(p.d)+'<br>'+esc(p.y)+'<br>'+esc(p.r)+'</span></span></a>';
+  return '<article class="cp"><section class="desc bhead"><div><p class="intro dz">Placeholder: a line on what the journal is for, notes from the studio, essays, and things learned along the way.</p>'+
+    '<dl class="meta mono"><dt>Posts</dt><dd>'+B.length+'</dd><dt>Topics</dt><dd>Process, type, tools, reading</dd><dt>Updated</dt><dd>'+esc(B[0].y)+'</dd></dl></div>'+
+    '<h1 class="dz">Journal<span>Notes, essays and things I am learning.</span></h1></section>'+
+    '<div class="bgrid">'+B.map(card).join('')+'</div>'+
+    '<footer class="foot"><div class="copy"><p class="dz">Placeholder: how often you write, and where else people can follow along.</p>'+back('','Back to work')+'</div><div></div></footer></article>'}
+// A post: title panel, one lead photo, the writing, one pause (photo + quote line), the rest of the writing.
+function postHTML(i){const p=B[i],nx=B[(i+1)%B.length];
+  const meta='<dl class="meta mono"><dt>Topic</dt><dd>'+esc(p.d)+'</dd><dt>Date</dt><dd>'+esc(p.y)+'</dd><dt>Reading</dt><dd>'+esc(p.r)+'</dd><dt>Author</dt><dd>Vivaan</dd></dl>';
+  const ps=a=>a.map(t=>'<p>'+t+'</p>').join('');
+  return '<article class="cp post">'+
+   '<section class="desc bhead"><div><p class="intro dz">'+esc(p.t)+'</p>'+meta+'</div><h1 class="dz">'+esc(p.n)+'<span>Journal №'+String(i+1).padStart(2,'0')+'</span></h1></section>'+
+   figT(PI(p.s[1]),'wide')+
+   '<section class="rd"><div class="col">'+
+     '<p class="big dz">Placeholder: open with the one idea the whole post hangs on, in a sentence or two.</p>'+
+     ps(['Placeholder: this is your space to write. Keep the paragraphs short, one thought each, and bring in an example as soon as an idea needs one.',
+         'Placeholder: a second paragraph that builds on the first, with a concrete detail from your own work, a project, a mistake, a moment.',
+         'Placeholder: a third paragraph that sets up the turn in the middle of the post.'])+
+   '</div></section>'+
+   figT(PI(p.s[2]),'wide')+
+   '<section class="pq"><blockquote class="dz">Placeholder: one line from the second half, worth reading twice.</blockquote></section>'+
+   '<section class="rd"><div class="col">'+
+     ps(['Placeholder: pick up where the first half left off. This is where the quote above comes from.',
+         'Placeholder: what you learned, what you would do differently, or what you are trying next.',
+         'Placeholder: a short closing paragraph.'])+
+     '<p class="sig">Vivaan</p>'+
+   '</div></section>'+
+   '<a class="nextl" href="#blog/'+slug(nx.n)+'" data-cursor="open"><span class="mono">Next post</span><b>'+esc(nx.n)+'</b></a>'+
+   '<footer class="foot"><div class="copy"><p class="dz">Thanks for reading.</p>'+back('blog','Back to the journal')+'</div><div>'+meta+'</div></footer></article>'}
+function aboutHTML(){
+  const meta='<dl class="meta mono"><dt>Studio</dt><dd>BaseQ Labs</dd><dt>Founder</dt><dd>Vivaan</dd><dt>Since</dt><dd>2026</dd><dt>Focus</dt><dd>Identity, web, small tools</dd></dl>';
+  return '<article class="cp">'+
+   '<div class="hero">'+figT(V(1059),'','900/1250')+'<div class="rcol"><section class="desc"><div><p class="intro dz">BaseQ Labs is a one-person design studio. Placeholder: two or three lines on who you are and what you make.</p>'+meta+'</div>'+
+     '<h1 class="dz">BaseQ Labs<span>Little things for the world wide web.</span></h1></section><div class="logo" style="background:#f5ff3a;color:#0d0d0d"><b class="dz">B✳</b></div></div></div>'+
+   '<section class="para"><p class="dz">Placeholder: how you work, in plain words.</p><p class="dz">Placeholder: what you care about when you make something.</p><p class="dz">Placeholder: who you would like to work with.</p></section>'+
+   '<div class="row"><div class="tblock"><div><p class="dz">Placeholder: the kinds of projects you take on, and how to start a conversation.</p><p><a class="mlink" href="mailto:hello@example.com" data-cursor="external">hello@example.com ↗</a></p></div><h2 class="dz">Have something small and careful in mind?</h2></div>'+figT(L(P[3].s[1]))+'</div>'+
+   '<footer class="foot"><div class="copy"><p class="dz">Placeholder: one line to close.</p>'+back('','Back to work')+'</div><div>'+meta+'</div></footer></article>'}
+
+// The journal grid borrows the wall's light: a flashlight that follows the cursor and photos that lean towards it.
+let journalY=0;
+function journalMove(e){const g=$('casev').querySelector('.bgrid');if(!g||e.pointerType!=='mouse'||!fine||still||busy)return;
+  const over=e.target.closest&&e.target.closest('.bgrid');
+  if(!over){if(g.classList.contains('lit'))journalLeave(g);return}
+  g.classList.add('lit');g.style.setProperty('--lx',e.clientX+'px');g.style.setProperty('--ly',e.clientY+'px');
+  g.querySelectorAll('.bcard').forEach(c=>{const r=c.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,R=r.width*1.5,
+    f=Math.exp(-((e.clientX-cx)**2+(e.clientY-cy)**2)/(R*R)),ix=Math.max(-1,Math.min(1,(e.clientX-cx)/r.width))*12*f,iy=Math.max(-1,Math.min(1,(e.clientY-cy)/r.height))*12*f;
+    c.querySelector('img').style.transform='translate3d('+ix.toFixed(1)+'px,'+iy.toFixed(1)+'px,0) scale(1.04)'})}
+function journalLeave(g){g.classList.remove('lit');g.querySelectorAll('.bcard img').forEach(i=>i.style.transform='')}
+$('casev').addEventListener('pointermove',journalMove,{passive:true});
+$('casev').addEventListener('scroll',()=>{const g=$('casev').querySelector('.bgrid.lit');if(g)journalLeave(g)},{passive:true});
+$('casev').addEventListener('pointerleave',()=>{const g=$('casev').querySelector('.bgrid');if(g)journalLeave(g)});
+// Into a post: the card breaks into pixels, the journal pushes towards it, and the post rises.
+async function divePost(card,h){busy=true;const cv=$('casev'),art=cv.querySelector('.cp'),g=art.querySelector('.bgrid');if(g)journalLeave(g);journalY=cv.scrollTop;
+  pixelOut(card,card.querySelector('img').getAttribute('src'));
+  const ar=art.getBoundingClientRect(),cr=card.getBoundingClientRect();
+  art.style.transformOrigin=(cr.left+cr.width/2-ar.left)+'px '+(cr.top+cr.height/2-ar.top)+'px';
+  art.style.transition='transform .65s cubic-bezier(.7,0,.84,0) .15s,opacity .4s ease .5s';art.style.transform='scale(2.8)';art.style.opacity='0';
+  await wait(900);render(h);arrive(h);
+  const na=cv.querySelector('.cp');na.style.transition='none';na.style.transform='translateY(14vh)';na.style.opacity='0';na.offsetWidth;
+  na.style.transition='transform .95s '+ease+',opacity .5s ease';na.style.transform='none';na.style.opacity='1';
+  await wait(960);na.style.transition=na.style.transform=na.style.opacity='';busy=false}
+// Back to the journal: the grid comes back together from slightly too close.
+async function settleJournal(h){busy=true;const cv=$('casev'),old=cv.querySelector('.cp');
+  old.style.transition='transform .45s '+ease+',opacity .35s ease';old.style.transform='translateY(8vh)';old.style.opacity='0';
+  await wait(420);render(h);arrive(h);cv.scrollTop=journalY;
+  const na=cv.querySelector('.cp');na.style.transition='none';na.style.transformOrigin='50% '+(cv.scrollTop+cv.clientHeight/2)+'px';na.style.transform='scale(1.12)';na.style.opacity='.4';na.offsetWidth;
+  na.style.transition='transform 1s cubic-bezier(.2,.7,.2,1),opacity .7s ease';na.style.transform='none';na.style.opacity='1';
+  await wait(1000);na.style.transition=na.style.transform=na.style.opacity=na.style.transformOrigin='';busy=false}
+
+// ---------- Pages and routing ----------
+let shown='',busy=false,pending='';
 const ease='cubic-bezier(.76,0,.24,1)';
+function pageFor(h){const i=P.findIndex(p=>slug(p.n)===h);if(i>=0)return{html:()=>caseHTML(P[i],i),title:P[i].n};
+  if(h==='blog')return{html:blogHTML,title:'Journal'};if(h==='about')return{html:aboutHTML,title:'About'};
+  if(h.startsWith('blog/')){const j=B.findIndex(p=>slug(p.n)===h.slice(5));if(j>=0)return{html:()=>postHTML(j),title:B[j].n}}return null}
+function render(h){const pg=pageFor(h),cv=$('casev');cv.innerHTML=pg.html();cv.scrollTop=0;cv.querySelectorAll('[data-px],.dz').forEach(el=>io.observe(el));document.title=pg.title+' · BaseQ Labs'}
+function setTab(){const k=!shown||P.some(p=>slug(p.n)===shown)?'work':shown.split('/')[0];
+  document.querySelectorAll('.ctl .tab').forEach(t=>t.toggleAttribute('aria-current',false)||t.dataset.tab===k&&t.setAttribute('aria-current','page'))}
+function arrive(h){shown=h;view='case';document.body.classList.add('case');if(location.hash.slice(1)!==h)location.hash=h;setTab()}
 // Dive in: the card breaks into pixels, the wall pushes towards it, and the project page rises from below.
-async function openCase(i,w){if(busy)return;w=w||cells.get(litKey);const sl=slug(P[i].n);
-  if(still||!w||view!=='wall'){location.hash=sl;return}
+async function openCase(i,w){const sl=slug(P[i].n);w=w||cells.get(litKey);if(busy)return;pending=sl;
+  if(view!=='wall'){go(sl);return}
+  if(still||!w){render(sl);arrive(sl);return}
   busy=true;view='dive';const cv=$('casev');
-  cv.innerHTML=caseHTML(P[i],i);cv.scrollTop=0;cv.style.transition='none';cv.style.transform='translateY(102%)';
-  document.body.classList.add('diving');cv.querySelectorAll('[data-px],.dz').forEach(el=>io.observe(el));
+  render(sl);cv.style.transition='none';cv.style.transform='translateY(102%)';document.body.classList.add('diving');
   pixelOut(w.firstChild,V(P[i].s[0]));
   const wr=wall.getBoundingClientRect(),cr=w.getBoundingClientRect();
   plane.style.transformOrigin=(cr.left+cr.width/2-wr.left)+'px '+(cr.top+cr.height/2-wr.top)+'px';
   plane.style.transition='transform .65s cubic-bezier(.7,0,.84,0) .15s,opacity .4s ease .5s';plane.style.transform='scale(2.8)';plane.style.opacity='0';
   await wait(260);cv.offsetWidth;cv.style.transition='transform .95s '+ease;cv.style.transform='none';
-  await wait(980);
-  shown=sl;location.hash=sl;document.body.classList.remove('diving');showCase(i,true);
-  cv.style.transition=cv.style.transform='';resetPlane();busy=false}
+  await wait(980);finishRise()}
+// From the wall to the journal or about: no pixels, the wall eases back and the page rises.
+async function risePage(h){busy=true;view='dive';const cv=$('casev');
+  render(h);cv.style.transition='none';cv.style.transform='translateY(102%)';document.body.classList.add('diving');
+  plane.style.transformOrigin='50% 50%';plane.style.transition='transform 1s '+ease+',opacity .8s ease .15s';plane.style.transform='scale(.92)';plane.style.opacity='.25';
+  await wait(80);cv.offsetWidth;cv.style.transition='transform .95s '+ease;cv.style.transform='none';
+  await wait(980);finishRise()}
+function finishRise(){const cv=$('casev');arriveFromRise();cv.style.transition=cv.style.transform='';resetPlane();busy=false}
+function arriveFromRise(){document.body.classList.remove('diving');arrive(pending)}
+// Between pages: a quick fade, then the next page reveals itself as usual.
+async function swapPage(h){busy=true;const cv=$('casev');cv.classList.add('swap');await wait(still?0:280);render(h);arrive(h);cv.classList.remove('swap');busy=false}
+function go(h){if(busy||h===shown&&(h===''?view==='wall':view==='case'))return;pending=h;
+  if(h===''){if(view==='case')closeCase();return}
+  if(!pageFor(h))return;
+  const i=P.findIndex(p=>slug(p.n)===h);
+  if(view==='wall'){if(i>=0)openCase(i);else if(still){render(h);arrive(h)}else risePage(h)}
+  else if(!still&&h==='blog'&&shown.startsWith('blog/'))settleJournal(h);else swapPage(h)}
 function resetPlane(){plane.style.transition='none';plane.style.transform=plane.style.opacity='';plane.querySelectorAll('canvas').forEach(c=>c.remove());plane.offsetWidth;plane.style.transition=''}
-// Back: the page falls away and the wall settles back into place.
-async function closeCase(){if(busy)return;if(still||view!=='case'){location.hash='';return}
+// Back to the wall: the page falls away and the wall settles back into place.
+async function closeCase(){if(busy)return;if(still||view!=='case'){showWall();history.pushState(null,'',location.pathname+location.search);return}
   busy=true;const cv=$('casev');view='wall';
   document.body.classList.add('leaving');document.body.classList.remove('case');
   plane.style.transition='none';plane.style.transform='scale(1.12)';plane.style.opacity='.4';plane.offsetWidth;
   plane.style.transition='transform 1s cubic-bezier(.2,.7,.2,1) .2s,opacity .7s ease .2s';plane.style.transform='none';plane.style.opacity='1';
   cv.style.transition='transform .8s '+ease;cv.style.transform='translateY(102%)';
-  await wait(820);shown='';history.pushState(null,'',location.pathname+location.search);
+  await wait(820);history.pushState(null,'',location.pathname+location.search);
   document.body.classList.remove('leaving');showWall();cv.style.transition=cv.style.transform='';resetPlane();busy=false}
 function pixelOut(box,src){const w=box.clientWidth,h=box.clientHeight,c=document.createElement('canvas');c.width=w;c.height=h;c.style.zIndex=3;box.appendChild(c);const g=c.getContext('2d');
   loadImg(src).then(im=>{if(!im)return;const ia=im.naturalWidth/im.naturalHeight,ba=w/h;let sw,sh,sx,sy;
     if(ia>ba){sh=im.naturalHeight;sw=sh*ba;sx=(im.naturalWidth-sw)/2;sy=0}else{sw=im.naturalWidth;sh=sw/ba;sx=0;sy=(im.naturalHeight-sh)/2}
     const o=document.createElement('canvas'),og=o.getContext('2d');[3,6,12,22,36,56].forEach((s,k)=>setTimeout(()=>{const cw=Math.max(1,Math.round(w/s)),ch=Math.max(1,Math.round(h/s));
       o.width=cw;o.height=ch;og.drawImage(im,sx,sy,sw,sh,0,0,cw,ch);g.imageSmoothingEnabled=false;g.drawImage(o,0,0,cw,ch,0,0,w,h)},k*80))})}
-function showCase(i,keep){view='case';document.body.classList.add('case');const cv=$('casev');shown=slug(P[i].n);
-  if(!keep){cv.innerHTML=caseHTML(P[i],i);cv.scrollTop=0;cv.querySelectorAll('[data-px],.dz').forEach(el=>io.observe(el))}
-  document.title=P[i].n+' · BaseQ'}
-function showWall(){view='wall';shown='';document.body.classList.remove('case');$('casev').innerHTML='';document.title='BaseQ'}
-function route(){if(busy)return;const h=location.hash.slice(1),i=P.findIndex(p=>slug(p.n)===h);
-  if(i>=0){if(h!==shown||view!=='case')showCase(i)}else showWall()}
+function showWall(){view='wall';shown='';document.body.classList.remove('case');$('casev').innerHTML='';document.title='BaseQ Labs';setTab()}
+// Browser back/forward and typed links: no animation, just go there.
+function route(){if(busy)return;const h=location.hash.slice(1);if(h===shown&&(h?view==='case':view==='wall'))return;
+  if(h&&pageFor(h)){render(h);arrive(h)}else showWall()}
 addEventListener('hashchange',route);
-const toWall=e=>{e.preventDefault();if(view==='case')closeCase();else if(location.hash)location.hash=''};
-$('backPill').onclick=toWall;$('homeBtn').onclick=toWall;$('mark').onclick=toWall;
-$('casev').addEventListener('click',e=>{if(e.target.closest('.tobck'))toWall(e)});
+const nav=to=>e=>{e.preventDefault();go(to)};
+$('backPill').onclick=e=>{e.preventDefault();go(shown.startsWith('blog/')?'blog':'')};
+$('mark').onclick=nav('');
+// Navbar: the yellow mark opens it sideways; it folds back up when left alone.
+const navEl=$('nav'),navMore=$('navMore');let navT=0;
+function navOpen(v){navEl.classList.toggle('open',v);navMore.style.width=v?navMore.scrollWidth+'px':'0px';$('homeBtn').setAttribute('aria-expanded',v);$('homeBtn').setAttribute('aria-label',v?'Close menu':'Menu');clearTimeout(navT);if(v)navIdle(3200)}
+function navIdle(ms){clearTimeout(navT);navT=setTimeout(()=>{if(!navEl.matches(':hover')&&!navEl.contains(document.activeElement))navOpen(false);else navIdle(1600)},ms)}
+function navHint(){if(still)return;setTimeout(()=>{navOpen(true);navIdle(2200)},400)}
+$('homeBtn').onclick=()=>navOpen(!navEl.classList.contains('open'));
+navEl.addEventListener('pointerenter',()=>clearTimeout(navT));
+navEl.addEventListener('pointerleave',()=>{if(navEl.classList.contains('open'))navIdle(1400)});
+navEl.addEventListener('focusout',()=>{if(navEl.classList.contains('open'))navIdle(1400)});
+document.addEventListener('pointerdown',e=>{if(navEl.classList.contains('open')&&!navEl.contains(e.target))navOpen(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&navEl.classList.contains('open')){navOpen(false);$('homeBtn').focus()}});
+document.querySelectorAll('.ctl .tab').forEach(t=>t.onclick=e=>{e.preventDefault();navIdle(900);if(t.dataset.tab==='intro')replayIntro();else go(t.dataset.tab==='work'?'':t.dataset.tab)});
+$('casev').addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const h=a.dataset.to!==undefined?a.dataset.to:a.getAttribute('href').slice(1);
+  if(a.classList.contains('bcard')&&!still&&!busy&&pageFor(h)){pending=h;divePost(a,h)}else go(h)});
 $('themeBtn').onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}};
 addEventListener('resize',()=>{sizes();cells.forEach(e=>e.remove());cells.clear();fine=matchMedia('(hover:hover) and (pointer:fine)').matches});
 // ---------- Cursor: a small circle and precision dot that morphs with context ----------
-// Opt in anywhere with data-cursor="hover|open|external|previous|drag|native|default" (drag becomes grabbing while pressed).
+// Opt in anywhere with data-cursor="hover|open|external|previous|drag|native|default"; up/down come from the wall's edge bands (drag becomes grabbing while pressed).
 // Disable globally with BaseQCursor.disable() (remembered) or BaseQCursor.enable().
 const BaseQCursor=(()=>{
   const root=document.documentElement,mq=q=>matchMedia(q).matches,el=$('cur');
   let off=!el||!mq('(pointer:fine)')||mq('(hover:none)')||mq('(forced-colors: active)');
   try{if(localStorage.getItem('cursor')==='native')off=true}catch(e){}
-  const SIZE={default:17,hover:25,open:40,external:40,previous:40,drag:44,grabbing:38};
-  const SYM={open:'ne',external:'ne',previous:'l',drag:'lr',grabbing:'lr'};
-  const PATH={ne:'M-4.5 4.5L4.5-4.5M-1.5-4.5h6v6',l:'M6 0h-12M-2.5-4l-4 4 4 4',lr:'M-8 0h16M-4.5-3.5l-3.5 3.5 3.5 3.5M4.5-3.5l3.5 3.5-3.5 3.5'};
-  if(el)$('curSym').innerHTML=Object.entries(PATH).map(([k,d])=>'<g data-sym="'+k+'"><path class="h" d="'+d+'"/><path class="k" d="'+d+'"/></g>').join('');
-  const rings=el?el.querySelectorAll('.c-halo,.c-ring'):[],syms=el?el.querySelectorAll('[data-sym]'):[];
-  let x=-100,y=-100,state='',r=8.5,tr=8.5,shown=false,ready=false,pressing=false,lastT=performance.now();
+  const SIZE={default:17,hover:26,open:40,external:40,previous:40,up:40,down:40,drag:44,grabbing:36};
+  const SYM={open:'ne',external:'ne',previous:'l',up:'u',down:'d',drag:'lr',grabbing:'lr'};
+  const PATH={ne:'M-4.5 4.5L4.5-4.5M-1.5-4.5h6v6',u:'M0 6v-12M-4-2l4-4 4 4',d:'M0-6v12M-4 2l4 4 4-4',l:'M6 0h-12M-2.5-4l-4 4 4 4',
+    lr:'M-8 0h16M-4.5-3.5l-3.5 3.5 3.5 3.5M4.5-3.5l3.5 3.5-3.5 3.5'};
+  if(el)$('curSym').innerHTML=Object.entries(PATH).map(([k,d])=>'<g data-sym="'+k+'"><path d="'+d+'"/></g>').join('');
+  const ring=el&&el.querySelector('.c-ring'),syms=el?el.querySelectorAll('[data-sym]'):[];
+  let x=-100,y=-100,state='',r=8.5,tr=8.5,shown=false,pressing=false,lastT=performance.now();
   const reduce=mq('(prefers-reduced-motion: reduce)');
   function setState(st){if(st===state)return;state=st;el.dataset.s=st;tr=(SIZE[st]||17)/2;const sy=SYM[st];
-    el.classList.toggle('sym',!!sy);syms.forEach(g=>g.classList.toggle('on',g.dataset.sym===sy));
-    const nat=st==='native';el.classList.toggle('hid',nat)}
-  let lastEl=null,inkEl=null;
-  function resolve(){const t=document.elementFromPoint(x,y);lastEl=t;if(!t)return'default';
+    el.classList.toggle('sym',!!sy);syms.forEach(g=>g.classList.toggle('on',g.dataset.sym===sy));el.classList.toggle('hid',st==='native')}
+  // One place decides the cursor, in this order: page transition, dragging, wall edge bands, data-cursor, links, text fields.
+  function resolve(){const b=document.body.classList;
+    if(b.contains('diving')||b.contains('leaving')||typeof busy!=='undefined'&&busy)return'default';
+    if(pressing&&typeof dragging!=='undefined'&&dragging&&moved>4)return'grabbing';
+    const t=document.elementFromPoint(x,y);if(!t)return'default';
+    const z=!pressing&&typeof edgeZone==='function'&&edgeZone(x,y,t);if(z)return z;
     const d=t.closest('[data-cursor]');if(d){const v=d.dataset.cursor;return v==='drag'&&pressing?'grabbing':v}
-    if(t.closest('button,a[href],summary,[role=button],[role=menuitem],[role=switch]'))return'hover';
-    if(t.closest('input,textarea,select,[contenteditable],[contenteditable] *'))return'native';
+    if(t.closest('button,a[href],summary,[role=button],.ctl'))return'hover';
+    if(t.closest('input,textarea,select,[contenteditable]'))return'native';
     return'default'}
   function move(e){if(off||e.pointerType==='touch')return;x=e.clientX;y=e.clientY;
     el.style.transform='translate3d('+x+'px,'+y+'px,0)';
-    if(!ready){ready=true;root.classList.add('cur-on');setState(resolve())}
-    if(!shown){shown=true;el.classList.add('vis')}}
+    if(!root.classList.contains('cur-on'))root.classList.add('cur-on');
+    if(!shown){shown=true;setState(resolve());r=tr;ring.setAttribute('r',r);el.classList.add('vis')}}
   function hide(){shown=false;el&&el.classList.remove('vis')}
-  function loop(now){if(off)return;const dt=Math.min(64,now-lastT);lastT=now;
-    try{if(shown){setState(resolve());if(lastEl&&lastEl!==inkEl){inkEl=lastEl;const m=(bgOf(lastEl).match(/[\d.]+/g)||[0,0,0]).map(Number),lum=(.299*m[0]+.587*m[1]+.114*m[2])/255,light=lum>.55;el.style.setProperty('--ink',light?'#111':'#fff');el.style.setProperty('--bgr',light?'255,255,255':'8,8,8')}r=reduce?tr:r+(tr-r)*(1-Math.exp(-dt/40));if(Math.abs(tr-r)<.01)r=tr;rings.forEach(c=>c.setAttribute('r',r.toFixed(2)))}}
+  function loop(now){if(off)return;const dt=Math.min(50,now-lastT);lastT=now;
+    try{if(shown){setState(resolve());const k=reduce?1:1-Math.exp(-dt/55);r+=(tr-r)*k;if(Math.abs(tr-r)<.02)r=tr;ring.setAttribute('r',r.toFixed(2))}}
     catch(err){disable(true);return}
     requestAnimationFrame(loop)}
   function disable(temp){off=true;root.classList.remove('cur-on');if(el)el.style.display='none';if(!temp)try{localStorage.setItem('cursor','native')}catch(e){}}
   function enable(){try{localStorage.removeItem('cursor')}catch(e){}location.reload()}
   if(!off){
-    addEventListener('pointermove',move,{passive:true});addEventListener('pointerdown',e=>{move(e);pressing=true;el.classList.add('press')},{passive:true});
-    addEventListener('pointerup',()=>{pressing=false;el.classList.remove('press')});addEventListener('pointercancel',()=>{pressing=false;el.classList.remove('press')});
-    document.addEventListener('mouseleave',hide);addEventListener('blur',hide);document.addEventListener('visibilitychange',()=>{if(document.hidden)hide()});
+    addEventListener('pointermove',move,{passive:true});
+    addEventListener('pointerdown',e=>{move(e);pressing=true;el.classList.add('press')},{passive:true});
+    const up=()=>{pressing=false;el.classList.remove('press')};addEventListener('pointerup',up);addEventListener('pointercancel',up);
+    document.documentElement.addEventListener('mouseleave',hide);addEventListener('blur',()=>{hide();up()});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)hide()});
     requestAnimationFrame(loop)}
   return{disable,enable,get state(){return state}};
 })();
