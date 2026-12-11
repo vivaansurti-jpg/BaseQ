@@ -200,13 +200,35 @@ body.navhide .ctl,body.navhide .backpill{transform:translateY(-140%);opacity:0;p
 .loader.in .rebus svg path{stroke-dashoffset:0}
 /* Word-by-word wash, as on garcy.studio: each word flips from grey to #eee in reading order with a 0.14s linear fade. */
 .rebus .it.lit,.mlinks b.lit{color:#eeeeee}
-.loader .rebus .it.gone{opacity:0;transform:translateY(-.5em);filter:blur(5px)}
+.loader.out .rebus .it.gone{opacity:0;transform:translateY(-.5em);filter:blur(5px)}
 .fly{position:fixed;z-index:61;margin:0;color:var(--t2);transition:transform 1s cubic-bezier(.65,0,.35,1),opacity .3s ease .8s}
 .fly svg{width:100%;height:100%;overflow:visible}.fly path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .loadbar{pointer-events:none;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);color:var(--t3);transition:opacity .4s}
 .loader.out .loadbar{opacity:0}
-.loader{grid-template-rows:1fr auto 1fr}.loader .rebus{grid-row:2}
-.pick{grid-row:3;align-self:start;display:flex;justify-content:center;gap:8px;margin-top:44px;opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.loader{display:block;padding:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;outline:none}
+.loader::-webkit-scrollbar{display:none}
+/* Focus text, rebuilt from the widget's own settings (scrollytelling.ai "focus-text"):
+   runway = 100vh + 12vh per word; sticky stage, text block centred, text left-aligned, max 15em;
+   every word but the active one sits at 30% opacity with blur = 4px x (distance, capped at 3) / 3;
+   the active word is full strength; 1px corners 0.2em long at 50% opacity hug it; all motion 0.35s cubic-bezier(.3,.9,.1,1). */
+.lrun{position:relative;height:calc(100svh + var(--n,17) * 12svh)}
+.lstage{position:sticky;top:0;height:100svh;box-sizing:border-box;display:grid;grid-template-rows:1fr auto 1fr;justify-items:center;padding:0 40px}
+.loader .rebus{grid-row:2;position:relative;margin:0;max-width:15em;text-align:left;
+  font:400 clamp(30px,4.8vw,64px)/1.12 var(--sans);letter-spacing:-.03em;color:#ffffff}
+.loader .rebus .it{transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.loader.focus .rebus .it{--d:1;opacity:.3;filter:blur(calc(4px * var(--d)));transition:opacity .35s cubic-bezier(.3,.9,.1,1),filter .35s cubic-bezier(.3,.9,.1,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.loader.focus .rebus .it.act{opacity:1;filter:blur(0)}
+.loader .rebus .it.lit{color:#ffffff;opacity:1;filter:none}
+.lframe{position:absolute;left:0;top:0;opacity:0;pointer-events:none;transition:opacity .35s ease}
+.loader.focus .lframe{opacity:.5}
+.lframe i{position:absolute;left:0;top:0;width:.2em;height:.2em;box-sizing:border-box;border:0 solid currentColor;transition:transform .35s cubic-bezier(.3,.9,.1,1);will-change:transform}
+.lframe .tl{border-top-width:1px;border-left-width:1px}.lframe .tr{border-top-width:1px;border-right-width:1px}
+.lframe .bl{border-bottom-width:1px;border-left-width:1px}.lframe .br{border-bottom-width:1px;border-right-width:1px}
+.lhint{grid-row:3;grid-column:1;align-self:end;margin:0 0 62px;display:flex;gap:14px;color:var(--t3);transition:opacity .4s ease}
+.loader.ask .lhint,.loader.out .lhint{opacity:0}
+@media (prefers-reduced-motion:reduce){.loader.focus .rebus .it{filter:none;transition:none}.lframe i{transition:none}}
+@media(max-width:640px){.lstage{padding:0 20px}}
+.pick{grid-row:3;grid-column:1;align-self:start;display:flex;justify-content:center;gap:8px;margin-top:44px;opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
 .loader.ask .pick{opacity:1;transform:none;pointer-events:auto}
 .loader.out .pick{opacity:0;transform:translateY(-8px);transition-duration:.35s}
 .loader.gone{visibility:hidden}
@@ -225,7 +247,7 @@ body.navhide .ctl,body.navhide .backpill{transform:translateY(-140%);opacity:0;p
 <div class="pills" id="pills"><button id="wallBack" data-cursor="previous"><span class="ring">←</span>Back</button><button id="wallGo" data-cursor="open">Continue<span class="ring">→</span></button></div>
 <p class="tagline mono" aria-hidden="true">✳ Independent design studio</p>
 <p class="hint mono" id="hint" aria-hidden="true"><span class="hm">Drag to explore · Scroll to move · Enter to open</span><span class="ht">Swipe to explore · Tap to open</span></p>
-<div class="loader" id="loader"><p class="rebus" id="rebus" aria-label="BaseQ Labs designs and builds little things for the world wide web"></p><nav class="pick" id="pick" aria-label="Where to"><button data-go="work" data-cursor="open">Work<span class="ring">→</span></button><button data-go="blog" data-cursor="open">Blog<span class="ring">→</span></button><button data-go="about" data-cursor="open">About<span class="ring">→</span></button></nav><p class="loadbar mono" id="loadTxt" aria-hidden="true">Loading 0%</p></div>
+<div class="loader" id="loader" tabindex="-1"><div class="lrun" id="lrun"><div class="lstage"><p class="rebus" id="rebus" aria-label="BaseQ Labs designs and builds little things for the world wide web"></p><nav class="pick" id="pick" aria-label="Where to"><button data-go="work" data-cursor="open">Work<span class="ring">→</span></button><button data-go="blog" data-cursor="open">Blog<span class="ring">→</span></button><button data-go="about" data-cursor="open">About<span class="ring">→</span></button></nav><p class="lhint mono" id="lhint" aria-hidden="true"><span id="lcount">01 / 17</span><span>Scroll</span></p></div></div><p class="loadbar mono" id="loadTxt" aria-hidden="true">Loading 0%</p></div>
 
 <style>
 .casev{display:none;position:fixed;inset:4px;border-radius:20px;overflow:hidden auto;overscroll-behavior:contain;background:var(--page);transition:background-color .5s ease}
@@ -339,8 +361,9 @@ body.case{background:#080808}
 :root[data-theme=light] .pills button:hover{background:#fff;color:#0e0e0e}
 /* intro */
 :root[data-theme=light] .loader{background:#fafafa}
-:root[data-theme=light] .rebus,:root[data-theme=light] .fly{color:#a3a3a3}
-:root[data-theme=light] .rebus .it.lit{color:#0e0e0e}
+:root[data-theme=light] .fly{color:#0e0e0e}
+:root[data-theme=light] .loader .rebus,:root[data-theme=light] .loader .rebus .it.lit{color:#0e0e0e}
+:root[data-theme=light] .lhint{color:#a3a3a3}
 :root[data-theme=light] .loadbar{color:#a3a3a3}
 :root[data-theme=light] .pick button{background:rgba(0,0,0,.05);color:#262626}
 :root[data-theme=light] .pick button:hover,:root[data-theme=light] .pick button:focus-visible{background:rgba(0,0,0,.1);color:#0e0e0e}
@@ -524,7 +547,7 @@ function glideTo(c,r){tx=c*sx;ty=r*sy}
 // The top and bottom bands of the wall step one row up or down; the cursor shows an arrow there.
 function edgeZone(px,py,t){if(view!=='wall'||intro||busy||!t||!t.closest('#wall'))return '';const cd=t.closest('.card');if(cd&&cd.dataset.cursor==='open')return '';const r=wall.getBoundingClientRect(),band=Math.max(64,r.height*.13);
   return py<r.top+band?'up':py>r.bottom-band?'down':''}
-addEventListener('wheel',e=>{if(view!=='wall'||menuOn)return;e.preventDefault();const m=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;tx+=e.deltaX*m;ty+=e.deltaY*m},{passive:false});
+addEventListener('wheel',e=>{if(view!=='wall'||menuOn||intro)return;e.preventDefault();const m=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;tx+=e.deltaX*m;ty+=e.deltaY*m},{passive:false});
 let dx0=0,dy0=0,tx0=0,ty0=0,mult=1.5,lastPt=0,lpx=0,lpy=0;
 wall.addEventListener('pointerdown',e=>{if(e.button)return;dragging=true;moved=0;mult=e.pointerType==='mouse'?1.5:2.5;dx0=e.clientX;dy0=e.clientY;tx0=tx;ty0=ty;vx=vy=0;lpx=e.clientX;lpy=e.clientY;lastPt=performance.now();wall.setPointerCapture(e.pointerId)});
 function setLight(e){const r=wall.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;spot.style.setProperty('--lx',mx+'px');spot.style.setProperty('--ly',my+'px')}
@@ -570,24 +593,40 @@ async function playIntro(first){
   intro=true;const ld=$('loader');ld.className='loader';ld.offsetWidth;
   let i=0;$('rebus').innerHTML=RB.map(line=>line.map(([k,v])=>{const d=' aria-hidden="true" style="transition-delay:'+(0.12+(i++)*0.1).toFixed(2)+'s"';
     return k==='w'?'<span class="it w"'+d+'>'+v+'</span>':'<span class="it g" data-g="'+v+'"'+d+'>'+svgOf(v)+'</span>'}).join(' ')).join('<br>');
+  const its=[...$('rebus').querySelectorAll('.it')],n=its.length;ld.style.setProperty('--n',n);ld.scrollTop=0;
+  setTimeout(()=>its.forEach(w=>w.style.transitionDelay='0s'),still?0:Math.min(2400,600+n*100));
   ld.offsetWidth;ld.classList.add('in');
-  // Word-by-word wash: the first six words light at once, then one more every 70ms in reading order.
-  const its=[...$('rebus').querySelectorAll('.it')],washTs=[];
-  const washAll=()=>{washTs.forEach(clearTimeout);its.forEach(w=>{w.style.transitionDelay='0s';w.classList.add('lit')})};
-  const washStart=first?2000:1700;
-  its.forEach((w,i)=>washTs.push(setTimeout(()=>{w.style.transitionDelay='0s';w.classList.add('lit')},washStart+Math.max(0,i-5)*70)));
-  let skip;const skipped=new Promise(r=>skip=r),sk=()=>skip();
-  addEventListener('keydown',sk);addEventListener('wheel',sk,{passive:true});
   let loaded=wait(0);
-  if(first){const imgs=[...new Set(P.map(p=>V(p.s[0])))];let n=0;
-    loaded=Promise.race([Promise.all(imgs.map(s=>loadImg(s).then(()=>{n++;$('loadTxt').textContent='Loading '+Math.round(n/imgs.length*100)+'%'}))),wait(6000)])}
+  if(first){const imgs=[...new Set(P.map(p=>V(p.s[0])))];let k=0;
+    loaded=Promise.race([Promise.all(imgs.map(s=>loadImg(s).then(()=>{k++;$('loadTxt').textContent='Loading '+Math.round(k/imgs.length*100)+'%'}))),wait(6000)])}
   else $('loadTxt').textContent='';
-  await Promise.race([Promise.all([loaded,wait(still?900:first?3300:2900)]),skipped.then(()=>loaded)]);
-  washAll();
-  removeEventListener('keydown',sk);removeEventListener('wheel',sk);
+  // A direct link on first load skips the focus reading and goes straight there.
+  if(first&&location.hash){await Promise.all([loaded,wait(still?600:1800)]);its.forEach(w=>{w.style.transitionDelay='0s';w.classList.add('lit')})}
+  else{
+    // Focus text. Nothing moves on its own: scroll position picks the word in focus, forwards or back,
+    // from the very first scroll (even while the line is still arriving). The choice appears at the last word.
+    $('rebus').insertAdjacentHTML('beforeend','<span class="lframe" id="lframe" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></span>');
+    const corners=[...$('lframe').children];let act=-1;
+    const place=dir=>{const tb=$('rebus').getBoundingClientRect(),w=its[act],r={left:w.offsetLeft,top:w.offsetTop,width:w.offsetWidth,height:w.offsetHeight},
+        em=parseFloat(getComputedStyle($('rebus')).fontSize),c=em*.2,ox=em*.08,iy=em*.11;
+      const x0=r.left-ox,x1=r.left+r.width+ox-c,y0=r.top+iy,y1=r.top+r.height-iy-c,pos=[[x0,y0],[x1,y0],[x0,y1],[x1,y1]];
+      corners.forEach((k,i)=>{const lead=dir>=0?(i===1||i===3):(i===0||i===2);k.style.transitionDelay=lead?'0s':'.04s';
+        k.style.transform='translate3d('+pos[i][0].toFixed(2)+'px,'+pos[i][1].toFixed(2)+'px,0)'})};
+    const focusOn=a=>{if(a===act)return;const dir=act<0?0:a-act;act=a;
+      its.forEach((w,i)=>{w.classList.toggle('act',i===a);w.style.setProperty('--d',(Math.min(3,Math.abs(i-a))/3).toFixed(3))});
+      $('lcount').textContent=String(a+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');place(dir)};
+    ld.classList.add('focus');ld.focus({preventScroll:true});
+    const prog=()=>{const max=ld.scrollHeight-ld.clientHeight;return max>0?Math.min(1,Math.max(0,ld.scrollTop/max)):1};
+    focusOn(Math.min(n-1,Math.floor(prog()*n*0.9999)));
+    await new Promise(res=>{const onScroll=()=>{const p=prog();focusOn(Math.min(n-1,Math.floor(p*n*0.9999)));
+        if(p>=0.995){ld.removeEventListener('scroll',onScroll);removeEventListener('resize',onRs);res()}};
+      const onRs=()=>place(0);ld.addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onRs);onScroll()});
+    await loaded;
+    // the last word reached: the whole line comes into focus together, then the choice
+    its.forEach(w=>{w.classList.remove('act');w.classList.add('lit')});ld.classList.remove('focus')}
   // A direct link on first load goes straight there; otherwise the visitor picks where to go.
   let dest=null;
-  if(!(first&&location.hash)){ld.classList.add('ask');
+  if(!(first&&location.hash)){ld.classList.add('ask');ld.focus({preventScroll:true});
     if(!still)[...$('pick').children].forEach((b,j)=>setTimeout(()=>ditherReveal(b),j*90));
     dest=await new Promise(res=>{$('pick').onclick=e=>{const b=e.target.closest('[data-go]');if(b)res(b.dataset.go)};
       const k=e=>{if(e.key==='Enter'&&!e.target.closest('button')){removeEventListener('keydown',k);res('work')}};addEventListener('keydown',k);
