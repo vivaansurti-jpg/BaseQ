@@ -8,21 +8,21 @@
 <script>try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist+Mono:wght@400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Geist+Mono:wght@400&family=Mrs+Saint+Delafield&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a studio portfolio; quiet, photographic, confident.
    IDEA: the work is a wall you can pan across; each project is a case study laid out as a mosaic on a dark stage.
    PICTURE: the full-screen card wall on the home page; the photo mosaic on project pages.
-   COLOUR and TYPE: near-black stages, light grey reading page (dark at night), white and grey text; Inter + Geist Mono.
+   COLOUR and TYPE: near-black stages, light grey reading page (dark at night), white and grey text; Golos Text (standing in for Restart Soft) + Geist Mono.
    LAYOUT: full-bleed blocks with 4px gutters and 12/20px corners; fixed wordmark, Back pill and control pills. */
-:root{color-scheme:light;--page:#fafafa;--para:#626262;--pill:#e8e8e8;--pilltx:#626262;--pillhi:#dedede;--ml:#9a9a9a;--bgr:8,8,8;--ink:#fff;
+:root{--sans:"Restart Soft","Golos Text",Arial,sans-serif;color-scheme:light;--page:#fafafa;--para:#4a4a4a;--pill:#e8e8e8;--pilltx:#4a4a4a;--pillhi:#dedede;--ml:#7a7a7a;--bgr:8,8,8;--ink:#fff;
   /* Text is grey at rest. Near-white only for hover/active, softened white only on photos. */
   --t1:#d4d4d4;--t2:#8e8e8e;--t3:#6b6b6b;--hi:#ededed;--onphoto:rgba(255,255,255,.88);--onphoto2:rgba(255,255,255,.6)}
-:root{--wash:#1c1c1c}:root[data-theme=dark]{--wash:#f2f2f2}
+:root{--wash:#0e0e0e}:root[data-theme=dark]{--wash:#f2f2f2}
 :root[data-theme=dark]{color-scheme:dark;--page:#0b0b0b;--para:#8c8c8c;--pill:#1c1c1c;--pilltx:#8e8e8e;--pillhi:#262626;--ml:#6b6b6b}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:#080808;color:var(--t1);font:500 16px/1.2 "Inter",Arial,sans-serif;letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
+body{background:#080808;color:var(--t1);font:500 16px/1.2 var(--sans);letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
 body.case{background:var(--page);transition:background-color .5s ease}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;letter-spacing:inherit}
 a{color:inherit}
@@ -34,7 +34,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #f5ff3a;outline-offset:3p
 <body>
 
 <style>
-.mark{position:fixed;top:18px;left:20px;z-index:40;font:600 15px/1 "Inter",sans-serif;letter-spacing:-.04em;color:#fff;mix-blend-mode:difference;text-decoration:none;display:inline-flex;align-items:baseline}
+.mark{position:fixed;top:18px;left:20px;z-index:40;font:600 15px/1 var(--sans);letter-spacing:-.04em;color:#fff;mix-blend-mode:difference;text-decoration:none;display:inline-flex;align-items:baseline}
 .mark .wd{display:inline-block;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1),filter .35s ease}
 .mark .rb{position:absolute;left:0;top:50%;display:flex;align-items:center;gap:3px;transform:translateY(-50%);pointer-events:none}
 .mark .rb svg{width:19px;height:19px;overflow:visible}
@@ -54,9 +54,74 @@ a:focus-visible,button:focus-visible{outline:2px solid #f5ff3a;outline-offset:3p
 .ctl.open .more>*{opacity:1;transform:none}
 .ctl.open .more>:nth-child(1){transition-delay:.08s}.ctl.open .more>:nth-child(2){transition-delay:.14s}.ctl.open .more>:nth-child(3){transition-delay:.2s}
 .ctl .tabs{height:38px;display:flex;align-items:center;gap:2px;padding:0 3px;border-radius:10px;background:#0d0d0d}
-.ctl .tab{height:32px;padding:0 11px;border-radius:7px;display:flex;align-items:center;color:var(--t2);font:500 13px/1 "Inter",sans-serif;letter-spacing:-.03em;text-decoration:none;white-space:nowrap;transition:background-color .3s ease,color .3s ease}
+.ctl .tab{height:32px;padding:0 11px;border-radius:7px;display:flex;align-items:center;color:var(--t2);font:500 13px/1 var(--sans);letter-spacing:-.03em;text-decoration:none;white-space:nowrap;transition:background-color .3s ease,color .3s ease}
 .ctl .tab:hover{color:var(--hi)}
-.ctl .tab[aria-current=page]{background:#262626;color:var(--hi)}
+.ctl .tab[aria-current=page]{color:var(--hi)}
+.ctl .tabs{position:relative}
+.ctl .tab{position:relative;z-index:1}
+/* One highlight that glides to whichever tab you point at, and back to the current page when you leave. */
+.ctl .hl{position:absolute;left:0;top:3px;height:32px;width:0;border-radius:7px;background:#262626;opacity:0;transition:transform .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
+/* Folded, the bar says where you are. */
+.ctl .where{flex:0 0 auto;max-width:120px;overflow:hidden;white-space:nowrap;padding:0 12px 0 10px;color:var(--t2);font:500 13px/38px var(--sans);letter-spacing:-.03em;transition:max-width .5s cubic-bezier(.76,0,.24,1),opacity .3s ease,padding .5s cubic-bezier(.76,0,.24,1)}
+.ctl.open .where{max-width:0;opacity:0;padding:0}
+.ctl .where.swap{opacity:0}
+/* Long pages: the bar and Back step out of the way while you read downwards. */
+.ctl,.backpill{transition:transform .5s cubic-bezier(.76,0,.24,1),opacity .35s ease}
+body.navhide .ctl,body.navhide .backpill{transform:translateY(-140%);opacity:0;pointer-events:none}
+
+/* ---- Menu: a panel from the right on laptops, the whole screen on phones ----
+   It is built like the site's own blocks (rounded panel, mono labels, hairline rules, photo cards), and it
+   always has an edge: the page behind dims and blurs, and the panel carries a hairline border and a deep shadow. */
+.menu{position:fixed;inset:0;z-index:70;pointer-events:none;visibility:hidden;transition:visibility 0s .8s}
+.menu.open{pointer-events:auto;visibility:visible;transition:none}
+.mscrim{position:absolute;inset:0;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .7s ease}
+.menu.open .mscrim{opacity:1}
+.mpanel{--mb:#141414;--mline:rgba(255,255,255,.09);--mtx:#8e8e8e;--mlo:#5f5f5f;--mhi:#eeeeee;--mbtn:#1f1f1f;--mbtnh:#2a2a2a;
+  position:absolute;top:8px;right:8px;bottom:8px;width:clamp(420px,40vw,620px);border-radius:20px;background:var(--mb);color:var(--mtx);
+  border:1px solid var(--mline);box-shadow:0 0 0 1px rgba(0,0,0,.35),0 40px 120px rgba(0,0,0,.55),-24px 0 60px rgba(0,0,0,.25);
+  padding:20px 24px 22px;display:flex;flex-direction:column;overflow:auto;transform:translateX(calc(100% + 24px));transition:transform .8s cubic-bezier(.76,0,.24,1)}
+.menu.open .mpanel{transform:none}
+.mtop{display:flex;justify-content:space-between;align-items:center;color:var(--mlo);padding-bottom:16px;border-bottom:1px solid var(--mline)}
+.mtop .mono b{font-weight:400;color:var(--mtx)}
+.mclose{width:38px;height:38px;border-radius:10px;background:var(--mbtn);color:var(--mhi);display:grid;place-items:center;transition:background-color .3s,transform .5s cubic-bezier(.76,0,.24,1)}
+.mclose:hover{background:var(--mbtnh);transform:rotate(90deg)}
+.mclose svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+/* Sections: one row each, ruled like the site's "Next post" line, number on the left, arrow on hover */
+.mlinks{margin-top:auto;padding-top:32px;display:flex;flex-direction:column}
+.mlinks a{position:relative;display:flex;align-items:center;gap:18px;padding:10px 0;border-bottom:1px solid var(--mline);color:var(--mtx);text-decoration:none}
+.mlinks a .mono{width:22px;color:var(--mlo);transition:color .3s}
+.mlinks b{font:600 clamp(40px,3.9vw,60px)/1 var(--sans);letter-spacing:-.05em;transition:color .14s linear,transform .5s cubic-bezier(.2,.7,.2,1)}
+.mlinks a .ma{margin-left:auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--mline);display:grid;place-items:center;color:var(--mhi);font-size:14px;
+  opacity:0;transform:translateX(-8px);transition:opacity .3s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.mlinks a:hover b,.mlinks a:focus-visible b{color:var(--mhi);transform:translateX(6px)}
+.mlinks a:hover .ma,.mlinks a:focus-visible .ma{opacity:1;transform:none}
+.mlinks a[aria-current=page] b,.mlinks a[aria-current=page] .mono{color:var(--mhi)}
+.mlinks a[aria-current=page] .mono::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#f5ff3a;margin-right:6px;vertical-align:1px}
+.mlinks b.lit{color:var(--mhi)}
+.mlinks a{opacity:0;transform:translateY(28px)}
+.menu.open .mlinks a{animation:mrise .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--md,0s)}
+@keyframes mrise{to{opacity:1;transform:none}}
+/* Selected work: small photo cards, the same photos as the wall */
+.mwork{margin-top:28px;opacity:0;transition:opacity .5s ease}
+.menu.open .mwork{opacity:1;transition-delay:.45s}
+.mwork .mono{margin:0 0 12px;color:var(--mlo)}
+.mwork ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mwork a{display:flex;align-items:center;gap:10px;padding:5px;border-radius:12px;color:var(--mtx);text-decoration:none;font-size:14px;letter-spacing:-.03em;transition:background-color .3s,color .3s}
+.mwork a img{width:38px;height:38px;border-radius:8px;object-fit:cover;flex:0 0 auto;filter:saturate(.85);transition:filter .3s}
+.mwork a span{display:flex;flex-direction:column;gap:3px}
+.mwork a small{font:400 9px/1 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.02em;color:var(--mlo)}
+.mwork a:hover{background:var(--mbtn);color:var(--mhi)}
+.mwork a:hover img{filter:none}
+.mfoot{margin-top:22px;padding-top:16px;border-top:1px solid var(--mline);display:flex;flex-wrap:wrap;gap:8px;opacity:0;transition:opacity .5s ease}
+.menu.open .mfoot{opacity:1;transition-delay:.55s}
+.mpill{height:40px;padding:0 16px;border-radius:20px;background:var(--mbtn);color:var(--mhi);font-size:13px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:background-color .3s}
+.mpill:hover{background:var(--mbtnh)}
+@media(max-height:860px) and (min-width:701px){
+  .mlinks{padding-top:18px}.mlinks a{padding:6px 0}.mlinks b{font-size:clamp(34px,3.3vw,48px)}
+  .mwork{margin-top:18px}.mwork a{padding:3px 5px}.mwork a img{width:30px;height:30px;border-radius:7px}
+  .mfoot{margin-top:14px;padding-top:12px}.mtop{padding-bottom:12px}
+}
+
 .ctl .yel{background:#f5ff3a;color:#0d0d0d;font-weight:600;letter-spacing:-.05em;gap:0;display:flex;align-items:center;justify-content:center}
 .ctl .yel:hover{background:#eaff00}
 .ctl .yel .ys{display:inline-block;transition:transform .6s cubic-bezier(.76,0,.24,1)}
@@ -69,13 +134,28 @@ a:focus-visible,button:focus-visible{outline:2px solid #f5ff3a;outline-offset:3p
 <a class="mark" href="#" id="mark" data-cursor="hover" aria-label="BaseQ, all projects"><span class="wd" aria-hidden="true">BaseQ</span>
   <span class="rb" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M6.5 10.2a.9.9 0 1 1 0-.1M6.4 9.8C6.6 6 10 4.3 13 5.4c3.6 1.4 3.2 6.6.1 9.6-2.1 2-4.6 3.4-7.6 4.6"/><path pathLength="1" d="M18.6 8.2v.1M18.6 13v.1"/></svg><svg class="q" viewBox="0 0 24 24"><path pathLength="1" d="M3 21L14.2 9.8"/><path class="butt" pathLength="1" d="M3.4 20.6l3.6-3.6"/><path pathLength="1" d="M20.6 5.6a2.3 2.3 0 1 1-4.6 0a2.3 2.3 0 1 1 4.6 0"/></svg></span></a>
 <nav class="ctl" id="nav" aria-label="Site">
+  <span class="where" id="where" aria-live="polite">Work</span>
   <div class="more" id="navMore">
-    <span class="tabs"><a class="tab" href="#" data-tab="intro">Intro</a><a class="tab" href="#" data-tab="work">Work</a><a class="tab" href="#blog" data-tab="blog">Blog</a><a class="tab" href="#about" data-tab="about">About</a></span>
+    <span class="tabs"><span class="hl" id="navHl" aria-hidden="true"></span><a class="tab" href="#" data-tab="intro">Intro</a><a class="tab" href="#" data-tab="work">Work</a><a class="tab" href="#blog" data-tab="blog">Blog</a><a class="tab" href="#about" data-tab="about">About</a></span>
     <button class="btn" id="themeBtn" aria-label="Switch light or dark mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5v15" /><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor" stroke="none"/></svg></button>
     <a class="btn" href="mailto:hello@example.com" title="hello@example.com" aria-label="Email" data-cursor="external"><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="1.5"/><path d="M4 7l8 6 8-6"/></svg></a>
   </div>
-  <button class="btn yel" id="homeBtn" aria-expanded="false" aria-controls="navMore" aria-label="Menu"><span>B</span><span class="ys">✳</span></button>
+  <button class="btn yel" id="homeBtn" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span>B</span><span class="ys">✳</span></button>
 </nav>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="mscrim" data-close></div>
+  <aside class="mpanel">
+    <div class="mtop"><span class="mono">Menu · <b id="mWhere">Work</b></span><button class="mclose" data-close aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <nav class="mlinks" aria-label="Sections">
+      <a href="#" data-go="intro"><span class="mono">01</span><b>Intro</b><span class="ma">→</span></a>
+      <a href="#" data-go="work"><span class="mono">02</span><b>Work</b><span class="ma">→</span></a>
+      <a href="#blog" data-go="blog"><span class="mono">03</span><b>Journal</b><span class="ma">→</span></a>
+      <a href="#about" data-go="about"><span class="mono">04</span><b>About</b><span class="ma">→</span></a>
+    </nav>
+    <div class="mwork"><p class="mono">Selected work</p><ul id="mWork"></ul></div>
+    <div class="mfoot"><button class="mpill" id="mTheme">Dark mode</button><a class="mpill" href="mailto:hello@example.com" data-cursor="external">hello@example.com ↗</a></div>
+  </aside>
+</div>
 <a class="backpill" href="#" id="backPill" data-cursor="previous"><span class="ring">←</span>Back</a>
 
 <style>
@@ -99,7 +179,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #f5ff3a;outline-offset:3p
 .card canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 .card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(128,78,13,0) 55%,rgba(26,16,3,.5))}
 .card .cap{position:absolute;left:calc(20px*var(--ps,1));right:calc(20px*var(--ps,1));bottom:calc(20px*var(--ps,1));z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;pointer-events:none}
-.card h3{margin:0;font:500 calc(24px*var(--ps,1))/1.1 "Inter",sans-serif;letter-spacing:-.04em}
+.card h3{margin:0;font:600 calc(24px*var(--ps,1))/1.1 var(--sans);letter-spacing:-.04em}
 .card .cap .mono{font-size:calc(10px*var(--ps,1))}
 .card .mono{text-align:right;color:var(--onphoto2)}
 .pills{position:fixed;left:50%;bottom:7.5%;transform:translateX(-50%);z-index:30;display:flex;gap:8px;pointer-events:none;transition:opacity .3s}
@@ -112,15 +192,14 @@ a:focus-visible,button:focus-visible{outline:2px solid #f5ff3a;outline-offset:3p
 .hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;pointer-events:none;color:rgba(255,255,255,.45);transition:opacity .8s}
 .loader{position:fixed;inset:0;z-index:60;background:#080808;display:grid;place-items:center;padding:0 6vw;text-align:center;transition:opacity .7s ease}
 .loader.done{opacity:0;pointer-events:none}
-.rebus{margin:0;font:500 clamp(23px,6.2vw,64px)/1.08 "Inter",sans-serif;letter-spacing:-.05em;color:var(--t2);max-width:15em}
-.rebus .it{display:inline-block;opacity:0;transform:translateY(.35em);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1),filter .6s ease}
+.rebus{margin:0;font:600 clamp(23px,6.2vw,64px)/1.08 var(--sans);letter-spacing:-.05em;color:var(--t2);max-width:15em}
+.rebus .it{display:inline-block;opacity:0;transform:translateY(.35em);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1),filter .6s ease,color .14s linear}
 .loader.in .rebus .it{opacity:1;transform:none}
 .rebus svg{width:.8em;height:.8em;vertical-align:-.06em;margin:0 .06em;overflow:visible}
 .rebus svg path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s cubic-bezier(.65,0,.35,1)}
 .loader.in .rebus svg path{stroke-dashoffset:0}
-.loader.wash .rebus .it{animation:wash 1.1s cubic-bezier(.4,0,.2,1) both;animation-delay:var(--wd,0s)}
-/* The line arrives grey, then a white wash rises through it from the bottom, unevenly, and leaves it soft white. */
-@keyframes wash{0%{color:var(--t2)}45%{color:#fff}100%{color:var(--t1)}}
+/* Word-by-word wash, as on garcy.studio: each word flips from grey to #eee in reading order with a 0.14s linear fade. */
+.rebus .it.lit,.mlinks b.lit{color:#eeeeee}
 .loader .rebus .it.gone{opacity:0;transform:translateY(-.5em);filter:blur(5px)}
 .fly{position:fixed;z-index:61;margin:0;color:var(--t2);transition:transform 1s cubic-bezier(.65,0,.35,1),opacity .3s ease .8s}
 .fly svg{width:100%;height:100%;overflow:visible}.fly path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -163,10 +242,10 @@ body.case{background:#080808}
 .desc .intro{margin:0;font-size:14px;line-height:1.1;letter-spacing:-.04em;color:var(--t2);max-width:max(19.7vw,240px)}
 .meta{display:grid;grid-template-columns:60px 1fr;margin:16px 0 0;color:var(--t3);max-width:max(24.8vw,280px)}
 .meta dt,.meta dd{margin:0}
-.desc h1{margin:0;font:500 32px/1 "Inter",sans-serif;letter-spacing:-.04em;color:var(--t1)}
+.desc h1{margin:0;font:600 32px/1 var(--sans);letter-spacing:-.04em;color:var(--t1)}
 .desc h1 span{display:block;color:var(--t2)}
 .logo{border-radius:12px;display:grid;place-items:center;position:relative}
-.logo b{display:block;font:600 clamp(48px,6vw,96px)/1 "Inter",sans-serif;letter-spacing:-.07em}
+.logo b{display:block;font:600 clamp(48px,6vw,96px)/1 var(--sans);letter-spacing:-.07em}
 .wide{height:109svh;min-height:480px}
 .row{display:grid;grid-template-columns:43fr 56.8fr;gap:4px;height:82svh;min-height:440px}
 .row.r{grid-template-columns:56.8fr 43fr}
@@ -174,10 +253,10 @@ body.case{background:#080808}
 .tblock{background:#1c1c1c;border-radius:20px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
 .tblock p{margin:0 0 0 50%;font-size:14px;line-height:1.1;letter-spacing:-.04em;color:var(--t2);max-width:46ch}
 .tblock p+p{margin-top:14px}
-.tblock h2{margin:0;font:600 24px/1 "Inter",sans-serif;letter-spacing:-.06em;text-transform:uppercase;color:var(--t1);max-width:min(420px,75%)}
+.tblock h2{margin:0;font:600 24px/1 var(--sans);letter-spacing:-.06em;text-transform:uppercase;color:var(--t1);max-width:min(420px,75%)}
 .portraits{display:grid;grid-template-columns:1fr 1fr;gap:4px;height:129svh;min-height:600px}
 .para{padding:112px 58px;color:var(--para);transition:color .5s}
-.para p,.foot .copy p{margin:0 0 .9em;font:500 clamp(22px,2.2vw,32px)/1 "Inter",sans-serif;letter-spacing:-.04em;max-width:min(43vw,19em)}
+.para p,.foot .copy p{margin:0 0 .9em;font:600 clamp(22px,2.2vw,32px)/1 var(--sans);letter-spacing:-.04em;max-width:min(43vw,19em)}
 .para p:last-child{margin-bottom:0}
 .foot{display:grid;grid-template-columns:50fr 50fr;gap:4%;padding:112px 58px 150px;color:var(--para);transition:color .5s}
 .foot .meta{color:var(--ml);max-width:none;margin-top:6px}
@@ -187,11 +266,35 @@ body.case{background:#080808}
 .tobck .ring{width:22px;height:22px;font-size:11px}
 .dz{position:relative}
 .dz>canvas.dither{position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);pointer-events:none;image-rendering:pixelated;z-index:2}
+/* About story */
+.casev:has(.story){background:#080808}
+.story .srun{height:calc(235svh - 8px);position:relative}
+.story .sview{position:sticky;top:0;height:calc(100svh - 8px);overflow:hidden;border-radius:20px;background:linear-gradient(145deg,#262626 4%,#000101 91%)}
+.story .sview::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.035;background-image:var(--grain);z-index:5}
+.scopy{position:absolute;top:108px;left:5.58%;width:min(676px,75%);font:600 33.91px/1 var(--sans);letter-spacing:-.04em;color:#9d9d9d}
+.scopy p{margin:0 0 1em;position:relative}
+.scopy em{font:italic 400 1.08em/1 "Instrument Serif",serif;letter-spacing:-.02em}
+.scopy .sw{transition:color .14s linear}
+.scopy .sw.lit{color:#eeeeee}
+.scopy.pre .sw{opacity:0}
+.scopy canvas{position:absolute;pointer-events:none}
+.sfoot{min-height:62svh;border-radius:20px;background:linear-gradient(145deg,#141414 4%,#000101 91%);display:flex;align-items:flex-end;justify-content:flex-end;padding:64px 5.58%}
+.send{width:min(360px,100%);color:var(--t2);opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.send.on{opacity:1;transform:none;pointer-events:auto}
+.send .meta{color:var(--t3);max-width:none;margin:0 0 18px}
+.send p{margin:0 0 26px;font-size:14px}
+.scont{display:inline-flex;align-items:center;gap:10px;padding:12px 12px 12px 18px;border-radius:24px;background:rgba(255,255,255,.08);color:var(--t1);font-size:15px;text-decoration:none;transition:background-color .3s,color .3s}
+.scont:hover{background:rgba(255,255,255,.16);color:var(--hi)}
+.scont .ring{transition:transform .45s cubic-bezier(.2,.7,.2,1)}.scont:hover .ring{transform:translateX(3px)}
+.shint{position:absolute;left:5.58%;bottom:28px;color:var(--t3);transition:opacity .5s}
+@media(max-width:700px){.story .sview,.sfoot{border-radius:16px}.scopy{top:96px;left:24px;width:calc(100% - 48px)}.sfoot{justify-content:flex-start;padding:48px 24px 110px}.shint{left:24px}}
+
 /* Journal, posts and about */
-:root{--body:#3b3b3b}:root[data-theme=dark]{--body:#c9c9c9}
+:root{--body:#262626}:root[data-theme=dark]{--body:#c9c9c9}
 .casev .cp{transition:opacity .28s ease,transform .28s ease}
 /* Big grey type fills in word by word as it scrolls up the page: deep ink on light pages, white in dark mode. */
-.ww{--k:0;color:color-mix(in srgb,var(--wash) calc(var(--k)*100%),var(--para));transition:color .35s ease}
+.ww{color:var(--para);transition:color .14s linear}
+.ww.on{color:var(--wash)}
 .casev.swap .cp{opacity:0;transform:translateY(10px)}
 .bhead{height:52svh;min-height:380px}
 .bhead .intro,.bhead .meta{margin-left:50%}
@@ -205,22 +308,58 @@ body.case{background:#080808}
 .bgrid.lit .bcard .sl{opacity:1}
 .bcard::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(128,78,13,0) 50%,rgba(26,16,3,.55))}
 .bcap{position:absolute;left:20px;right:20px;bottom:20px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
-.bcap h3{margin:0;font:500 clamp(22px,2vw,32px)/1.05 "Inter",sans-serif;letter-spacing:-.04em;max-width:16ch}
+.bcap h3{margin:0;font:600 clamp(22px,2vw,32px)/1.05 var(--sans);letter-spacing:-.04em;max-width:16ch}
 .bcap .mono{text-align:right;color:var(--onphoto2)}
 .rd{padding:96px 58px;color:var(--body);transition:color .5s}
 .rd .col{max-width:640px;margin-left:45.5%}
-.rd p{margin:0 0 1em;font:400 18px/1.6 "Inter",sans-serif;letter-spacing:-.01em}
+.rd p{margin:0 0 1em;font:400 18px/1.6 var(--sans);letter-spacing:-.01em}
 .rd p:last-child{margin-bottom:0}
-.rd p.big{font:500 clamp(22px,2.2vw,32px)/1.05 "Inter",sans-serif;letter-spacing:-.04em;color:var(--para);margin-bottom:1.2em}
+.rd p.big{font:600 clamp(22px,2.2vw,32px)/1.05 var(--sans);letter-spacing:-.04em;color:var(--para);margin-bottom:1.2em}
 .rd .sig{margin:1.4em 0 0;font:400 46px/1 "Mrs Saint Delafield",cursive;letter-spacing:0;color:var(--body)}
 .pq{padding:56px 58px 0}
-.pq blockquote{margin:0 0 0 45.5%;max-width:16em;font:500 clamp(24px,2.6vw,38px)/1.02 "Inter",sans-serif;letter-spacing:-.045em;color:var(--para);transition:color .5s}
+.pq blockquote{margin:0 0 0 45.5%;max-width:16em;font:600 clamp(24px,2.6vw,38px)/1.02 var(--sans);letter-spacing:-.045em;color:var(--para);transition:color .5s}
 .nextl{display:block;margin:0 58px;padding:40px 0 0;border-top:1px solid rgba(128,128,128,.25);color:var(--body);text-decoration:none}
 .nextl .mono{display:block;color:var(--para);margin-bottom:12px}
-.nextl b{font:500 clamp(28px,3.2vw,48px)/1 "Inter",sans-serif;letter-spacing:-.05em;transition:color .3s}
+.nextl b{font:600 clamp(28px,3.2vw,48px)/1 var(--sans);letter-spacing:-.05em;transition:color .3s}
 .nextl:hover b{color:var(--para)}
 .mlink{color:var(--t1);text-decoration:none;border-bottom:1px solid #444;padding-bottom:2px;transition:color .3s,border-color .3s}
 .mlink:hover{color:var(--hi);border-color:var(--hi)}
+
+
+/* ================= Light mode for the sections that used to be dark-only =================
+   Same structure, paper instead of black: grey type washes to ink instead of to white, and the
+   flashlight leaves the cards it is not on in a pale fog instead of shadow. Panels inside pages stay dark. */
+:root[data-theme=light] body,:root[data-theme=light] .wallbg,:root[data-theme=light] body.case{background:#e2e2e2}
+:root[data-theme=light] .wall{background:linear-gradient(145deg,#f6f6f6 4%,#dadada 91%)}
+:root[data-theme=light] .cardw{background:#d6d6d6}
+:root[data-theme=light] .spot{background:radial-gradient(circle clamp(260px,25vw,420px) at var(--lx) var(--ly),rgba(250,250,250,0) 0%,rgba(250,250,250,.08) 30%,rgba(250,250,250,.72) 100%)}
+:root[data-theme=light] .bcard .sl{background:radial-gradient(circle clamp(260px,25vw,420px) at var(--lx,50vw) var(--ly,50vh),rgba(250,250,250,0) 0%,rgba(250,250,250,.08) 30%,rgba(250,250,250,.72) 100%) fixed}
+:root[data-theme=light] .tagline,:root[data-theme=light] .hint{color:rgba(0,0,0,.42)}
+:root[data-theme=light] .pills button{background:rgba(255,255,255,.72);color:#262626}
+:root[data-theme=light] .pills button:hover{background:#fff;color:#0e0e0e}
+/* intro */
+:root[data-theme=light] .loader{background:#fafafa}
+:root[data-theme=light] .rebus,:root[data-theme=light] .fly{color:#a3a3a3}
+:root[data-theme=light] .rebus .it.lit{color:#0e0e0e}
+:root[data-theme=light] .loadbar{color:#a3a3a3}
+:root[data-theme=light] .pick button{background:rgba(0,0,0,.05);color:#262626}
+:root[data-theme=light] .pick button:hover,:root[data-theme=light] .pick button:focus-visible{background:rgba(0,0,0,.1);color:#0e0e0e}
+/* about */
+:root[data-theme=light] .casev:has(.story){background:#e2e2e2}
+:root[data-theme=light] .story .sview{background:linear-gradient(145deg,#f8f8f8 4%,#dedede 91%)}
+:root[data-theme=light] .scopy{color:#a3a3a3}
+:root[data-theme=light] .scopy .sw.lit{color:#0e0e0e}
+:root[data-theme=light] .sfoot{background:linear-gradient(145deg,#f2f2f2 4%,#dcdcdc 91%)}
+:root[data-theme=light] .send{color:#4a4a4a}
+:root[data-theme=light] .send .meta,:root[data-theme=light] .shint{color:#7a7a7a}
+:root[data-theme=light] .send .mlink{color:#262626;border-color:#bdbdbd}
+:root[data-theme=light] .send .mlink:hover{color:#0e0e0e;border-color:#0e0e0e}
+:root[data-theme=light] .scont{background:rgba(0,0,0,.06);color:#262626}
+:root[data-theme=light] .scont:hover{background:rgba(0,0,0,.11);color:#0e0e0e}
+/* menu */
+:root[data-theme=light] .mscrim{background:rgba(20,20,20,.28)}
+:root[data-theme=light] .mpanel{--mb:#ffffff;--mline:rgba(0,0,0,.09);--mtx:#8a8a8a;--mlo:#a3a3a3;--mhi:#0e0e0e;--mbtn:#f0f0f0;--mbtnh:#e6e6e6;
+  box-shadow:0 0 0 1px rgba(0,0,0,.04),0 40px 120px rgba(0,0,0,.22),-24px 0 60px rgba(0,0,0,.08)}
 
 /* Phones: the same blocks stacked in one column, each photo at its own shape (as garcy.studio does under 700px) */
 @media(max-width:700px){
@@ -241,7 +380,7 @@ body.case{background:#080808}
   .foot{grid-template-columns:1fr;padding:65px 24px 110px;gap:40px}
   .tobck{margin-top:40px}
   .backpill{top:58px;left:16px}
-  .pills{left:auto;right:12px;bottom:90px;transform:none}
+  .pills{left:auto;right:12px;transform:none}
   .bhead .intro,.bhead .meta{margin-left:0}.bhead{padding-top:110px}
   .bgrid{grid-template-columns:1fr}.bcard,.bcard.feat{height:auto;min-height:0;aspect-ratio:var(--ar)}.bhead{height:auto;min-height:360px}
   .rd{padding:56px 24px}.rd .col{margin-left:0}.rd p{font-size:17px}.pq{padding:40px 24px 0}.pq blockquote{margin-left:0}.nextl{margin:0 24px}
@@ -250,8 +389,26 @@ body.case{background:#080808}
 @media(max-width:520px){
   .casev,.wall{border-radius:16px}
   .mark{top:16px;left:12px}
-  .ctl{right:10px;top:10px;transform:scale(.86);transform-origin:right top}
   .tagline{left:14px}
+}
+/* Phones and touch screens: no hover, so the bar is just "where you are" + the yellow button, down by your thumb. */
+@media(max-width:700px),(hover:none){
+  .ctl{top:auto;bottom:14px;right:12px}
+  .ctl .more{display:none}
+  body.navhide .ctl{transform:translateY(140%)}
+  .ctl .btn{width:44px;height:44px;border-radius:12px}
+  .ctl .where{line-height:44px}
+  .pills{bottom:78px}
+  .hint{left:16px;transform:none;bottom:28px}
+  .tagline{display:none}
+}
+@media(max-width:700px){
+  .mpanel{top:6px;right:6px;bottom:6px;left:6px;width:auto;border-radius:16px;padding:16px 18px 20px}
+  .mlinks b{font-size:clamp(38px,11vw,56px)}
+  .mlinks a{padding:8px 0}.mlinks a .ma{opacity:1;transform:none;width:30px;height:30px}
+  .mclose{width:44px;height:44px}
+  .mwork ul{gap:4px}.mwork a{font-size:15px}
+  .mpill{height:44px}
 }
 
 </style>
@@ -326,7 +483,8 @@ const wall=$('wall'),spot=$('spot'),plane=$('plane');let W=innerWidth,H=innerHei
 let x=0,y=0,tx=0,ty=0,vx=0,vy=0,dragging=false,moved=0,litKey='',intro=true;
 let mx=-1e4,my=-1e4,lens=0,lensT=0,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const cells=new Map();
-function sizes(){const r=wall.getBoundingClientRect();W=r.width;H=r.height;cw=Math.min(560,Math.max(245,innerWidth/3.12));ch=cw*1.087;gap=Math.max(4,cw*.014);sx=cw+gap;sy=ch+gap;
+// When the wall is hidden behind another page it measures 0x0; fall back to the window so the grid never collapses.
+function sizes(){const r=wall.getBoundingClientRect();W=r.width||innerWidth-8;H=r.height||innerHeight-8;cw=Math.min(560,Math.max(245,innerWidth/3.12));ch=cw*1.087;gap=Math.max(4,cw*.014);sx=cw+gap;sy=ch+gap;
   wall.style.setProperty('--rad',(cw*.036).toFixed(1)+'px');wall.style.setProperty('--ps',(cw/458).toFixed(3))}
 const itemAt=(c,r)=>((c+r*3)%P.length+P.length)%P.length;
 function cardEl(c,r){const k=c+','+r;let e=cells.get(k);if(e)return e;const p=P[itemAt(c,r)];
@@ -366,7 +524,7 @@ function glideTo(c,r){tx=c*sx;ty=r*sy}
 // The top and bottom bands of the wall step one row up or down; the cursor shows an arrow there.
 function edgeZone(px,py,t){if(view!=='wall'||intro||busy||!t||!t.closest('#wall'))return '';const cd=t.closest('.card');if(cd&&cd.dataset.cursor==='open')return '';const r=wall.getBoundingClientRect(),band=Math.max(64,r.height*.13);
   return py<r.top+band?'up':py>r.bottom-band?'down':''}
-addEventListener('wheel',e=>{if(view!=='wall')return;e.preventDefault();const m=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;tx+=e.deltaX*m;ty+=e.deltaY*m},{passive:false});
+addEventListener('wheel',e=>{if(view!=='wall'||menuOn)return;e.preventDefault();const m=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;tx+=e.deltaX*m;ty+=e.deltaY*m},{passive:false});
 let dx0=0,dy0=0,tx0=0,ty0=0,mult=1.5,lastPt=0,lpx=0,lpy=0;
 wall.addEventListener('pointerdown',e=>{if(e.button)return;dragging=true;moved=0;mult=e.pointerType==='mouse'?1.5:2.5;dx0=e.clientX;dy0=e.clientY;tx0=tx;ty0=ty;vx=vy=0;lpx=e.clientX;lpy=e.clientY;lastPt=performance.now();wall.setPointerCapture(e.pointerId)});
 function setLight(e){const r=wall.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;spot.style.setProperty('--lx',mx+'px');spot.style.setProperty('--ly',my+'px')}
@@ -384,7 +542,7 @@ wall.addEventListener('click',e=>{const hit=document.elementFromPoint(e.clientX,
   const a=(hit||e.target).closest('.card');if(!a)return;e.preventDefault();if(e.detail&&moved>5)return;
   const w=a.parentElement,c=+w.dataset.c,r=+w.dataset.r;if(c+','+r===litKey)openCase(itemAt(c,r),w);else glideTo(c,r)});
 $('wallBack').onclick=()=>glideTo(Math.round(tx/sx)-1,Math.round(ty/sy));$('wallGo').onclick=()=>openCase(centred(),cells.get(litKey));
-addEventListener('keydown',e=>{if(view!=='wall'||intro||busy)return;const k={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key];
+addEventListener('keydown',e=>{if(view!=='wall'||intro||busy||menuOn)return;const k={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key];
   if(k){e.preventDefault();nudge(k[0],k[1])}else if(e.key===' '&&!e.target.closest('button,a')){e.preventDefault();ty+=innerHeight*.85}
   else if(e.key==='Enter'&&!e.target.closest('button,.ctl,.backpill,.mark')){e.preventDefault();openCase(centred())}else if(e.key==='Home'){tx=ty=0}});
 let lastT=performance.now(),px=0,py=0;
@@ -413,11 +571,11 @@ async function playIntro(first){
   let i=0;$('rebus').innerHTML=RB.map(line=>line.map(([k,v])=>{const d=' aria-hidden="true" style="transition-delay:'+(0.12+(i++)*0.1).toFixed(2)+'s"';
     return k==='w'?'<span class="it w"'+d+'>'+v+'</span>':'<span class="it g" data-g="'+v+'"'+d+'>'+svgOf(v)+'</span>'}).join(' ')).join('<br>');
   ld.offsetWidth;ld.classList.add('in');
-  // The wash rises from the bottom line up, unevenly: each word catches it a little early or late.
-  const rb=$('rebus').getBoundingClientRect();
-  $('rebus').querySelectorAll('.it').forEach(w=>{const r=w.getBoundingClientRect(),up=(rb.bottom-(r.top+r.height/2))/rb.height;
-    w.style.setProperty('--wd',Math.max(0,up*0.8+(Math.random()-.5)*0.45).toFixed(2)+'s')});
-  const washT=setTimeout(()=>ld.classList.add('wash'),first?2000:1700);
+  // Word-by-word wash: the first six words light at once, then one more every 70ms in reading order.
+  const its=[...$('rebus').querySelectorAll('.it')],washTs=[];
+  const washAll=()=>{washTs.forEach(clearTimeout);its.forEach(w=>{w.style.transitionDelay='0s';w.classList.add('lit')})};
+  const washStart=first?2000:1700;
+  its.forEach((w,i)=>washTs.push(setTimeout(()=>{w.style.transitionDelay='0s';w.classList.add('lit')},washStart+Math.max(0,i-5)*70)));
   let skip;const skipped=new Promise(r=>skip=r),sk=()=>skip();
   addEventListener('keydown',sk);addEventListener('wheel',sk,{passive:true});
   let loaded=wait(0);
@@ -425,7 +583,7 @@ async function playIntro(first){
     loaded=Promise.race([Promise.all(imgs.map(s=>loadImg(s).then(()=>{n++;$('loadTxt').textContent='Loading '+Math.round(n/imgs.length*100)+'%'}))),wait(6000)])}
   else $('loadTxt').textContent='';
   await Promise.race([Promise.all([loaded,wait(still?900:first?3300:2900)]),skipped.then(()=>loaded)]);
-  clearTimeout(washT);ld.classList.add('wash');
+  washAll();
   removeEventListener('keydown',sk);removeEventListener('wheel',sk);
   // A direct link on first load goes straight there; otherwise the visitor picks where to go.
   let dest=null;
@@ -529,14 +687,21 @@ function postHTML(i){const p=B[i],nx=B[(i+1)%B.length];
    '</div></section>'+
    '<a class="nextl" href="#blog/'+slug(nx.n)+'" data-cursor="open"><span class="mono">Next post</span><b>'+esc(nx.n)+'</b></a>'+
    '<footer class="foot"><div class="copy"><p class="dz">Thanks for reading.</p>'+back('blog','Back to the journal')+'</div><div>'+meta+'</div></footer></article>'}
+// About: one block of large grey type on a dark, grainy stage. It assembles out of pixels line by line,
+// then turns white word by word as you scroll. Draft copy: replace with your own.
+const STORY=[
+ 'Small things, made <em>carefully.</em><br>That is the whole idea behind BaseQ Labs.',
+ 'Most of the web is built to be skimmed. Pages that look alike, say the same thing and are gone by the next tab. I would rather make something people slow down for.',
+ 'So the studio stays small on purpose. One person, a few projects at a time, and every detail looked at twice – the type, the motion, the way a page feels under your cursor.',
+ 'Identity, websites, small tools. Whatever the brief, the aim is the same: work that feels like you on your best day, and still holds up when nobody is looking.',
+ 'Nothing here is average on purpose.<br>That part is already taken.'];
 function aboutHTML(){
-  const meta='<dl class="meta mono"><dt>Studio</dt><dd>BaseQ Labs</dd><dt>Founder</dt><dd>Vivaan</dd><dt>Since</dt><dd>2026</dd><dt>Focus</dt><dd>Identity, web, small tools</dd></dl>';
-  return '<article class="cp">'+
-   '<div class="hero">'+figT(V(1059),'','900/1250')+'<div class="rcol"><section class="desc"><div><p class="intro dz">BaseQ Labs is a one-person design studio. Placeholder: two or three lines on who you are and what you make.</p>'+meta+'</div>'+
-     '<h1 class="dz">BaseQ Labs<span>Little things for the world wide web.</span></h1></section><div class="logo" style="background:#f5ff3a;color:#0d0d0d"><b class="dz">B✳</b></div></div></div>'+
-   '<section class="para"><p class="dz">Placeholder: how you work, in plain words.</p><p class="dz">Placeholder: what you care about when you make something.</p><p class="dz">Placeholder: who you would like to work with.</p></section>'+
-   '<div class="row"><div class="tblock"><div><p class="dz">Placeholder: the kinds of projects you take on, and how to start a conversation.</p><p><a class="mlink" href="mailto:hello@example.com" data-cursor="external">hello@example.com ↗</a></p></div><h2 class="dz">Have something small and careful in mind?</h2></div>'+figT(L(P[3].s[1]))+'</div>'+
-   '<footer class="foot"><div class="copy"><p class="dz">Placeholder: one line to close.</p>'+back('','Back to work')+'</div><div>'+meta+'</div></footer></article>'}
+  return '<article class="cp story"><div class="srun"><div class="sview">'+
+    '<div class="scopy pre" id="scopy">'+STORY.map(p=>'<p>'+p+'</p>').join('')+'</div>'+
+    '<p class="shint mono" id="shint">Scroll</p>'+
+  '</div></div><section class="sfoot"><div class="send" id="send"><dl class="meta mono"><dt>Studio</dt><dd>BaseQ Labs</dd><dt>Founder</dt><dd>Vivaan</dd><dt>Since</dt><dd>2026</dd><dt>Focus</dt><dd>Identity, web, small tools</dd></dl>'+
+      '<p><a class="mlink" href="mailto:hello@example.com" data-cursor="external">hello@example.com ↗</a></p>'+
+      '<a class="scont" href="#" data-to="" data-cursor="open">See the work<span class="ring">→</span></a></div></section></article>'}
 
 // The journal grid borrows the wall's light: a flashlight that follows the cursor and photos that lean towards it.
 let journalY=0;
@@ -574,14 +739,68 @@ const WASH='.para p,.foot .copy p,.pq blockquote,.rd p.big';
 function splitWash(root){root.querySelectorAll(WASH).forEach(p=>{
   [...p.childNodes].forEach(n=>{if(n.nodeType!==3||!n.textContent.trim())return;const f=document.createDocumentFragment();
     n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}
-      const w=document.createElement('span');w.className='ww';w.textContent=t;w.dataset.j=((Math.random()-.5)*60).toFixed(0);f.appendChild(w)});
+      const w=document.createElement('span');w.className='ww';w.textContent=t;f.appendChild(w)});
     n.replaceWith(f)})})}
 let washQ=false;
-function updateWash(){washQ=false;const cv=$('casev');if(view==='wall')return;const H=innerHeight,line=H*.78,span=H*.22;
-  cv.querySelectorAll(WASH).forEach(p=>{const pr=p.getBoundingClientRect();if(pr.bottom<-H||pr.top>H*1.5)return;
-    p.querySelectorAll('.ww').forEach(w=>{const r=w.getBoundingClientRect();const k=still?1:Math.max(0,Math.min(1,(line-(r.top+ +w.dataset.j))/span));w.style.setProperty('--k',k.toFixed(3))})})}
+// Each block lights word by word in reading order: none lit when its top reaches 78% down the screen, all lit when its bottom does.
+function updateWash(){washQ=false;const cv=$('casev');if(view==='wall')return;const line=innerHeight*.78;
+  cv.querySelectorAll(WASH).forEach(p=>{const pr=p.getBoundingClientRect(),ws=p.querySelectorAll('.ww'),n=ws.length;
+    const lit=still?n:Math.max(0,Math.min(1,(line-pr.top)/Math.max(1,pr.height)))*n;ws.forEach((w,i)=>w.classList.toggle('on',i<lit))})}
 $('casev').addEventListener('scroll',()=>{if(!washQ){washQ=true;requestAnimationFrame(updateWash)}},{passive:true});
 addEventListener('resize',()=>requestAnimationFrame(updateWash));
+
+function setWhere(t){const w=$('where');if(!w||w.textContent===t)return;w.classList.add('swap');setTimeout(()=>{w.textContent=t;w.classList.remove('swap')},220);
+  if(typeof moveHl==='function')requestAnimationFrame(()=>moveHl())}
+// ---------- About story ----------
+// Grain: one small tile of random greys, laid over the stage at 3.5%.
+(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),d=g.createImageData(128,128);
+  for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0);
+  document.documentElement.style.setProperty('--grain','url('+c.toDataURL()+')')})();
+let story=null;
+function storySetup(){const cv=$('casev'),el=cv.querySelector('#scopy');if(!el){story=null;return}
+  // split words, keeping the italic word as one
+  const words=[];el.querySelectorAll('p').forEach(p=>{const walk=n=>{[...n.childNodes].forEach(c=>{
+    if(c.nodeType===3){if(!c.textContent.trim())return;const f=document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}const w=document.createElement('span');w.className='sw';w.textContent=t;f.appendChild(w)});c.replaceWith(f)}
+    else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})};walk(p)});
+  el.querySelectorAll('.sw').forEach(w=>words.push(w));
+  story={el,words,lit:-1,fs:33.91,shown:false};storyFit();storyScroll()}
+// Fit the copy to the screen: largest size up to 33.91px whose height stays under the screen minus 155px, never below 15px.
+function storyFit(){if(!story||!story.el.offsetParent)return;const el=story.el,H=innerHeight-8,max=Math.min(33.91,(innerWidth<=700?innerWidth*0.075:33.91));let lo=15,hi=max;
+  for(let k=0;k<12;k++){const m=(lo+hi)/2;el.style.fontSize=m+'px';if(el.offsetHeight<=H-155)lo=m;else hi=m}el.style.fontSize=lo+'px';story.fs=lo}
+// Scroll drives the wash (word by word, in reading order); once it is done the page scrolls on to the details.
+function storyScroll(){if(!story)return;const cv=$('casev'),pr=cv.scrollTop/(innerHeight-8),n=story.words.length;
+  const hiN=Math.max(6,Math.min(1,pr/1.2)*n);
+  if(Math.floor(hiN)!==story.lit){story.lit=Math.floor(hiN);story.words.forEach((w,i)=>w.classList.toggle('lit',i<hiN))}
+  const send=cv.querySelector('#send');if(send)send.classList.toggle('on',pr>=1.3);
+  const hint=cv.querySelector('#shint');if(hint)hint.style.opacity=pr>.15?0:1}
+// Entrance: words are grouped into lines; each line is drawn to a canvas and resolves in hashed blocks
+// (8px, then 4px, then 2px) over 800ms, one line every 95ms. The real text appears as its line finishes.
+async function storyIn(){if(!story||story.shown)return;story.shown=true;const el=story.el;
+  await document.fonts.ready;while(intro||busy)await wait(80);
+  storyFit();storyScroll();
+  if(still){el.classList.remove('pre');return}
+  const er=el.getBoundingClientRect(),lines=[];
+  story.words.forEach(w=>{const r=w.getBoundingClientRect();let L=lines.find(l=>Math.abs(l.top-r.top)<4);if(!L){L={top:r.top,words:[]};lines.push(L)}L.words.push([w,r])});
+  lines.sort((a,b)=>a.top-b.top);
+  const D=2;
+  lines.forEach((L,li)=>{const x0=Math.min(...L.words.map(([,r])=>r.left))-er.left,x1=Math.max(...L.words.map(([,r])=>r.right))-er.left+4,h=L.words[0][1].height,y0=L.top-er.top;
+    const off=document.createElement('canvas');off.width=Math.ceil((x1-x0)*D);off.height=Math.ceil(h*D);const og=off.getContext('2d');
+    L.words.forEach(([w,r])=>{const cs=getComputedStyle(w),fs=parseFloat(cs.fontSize);og.font=cs.fontStyle+' '+cs.fontWeight+' '+fs*D+'px '+cs.fontFamily;
+      og.letterSpacing=(parseFloat(cs.letterSpacing)||0)*D+'px';const m=og.measureText('Hg'),fa=m.fontBoundingBoxAscent,fd=m.fontBoundingBoxDescent;
+      og.fillStyle=w.style.color||cs.color;og.textBaseline='alphabetic';og.fillText(w.textContent,(r.left-er.left-x0)*D,((r.height*D)-(fa+fd))/2+fa)});
+    const c=document.createElement('canvas');c.width=off.width;c.height=off.height;Object.assign(c.style,{left:x0+'px',top:y0+'px',width:(x1-x0)+'px',height:h+'px'});
+    el.appendChild(c);L.c=c;L.off=off;L.start=li*95});
+  el.classList.remove('pre');lines.forEach(L=>L.words.forEach(([w])=>w.style.opacity=0));
+  const hash=(x,y)=>((x*73856093)^(y*19349663))>>>0;const t0=performance.now();
+  await new Promise(res=>{const step=now=>{let alive=0;
+    lines.forEach(L=>{if(L.done)return;const p=Math.max(0,Math.min(1,(now-t0-L.start)/800));alive++;
+      const g=L.c.getContext('2d'),bs=(p<.3?8:p<.65?4:2)*D,cols=Math.ceil(L.c.width/bs),rows=Math.ceil(L.c.height/bs);g.clearRect(0,0,L.c.width,L.c.height);
+      for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)if(hash(x,y)%101/101<p)g.drawImage(L.off,x*bs,y*bs,bs,bs,x*bs,y*bs,bs,bs);
+      if(p>=1){L.done=true;L.c.remove();L.words.forEach(([w])=>w.style.opacity='')}});
+    if(alive)requestAnimationFrame(step);else res()};requestAnimationFrame(step)})}
+$('casev').addEventListener('scroll',()=>{if(story)requestAnimationFrame(storyScroll)},{passive:true});
+addEventListener('resize',()=>{if(story){storyFit();storyScroll()}});
 
 // ---------- Pages and routing ----------
 let shown='',busy=false,pending='';
@@ -589,10 +808,10 @@ const ease='cubic-bezier(.76,0,.24,1)';
 function pageFor(h){const i=P.findIndex(p=>slug(p.n)===h);if(i>=0)return{html:()=>caseHTML(P[i],i),title:P[i].n};
   if(h==='blog')return{html:blogHTML,title:'Journal'};if(h==='about')return{html:aboutHTML,title:'About'};
   if(h.startsWith('blog/')){const j=B.findIndex(p=>slug(p.n)===h.slice(5));if(j>=0)return{html:()=>postHTML(j),title:B[j].n}}return null}
-function render(h){const pg=pageFor(h),cv=$('casev');cv.innerHTML=pg.html();cv.scrollTop=0;splitWash(cv);cv.querySelectorAll('[data-px],.dz').forEach(el=>io.observe(el));requestAnimationFrame(updateWash);document.title=pg.title+' · BaseQ Labs'}
-function setTab(){const k=!shown||P.some(p=>slug(p.n)===shown)?'work':shown.split('/')[0];
+function render(h){const pg=pageFor(h),cv=$('casev');cv.innerHTML=pg.html();cv.scrollTop=0;splitWash(cv);storySetup();cv.querySelectorAll('[data-px],.dz').forEach(el=>io.observe(el));requestAnimationFrame(updateWash);document.title=pg.title+' · BaseQ Labs'}
+function setTab(){const k=!shown||P.some(p=>slug(p.n)===shown)?'work':shown.split('/')[0];setWhere({work:'Work',blog:'Journal',about:'About'}[k]||'Work');
   document.querySelectorAll('.ctl .tab').forEach(t=>t.toggleAttribute('aria-current',false)||t.dataset.tab===k&&t.setAttribute('aria-current','page'))}
-function arrive(h){shown=h;view='case';document.body.classList.add('case');if(location.hash.slice(1)!==h)location.hash=h;setTab()}
+function arrive(h){shown=h;view='case';document.body.classList.add('case');if(location.hash.slice(1)!==h)location.hash=h;setTab();if(story&&h==='about')storyIn()}
 // Dive in: the card breaks into pixels, the wall pushes towards it, and the project page rises from below.
 async function openCase(i,w){const sl=slug(P[i].n);w=w||cells.get(litKey);if(busy)return;pending=sl;
   if(view!=='wall'){go(sl);return}
@@ -625,7 +844,7 @@ function resetPlane(){plane.style.transition='none';plane.style.transform=plane.
 // Back to the wall: the page falls away and the wall settles back into place.
 async function closeCase(){if(busy)return;if(still||view!=='case'){showWall();history.pushState(null,'',location.pathname+location.search);return}
   busy=true;const cv=$('casev');view='wall';
-  document.body.classList.add('leaving');document.body.classList.remove('case');
+  document.body.classList.add('leaving');document.body.classList.remove('case');rebuildWall();
   plane.style.transition='none';plane.style.transform='scale(1.12)';plane.style.opacity='.4';plane.offsetWidth;
   plane.style.transition='transform 1s cubic-bezier(.2,.7,.2,1) .2s,opacity .7s ease .2s';plane.style.transform='none';plane.style.opacity='1';
   cv.style.transition='transform .8s '+ease;cv.style.transform='translateY(102%)';
@@ -636,7 +855,7 @@ function pixelOut(box,src){const w=box.clientWidth,h=box.clientHeight,c=document
     if(ia>ba){sh=im.naturalHeight;sw=sh*ba;sx=(im.naturalWidth-sw)/2;sy=0}else{sw=im.naturalWidth;sh=sw/ba;sx=0;sy=(im.naturalHeight-sh)/2}
     const o=document.createElement('canvas'),og=o.getContext('2d');[3,6,12,22,36,56].forEach((s,k)=>setTimeout(()=>{const cw=Math.max(1,Math.round(w/s)),ch=Math.max(1,Math.round(h/s));
       o.width=cw;o.height=ch;og.drawImage(im,sx,sy,sw,sh,0,0,cw,ch);g.imageSmoothingEnabled=false;g.drawImage(o,0,0,cw,ch,0,0,w,h)},k*80))})}
-function showWall(){view='wall';shown='';document.body.classList.remove('case');$('casev').innerHTML='';document.title='BaseQ Labs';setTab()}
+function showWall(){story=null;requestAnimationFrame(rebuildWall);document.body.classList.remove('navhide');view='wall';shown='';document.body.classList.remove('case');$('casev').innerHTML='';document.title='BaseQ Labs';setTab()}
 // Browser back/forward and typed links: no animation, just go there.
 function route(){if(busy)return;const h=location.hash.slice(1);if(h===shown&&(h?view==='case':view==='wall'))return;
   if(h&&pageFor(h)){render(h);arrive(h)}else showWall()}
@@ -644,22 +863,57 @@ addEventListener('hashchange',route);
 const nav=to=>e=>{e.preventDefault();go(to)};
 $('backPill').onclick=e=>{e.preventDefault();go(shown.startsWith('blog/')?'blog':'')};
 $('mark').onclick=nav('');
-// Navbar: the yellow mark opens it sideways; it folds back up when left alone.
-const navEl=$('nav'),navMore=$('navMore');let navT=0;
-function navOpen(v){navEl.classList.toggle('open',v);navMore.style.width=v?navMore.scrollWidth+'px':'0px';$('homeBtn').setAttribute('aria-expanded',v);$('homeBtn').setAttribute('aria-label',v?'Close menu':'Menu');clearTimeout(navT);if(v)navIdle(3200)}
+// Navbar: hover (or focus) slides the tabs out; it folds back to "where you are" + the yellow mark when left.
+const navEl=$('nav'),navMore=$('navMore'),hoverable=()=>matchMedia('(hover:hover) and (pointer:fine) and (min-width:701px)').matches;let navT=0,navEnterT=0;
+function navOpen(v){if(v&&!hoverable())return;navEl.classList.toggle('open',v);navMore.style.width=v?navMore.scrollWidth+'px':'0px';clearTimeout(navT);if(v){requestAnimationFrame(()=>moveHl(null,true));navIdle(3200)}}
 function navIdle(ms){clearTimeout(navT);navT=setTimeout(()=>{if(!navEl.matches(':hover')&&!navEl.contains(document.activeElement))navOpen(false);else navIdle(1600)},ms)}
-function navHint(){if(still)return;setTimeout(()=>{navOpen(true);navIdle(2200)},400)}
-$('homeBtn').onclick=()=>navOpen(!navEl.classList.contains('open'));
-navEl.addEventListener('pointerenter',()=>clearTimeout(navT));
-navEl.addEventListener('pointerleave',()=>{if(navEl.classList.contains('open'))navIdle(1400)});
-navEl.addEventListener('focusout',()=>{if(navEl.classList.contains('open'))navIdle(1400)});
-document.addEventListener('pointerdown',e=>{if(navEl.classList.contains('open')&&!navEl.contains(e.target))navOpen(false)});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&navEl.classList.contains('open')){navOpen(false);$('homeBtn').focus()}});
-document.querySelectorAll('.ctl .tab').forEach(t=>t.onclick=e=>{e.preventDefault();navIdle(900);if(t.dataset.tab==='intro')replayIntro();else go(t.dataset.tab==='work'?'':t.dataset.tab)});
+function navHint(){if(still||!hoverable())return;setTimeout(()=>{navOpen(true);navIdle(2200)},400)}
+navEl.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;clearTimeout(navT);clearTimeout(navEnterT);navEnterT=setTimeout(()=>navOpen(true),90)});
+navEl.addEventListener('pointerleave',()=>{clearTimeout(navEnterT);if(navEl.classList.contains('open'))navIdle(450)});
+navEl.addEventListener('focusin',e=>{if(e.target!==$('homeBtn'))navOpen(true)});
+navEl.addEventListener('focusout',()=>{if(navEl.classList.contains('open'))navIdle(900)});
+// The gliding highlight.
+const hl=$('navHl');
+function moveHl(t,snap){t=t||navEl.querySelector('.tab[aria-current]');if(!t){hl.style.opacity=0;return}
+  if(snap)hl.style.transition='none';hl.style.transform='translateX('+t.offsetLeft+'px)';hl.style.width=t.offsetWidth+'px';hl.style.opacity=1;
+  if(snap){hl.offsetWidth;hl.style.transition=''}}
+navEl.querySelectorAll('.tab').forEach(t=>{t.addEventListener('pointerenter',()=>moveHl(t));t.addEventListener('focus',()=>moveHl(t))});
+navEl.querySelector('.tabs').addEventListener('pointerleave',()=>moveHl());
+navEl.querySelectorAll('.ctl .tab').forEach(t=>t.onclick=e=>{e.preventDefault();navIdle(900);if(t.dataset.tab==='intro')replayIntro();else go(t.dataset.tab==='work'?'':t.dataset.tab)});
+// Hide the bar and Back while reading down a long page; bring them back on any scroll up.
+let lastY=0;$('casev').addEventListener('scroll',()=>{const y=$('casev').scrollTop,d=y-lastY;lastY=y;
+  if(menuOn||navEl.classList.contains('open'))return;if(y<120||d<-6)document.body.classList.remove('navhide');else if(d>6)document.body.classList.add('navhide')},{passive:true});
+
+// ---------- Menu ----------
+let menuOn=false;const menu=$('menu');
+$('mWork').innerHTML=P.map(p=>'<li><a href="#'+slug(p.n)+'" data-go="'+slug(p.n)+'"><img alt="" src="'+V(p.s[0])+'" loading="lazy"><span>'+esc(p.n)+'<small>'+esc(p.d)+' · '+esc(p.y)+'</small></span></a></li>').join('');
+function openMenu(){if(menuOn||intro)return;menuOn=true;navOpen(false);document.body.classList.remove('navhide');
+  const k=!shown||P.some(p=>slug(p.n)===shown)?'work':shown.split('/')[0];
+  // links rise from the bottom up, each a touch early or late, and wash white like the intro
+  const ls=[...menu.querySelectorAll('.mlinks a')];ls.forEach((a,i)=>{if(a.dataset.go===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    a.style.setProperty('--md',(0.22+(ls.length-1-i)*0.07+Math.random()*0.06).toFixed(2)+'s')});
+  $('mTheme').textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode';$('mWhere').textContent={work:'Work',blog:'Journal',about:'About'}[k]||'Work';
+  menu.classList.add('open');(menu._ts||[]).forEach(clearTimeout);menu._ts=[];
+  // word-by-word wash down the list, then each link settles back to its resting grey (the current page stays bright)
+  ls.forEach((a,i)=>{const b=a.querySelector('b');b.classList.remove('lit');menu._ts.push(setTimeout(()=>b.classList.add('lit'),620+i*110),setTimeout(()=>b.classList.remove('lit'),620+i*110+520))});$('homeBtn').setAttribute('aria-expanded','true');setTimeout(()=>menu.querySelector('.mclose').focus({preventScroll:true}),60)}
+function closeMenu(then){if(!menuOn)return;menuOn=false;menu.classList.remove('open');$('homeBtn').setAttribute('aria-expanded','false');
+  if(then)setTimeout(then,380);else $('homeBtn').focus({preventScroll:true})}
+$('homeBtn').onclick=()=>menuOn?closeMenu():openMenu();
+menu.addEventListener('click',e=>{if(e.target.closest('[data-close]')){closeMenu();return}
+  const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();const g=a.dataset.go;
+  closeMenu(()=>{if(g==='intro')replayIntro();else if(g==='work')go('');else{const i=P.findIndex(p=>slug(p.n)===g);
+    if(i>=0&&view==='wall'){const c=[...cells.values()].filter(e=>itemAt(+e.dataset.c,+e.dataset.r)===i).sort((a,b)=>{const d=e=>{const r=e.getBoundingClientRect();return Math.hypot(r.left+r.width/2-innerWidth/2,r.top+r.height/2-innerHeight/2)};return d(a)-d(b)})[0];openCase(i,c)}
+    else go(g)}})});
+$('mTheme').onclick=()=>{$('themeBtn').click();$('mTheme').textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'};
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(menuOn)closeMenu();else if(navEl.classList.contains('open')){navOpen(false);$('homeBtn').focus()}});
+// keep focus inside the menu while it is open
+menu.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[...menu.querySelectorAll('a,button')],i=f.indexOf(document.activeElement);
+  if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}});
 $('casev').addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const h=a.dataset.to!==undefined?a.dataset.to:a.getAttribute('href').slice(1);
   if(a.classList.contains('bcard')&&!still&&!busy&&pageFor(h)){pending=h;divePost(a,h)}else go(h)});
 $('themeBtn').onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}};
-addEventListener('resize',()=>{sizes();cells.forEach(e=>e.remove());cells.clear();fine=matchMedia('(hover:hover) and (pointer:fine)').matches});
+function rebuildWall(){sizes();cells.forEach(e=>e.remove());cells.clear()}
+addEventListener('resize',()=>{rebuildWall();fine=matchMedia('(hover:hover) and (pointer:fine)').matches});
 // ---------- Cursor: a small circle and precision dot that morphs with context ----------
 // Opt in anywhere with data-cursor="hover|open|external|previous|drag|native|default"; up/down come from the wall's edge bands (drag becomes grabbing while pressed).
 // Disable globally with BaseQCursor.disable() (remembered) or BaseQCursor.enable().
