@@ -15,15 +15,14 @@
    PICTURE: the full-screen card wall on the home page; the photo mosaic on project pages.
    COLOUR and TYPE: near-black stages, light grey reading page (dark at night), white and grey text; Golos Text (standing in for Restart Soft) + Geist Mono.
    LAYOUT: full-bleed blocks with 4px gutters and 12/20px corners; fixed wordmark, Back pill and control pills. */
-:root{--sans:"Restart Soft","Golos Text",Arial,sans-serif;color-scheme:light;--page:#fafafa;--para:#4a4a4a;--pill:#e8e8e8;--pilltx:#4a4a4a;--pillhi:#dedede;--ml:#7a7a7a;--bgr:8,8,8;--ink:#fff;
+:root{--sans:"Restart Soft","Golos Text",Arial,sans-serif;color-scheme:light;--page:#fafafa;--para:#4a4a4a;--pill:#e8e8e8;--pilltx:#4a4a4a;--pillhi:#dedede;--ml:#7a7a7a;--wash:#0e0e0e;--body:#262626;
   /* Text is grey at rest. Near-white only for hover/active, softened white only on photos. */
   --t1:#d4d4d4;--t2:#8e8e8e;--t3:#6b6b6b;--hi:#ededed;--onphoto:rgba(255,255,255,.88);--onphoto2:rgba(255,255,255,.6)}
-:root{--wash:#0e0e0e}:root[data-theme=dark]{--wash:#f2f2f2}
+:root[data-theme=dark]{--wash:#f2f2f2;--body:#c9c9c9}
 :root[data-theme=dark]{color-scheme:dark;--page:#0b0b0b;--para:#8c8c8c;--pill:#1c1c1c;--pilltx:#8e8e8e;--pillhi:#262626;--ml:#6b6b6b}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:#080808;color:var(--t1);font:500 16px/1.2 var(--sans);letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
-body.case{background:var(--page);transition:background-color .5s ease}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;letter-spacing:inherit}
 a{color:inherit}
 a:focus-visible,button:focus-visible{outline:2px solid #f5ff3a;outline-offset:3px}
@@ -43,7 +42,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #f5ff3a;outline-offset:3p
 .mark:hover .wd,.mark:focus-visible .wd{opacity:0;transform:translateY(-.35em);filter:blur(3px)}
 .mark:hover .rb path,.mark:focus-visible .rb path{stroke-dashoffset:0}
 
-.ctl{position:fixed;top:14px;right:16px;z-index:40;display:flex;align-items:center;padding:4px;border-radius:14px;background:rgba(64,64,64,.35);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.ctl{position:fixed;top:14px;right:16px;z-index:40;display:flex;align-items:center;padding:4px;border-radius:14px;background:rgba(64,64,64,.35);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);transition:transform .5s cubic-bezier(.76,0,.24,1),opacity .35s ease}
 .ctl .btn{flex:0 0 auto;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:#0d0d0d;color:var(--t1);font-size:13px;text-decoration:none;transition:background-color .3s ease,color .3s ease,transform .2s ease}
 .ctl .btn:hover{background:#1c1c1c;color:var(--hi)}
 .ctl .btn:active{transform:scale(.94)}
@@ -53,12 +52,10 @@ a:focus-visible,button:focus-visible{outline:2px solid #f5ff3a;outline-offset:3p
 .ctl .more>*{flex:0 0 auto;opacity:0;transform:translateX(14px);transition:opacity .25s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
 .ctl.open .more>*{opacity:1;transform:none}
 .ctl.open .more>:nth-child(1){transition-delay:.08s}.ctl.open .more>:nth-child(2){transition-delay:.14s}.ctl.open .more>:nth-child(3){transition-delay:.2s}
-.ctl .tabs{height:38px;display:flex;align-items:center;gap:2px;padding:0 3px;border-radius:10px;background:#0d0d0d}
-.ctl .tab{height:32px;padding:0 11px;border-radius:7px;display:flex;align-items:center;color:var(--t2);font:500 13px/1 var(--sans);letter-spacing:-.03em;text-decoration:none;white-space:nowrap;transition:background-color .3s ease,color .3s ease}
+.ctl .tabs{position:relative;height:38px;display:flex;align-items:center;gap:2px;padding:0 3px;border-radius:10px;background:#0d0d0d}
+.ctl .tab{position:relative;z-index:1;height:32px;padding:0 11px;border-radius:7px;display:flex;align-items:center;color:var(--t2);font:500 13px/1 var(--sans);letter-spacing:-.03em;text-decoration:none;white-space:nowrap;transition:background-color .3s ease,color .3s ease}
 .ctl .tab:hover{color:var(--hi)}
 .ctl .tab[aria-current=page]{color:var(--hi)}
-.ctl .tabs{position:relative}
-.ctl .tab{position:relative;z-index:1}
 /* One highlight that glides to whichever tab you point at, and back to the current page when you leave. */
 .ctl .hl{position:absolute;left:0;top:3px;height:32px;width:0;border-radius:7px;background:#262626;opacity:0;transition:transform .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
 /* Folded, the bar says where you are. */
@@ -66,7 +63,6 @@ a:focus-visible,button:focus-visible{outline:2px solid #f5ff3a;outline-offset:3p
 .ctl.open .where{max-width:0;opacity:0;padding:0}
 .ctl .where.swap{opacity:0}
 /* Long pages: the bar and Back step out of the way while you read downwards. */
-.ctl,.backpill{transition:transform .5s cubic-bezier(.76,0,.24,1),opacity .35s ease}
 body.navhide .ctl,body.navhide .backpill{transform:translateY(-140%);opacity:0;pointer-events:none}
 
 /* ---- Menu: a panel from the right on laptops, the whole screen on phones ----
@@ -88,7 +84,7 @@ body.navhide .ctl,body.navhide .backpill{transform:translateY(-140%);opacity:0;p
 .mclose svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
 /* Sections: one row each, ruled like the site's "Next post" line, number on the left, arrow on hover */
 .mlinks{margin-top:auto;padding-top:32px;display:flex;flex-direction:column}
-.mlinks a{position:relative;display:flex;align-items:center;gap:18px;padding:10px 0;border-bottom:1px solid var(--mline);color:var(--mtx);text-decoration:none}
+.mlinks a{position:relative;display:flex;align-items:center;gap:18px;padding:10px 0;border-bottom:1px solid var(--mline);color:var(--mtx);text-decoration:none;opacity:0;transform:translateY(28px)}
 .mlinks a .mono{width:22px;color:var(--mlo);transition:color .3s}
 .mlinks b{font:600 clamp(40px,3.9vw,60px)/1 var(--sans);letter-spacing:-.05em;transition:color .14s linear,transform .5s cubic-bezier(.2,.7,.2,1)}
 .mlinks a .ma{margin-left:auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--mline);display:grid;place-items:center;color:var(--mhi);font-size:14px;
@@ -98,7 +94,6 @@ body.navhide .ctl,body.navhide .backpill{transform:translateY(-140%);opacity:0;p
 .mlinks a[aria-current=page] b,.mlinks a[aria-current=page] .mono{color:var(--mhi)}
 .mlinks a[aria-current=page] .mono::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#f5ff3a;margin-right:6px;vertical-align:1px}
 .mlinks b.lit{color:var(--mhi)}
-.mlinks a{opacity:0;transform:translateY(28px)}
 .menu.open .mlinks a{animation:mrise .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--md,0s)}
 @keyframes mrise{to{opacity:1;transform:none}}
 /* Selected work: small photo cards, the same photos as the wall */
@@ -127,7 +122,7 @@ body.navhide .ctl,body.navhide .backpill{transform:translateY(-140%);opacity:0;p
 .ctl .yel .ys{display:inline-block;transition:transform .6s cubic-bezier(.76,0,.24,1)}
 .ctl.open .yel .ys{transform:rotate(135deg)}
 .ctl svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.4}
-.backpill{position:fixed;top:58px;left:20px;z-index:40;display:none;align-items:center;gap:7px;padding:9px 14px 9px 10px;border-radius:20px;background:rgba(64,64,64,.6);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);font-size:13px;color:var(--t1);text-decoration:none}
+.backpill{transition:transform .5s cubic-bezier(.76,0,.24,1),opacity .35s ease;position:fixed;top:58px;left:20px;z-index:40;display:none;align-items:center;gap:7px;padding:9px 14px 9px 10px;border-radius:20px;background:rgba(64,64,64,.6);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);font-size:13px;color:var(--t1);text-decoration:none}
 .case .backpill{display:flex}
 .ring{width:16px;height:16px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:9px;line-height:1}
 </style>
@@ -185,28 +180,48 @@ body.navhide .ctl,body.navhide .backpill{transform:translateY(-140%);opacity:0;p
 .pills{position:fixed;left:50%;bottom:7.5%;transform:translateX(-50%);z-index:30;display:flex;gap:8px;pointer-events:none;transition:opacity .3s}
 .case .pills,.case .tagline,.case .hint{display:none}
 .hint .ht{display:none}@media (hover:none),(pointer:coarse){.hint .hm{display:none}.hint .ht{display:inline}}
-.pills button{pointer-events:auto;display:flex;align-items:center;gap:8px;padding:11px 15px 11px 11px;border-radius:22px;background:rgba(255,255,255,.09);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);font-size:13px;color:var(--t1)}
+.pills button{transition:background-color .3s ease,color .3s ease;pointer-events:auto;display:flex;align-items:center;gap:8px;padding:11px 15px 11px 11px;border-radius:22px;background:rgba(255,255,255,.09);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);font-size:13px;color:var(--t1)}
 .pills button:last-child{padding:11px 11px 11px 15px}
-.pills button{transition:background-color .3s ease,color .3s ease}.pills button:hover{background:rgba(255,255,255,.16);color:var(--hi)}
+.pills button:hover{background:rgba(255,255,255,.16);color:var(--hi)}
 .tagline{position:fixed;left:20px;bottom:16px;z-index:30;pointer-events:none;color:rgba(255,255,255,.4);display:flex;gap:8px;align-items:center}
 .hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;pointer-events:none;color:rgba(255,255,255,.45);transition:opacity .8s}
-.loader{position:fixed;inset:0;z-index:60;background:#080808;display:grid;place-items:center;padding:0 6vw;text-align:center;transition:opacity .7s ease}
+.loader{position:fixed;inset:0;z-index:60;background:#080808;display:block;padding:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;outline:none;transition:opacity .7s ease}
 .loader.done{opacity:0;pointer-events:none}
-.rebus{margin:0;font:600 clamp(23px,6.2vw,64px)/1.08 var(--sans);letter-spacing:-.05em;color:var(--t2);max-width:15em}
-.rebus .it{display:inline-block;opacity:0;transform:translateY(.35em);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1),filter .6s ease,color .14s linear}
+.rebus .it{display:inline-block;opacity:0;transform:translateY(.35em)}
 .loader.in .rebus .it{opacity:1;transform:none}
 .rebus svg{width:.8em;height:.8em;vertical-align:-.06em;margin:0 .06em;overflow:visible}
 .rebus svg path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s cubic-bezier(.65,0,.35,1)}
 .loader.in .rebus svg path{stroke-dashoffset:0}
 /* Word-by-word wash, as on garcy.studio: each word flips from grey to #eee in reading order with a 0.14s linear fade. */
-.rebus .it.lit,.mlinks b.lit{color:#eeeeee}
-.loader .rebus .it.gone{opacity:0;transform:translateY(-.5em);filter:blur(5px)}
+.rebus .it.lit{color:#eeeeee}
+.loader.out .rebus .it.gone{opacity:0;transform:translateY(-.5em);filter:blur(5px)}
 .fly{position:fixed;z-index:61;margin:0;color:var(--t2);transition:transform 1s cubic-bezier(.65,0,.35,1),opacity .3s ease .8s}
 .fly svg{width:100%;height:100%;overflow:visible}.fly path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .loadbar{pointer-events:none;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);color:var(--t3);transition:opacity .4s}
 .loader.out .loadbar{opacity:0}
-.loader{grid-template-rows:1fr auto 1fr}.loader .rebus{grid-row:2}
-.pick{grid-row:3;align-self:start;display:flex;justify-content:center;gap:8px;margin-top:44px;opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.loader::-webkit-scrollbar{display:none}
+/* Focus text, rebuilt from the widget's own settings (scrollytelling.ai "focus-text"):
+   runway = 100vh + 12vh per word; sticky stage, text block centred, text left-aligned, max 15em;
+   every word but the active one sits at 30% opacity with blur = 4px x (distance, capped at 3) / 3;
+   the active word is full strength; 1px corners 0.2em long at 50% opacity hug it; all motion 0.35s cubic-bezier(.3,.9,.1,1). */
+.lrun{position:relative;height:calc(100svh + var(--n,17) * 12svh)}
+.lstage{position:sticky;top:0;height:100svh;box-sizing:border-box;display:grid;grid-template-rows:1fr auto 1fr;justify-items:center;padding:0 40px}
+.loader .rebus{grid-row:2;position:relative;margin:0;max-width:15em;text-align:left;
+  font:400 clamp(30px,4.8vw,64px)/1.12 var(--sans);letter-spacing:-.03em;color:#ffffff}
+.loader .rebus .it{transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.loader.focus .rebus .it{--d:1;opacity:.3;filter:blur(calc(4px * var(--d)));transition:opacity .35s cubic-bezier(.3,.9,.1,1),filter .35s cubic-bezier(.3,.9,.1,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.loader.focus .rebus .it.act{opacity:1;filter:blur(0)}
+.loader .rebus .it.lit{color:#ffffff;opacity:1;filter:none}
+.lframe{position:absolute;left:0;top:0;opacity:0;pointer-events:none;transition:opacity .35s ease}
+.loader.focus .lframe{opacity:.5}
+.lframe i{position:absolute;left:0;top:0;width:.2em;height:.2em;box-sizing:border-box;border:0 solid currentColor;transition:transform .35s cubic-bezier(.3,.9,.1,1);will-change:transform}
+.lframe .tl{border-top-width:1px;border-left-width:1px}.lframe .tr{border-top-width:1px;border-right-width:1px}
+.lframe .bl{border-bottom-width:1px;border-left-width:1px}.lframe .br{border-bottom-width:1px;border-right-width:1px}
+.lhint{grid-row:3;grid-column:1;align-self:end;margin:0 0 62px;display:flex;gap:14px;color:var(--t3);transition:opacity .4s ease}
+.loader.ask .lhint,.loader.out .lhint{opacity:0}
+@media (prefers-reduced-motion:reduce){.loader.focus .rebus .it{filter:none;transition:none}.lframe i{transition:none}}
+@media(max-width:640px){.lstage{padding:0 20px}}
+.pick{grid-row:3;grid-column:1;align-self:start;display:flex;justify-content:center;gap:8px;margin-top:44px;opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
 .loader.ask .pick{opacity:1;transform:none;pointer-events:auto}
 .loader.out .pick{opacity:0;transform:translateY(-8px);transition-duration:.35s}
 .loader.gone{visibility:hidden}
@@ -225,12 +240,12 @@ body.navhide .ctl,body.navhide .backpill{transform:translateY(-140%);opacity:0;p
 <div class="pills" id="pills"><button id="wallBack" data-cursor="previous"><span class="ring">←</span>Back</button><button id="wallGo" data-cursor="open">Continue<span class="ring">→</span></button></div>
 <p class="tagline mono" aria-hidden="true">✳ Independent design studio</p>
 <p class="hint mono" id="hint" aria-hidden="true"><span class="hm">Drag to explore · Scroll to move · Enter to open</span><span class="ht">Swipe to explore · Tap to open</span></p>
-<div class="loader" id="loader"><p class="rebus" id="rebus" aria-label="BaseQ Labs designs and builds little things for the world wide web"></p><nav class="pick" id="pick" aria-label="Where to"><button data-go="work" data-cursor="open">Work<span class="ring">→</span></button><button data-go="blog" data-cursor="open">Blog<span class="ring">→</span></button><button data-go="about" data-cursor="open">About<span class="ring">→</span></button></nav><p class="loadbar mono" id="loadTxt" aria-hidden="true">Loading 0%</p></div>
+<div class="loader" id="loader" tabindex="-1"><div class="lrun"><div class="lstage"><p class="rebus" id="rebus" aria-label="BaseQ Labs designs and builds little things for the world wide web"></p><nav class="pick" id="pick" aria-label="Where to"><button data-go="work" data-cursor="open">Work<span class="ring">→</span></button><button data-go="blog" data-cursor="open">Blog<span class="ring">→</span></button><button data-go="about" data-cursor="open">About<span class="ring">→</span></button></nav><p class="lhint mono" aria-hidden="true"><span id="lcount">01 / 17</span><span>Scroll</span></p></div></div><p class="loadbar mono" id="loadTxt" aria-hidden="true">Loading 0%</p></div>
 
 <style>
 .casev{display:none;position:fixed;inset:4px;border-radius:20px;overflow:hidden auto;overscroll-behavior:contain;background:var(--page);transition:background-color .5s ease}
 .case .casev{display:block}
-body.case{background:#080808}
+body.case{background:#080808;transition:background-color .5s ease}
 :root[data-theme=dark] body.case{background:#000}
 .cp>*+*{margin-top:4px}
 .fig{position:relative;margin:0;border-radius:12px;overflow:hidden;background:#141414}
@@ -262,8 +277,7 @@ body.case{background:#080808}
 .foot .meta{color:var(--ml);max-width:none;margin-top:6px}
 .tobck{display:inline-flex;align-items:center;gap:10px;margin-top:40px;padding:20px 26px 20px 20px;border-radius:32px;background:var(--pill);color:var(--pilltx);font-size:15px;text-decoration:none;transition:background-color .3s ease,color .3s ease}
 .tobck:hover{background:var(--pillhi);color:var(--body)}
-.tobck .ring{transition:transform .45s cubic-bezier(.2,.7,.2,1)}.tobck:hover .ring{transform:translateX(-3px)}
-.tobck .ring{width:22px;height:22px;font-size:11px}
+.tobck .ring{width:22px;height:22px;font-size:11px;transition:transform .45s cubic-bezier(.2,.7,.2,1)}.tobck:hover .ring{transform:translateX(-3px)}
 .dz{position:relative}
 .dz>canvas.dither{position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);pointer-events:none;image-rendering:pixelated;z-index:2}
 /* About story */
@@ -290,7 +304,6 @@ body.case{background:#080808}
 @media(max-width:700px){.story .sview,.sfoot{border-radius:16px}.scopy{top:96px;left:24px;width:calc(100% - 48px)}.sfoot{justify-content:flex-start;padding:48px 24px 110px}.shint{left:24px}}
 
 /* Journal, posts and about */
-:root{--body:#262626}:root[data-theme=dark]{--body:#c9c9c9}
 .casev .cp{transition:opacity .28s ease,transform .28s ease}
 /* Big grey type fills in word by word as it scrolls up the page: deep ink on light pages, white in dark mode. */
 .ww{color:var(--para);transition:color .14s linear}
@@ -339,8 +352,9 @@ body.case{background:#080808}
 :root[data-theme=light] .pills button:hover{background:#fff;color:#0e0e0e}
 /* intro */
 :root[data-theme=light] .loader{background:#fafafa}
-:root[data-theme=light] .rebus,:root[data-theme=light] .fly{color:#a3a3a3}
-:root[data-theme=light] .rebus .it.lit{color:#0e0e0e}
+:root[data-theme=light] .fly{color:#0e0e0e}
+:root[data-theme=light] .loader .rebus,:root[data-theme=light] .loader .rebus .it.lit{color:#0e0e0e}
+:root[data-theme=light] .lhint{color:#a3a3a3}
 :root[data-theme=light] .loadbar{color:#a3a3a3}
 :root[data-theme=light] .pick button{background:rgba(0,0,0,.05);color:#262626}
 :root[data-theme=light] .pick button:hover,:root[data-theme=light] .pick button:focus-visible{background:rgba(0,0,0,.1);color:#0e0e0e}
@@ -524,7 +538,7 @@ function glideTo(c,r){tx=c*sx;ty=r*sy}
 // The top and bottom bands of the wall step one row up or down; the cursor shows an arrow there.
 function edgeZone(px,py,t){if(view!=='wall'||intro||busy||!t||!t.closest('#wall'))return '';const cd=t.closest('.card');if(cd&&cd.dataset.cursor==='open')return '';const r=wall.getBoundingClientRect(),band=Math.max(64,r.height*.13);
   return py<r.top+band?'up':py>r.bottom-band?'down':''}
-addEventListener('wheel',e=>{if(view!=='wall'||menuOn)return;e.preventDefault();const m=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;tx+=e.deltaX*m;ty+=e.deltaY*m},{passive:false});
+addEventListener('wheel',e=>{if(view!=='wall'||menuOn||intro)return;e.preventDefault();const m=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;tx+=e.deltaX*m;ty+=e.deltaY*m},{passive:false});
 let dx0=0,dy0=0,tx0=0,ty0=0,mult=1.5,lastPt=0,lpx=0,lpy=0;
 wall.addEventListener('pointerdown',e=>{if(e.button)return;dragging=true;moved=0;mult=e.pointerType==='mouse'?1.5:2.5;dx0=e.clientX;dy0=e.clientY;tx0=tx;ty0=ty;vx=vy=0;lpx=e.clientX;lpy=e.clientY;lastPt=performance.now();wall.setPointerCapture(e.pointerId)});
 function setLight(e){const r=wall.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;spot.style.setProperty('--lx',mx+'px');spot.style.setProperty('--ly',my+'px')}
@@ -570,24 +584,40 @@ async function playIntro(first){
   intro=true;const ld=$('loader');ld.className='loader';ld.offsetWidth;
   let i=0;$('rebus').innerHTML=RB.map(line=>line.map(([k,v])=>{const d=' aria-hidden="true" style="transition-delay:'+(0.12+(i++)*0.1).toFixed(2)+'s"';
     return k==='w'?'<span class="it w"'+d+'>'+v+'</span>':'<span class="it g" data-g="'+v+'"'+d+'>'+svgOf(v)+'</span>'}).join(' ')).join('<br>');
+  const its=[...$('rebus').querySelectorAll('.it')],n=its.length;ld.style.setProperty('--n',n);ld.scrollTop=0;
+  setTimeout(()=>its.forEach(w=>w.style.transitionDelay='0s'),still?0:Math.min(2400,600+n*100));
   ld.offsetWidth;ld.classList.add('in');
-  // Word-by-word wash: the first six words light at once, then one more every 70ms in reading order.
-  const its=[...$('rebus').querySelectorAll('.it')],washTs=[];
-  const washAll=()=>{washTs.forEach(clearTimeout);its.forEach(w=>{w.style.transitionDelay='0s';w.classList.add('lit')})};
-  const washStart=first?2000:1700;
-  its.forEach((w,i)=>washTs.push(setTimeout(()=>{w.style.transitionDelay='0s';w.classList.add('lit')},washStart+Math.max(0,i-5)*70)));
-  let skip;const skipped=new Promise(r=>skip=r),sk=()=>skip();
-  addEventListener('keydown',sk);addEventListener('wheel',sk,{passive:true});
   let loaded=wait(0);
-  if(first){const imgs=[...new Set(P.map(p=>V(p.s[0])))];let n=0;
-    loaded=Promise.race([Promise.all(imgs.map(s=>loadImg(s).then(()=>{n++;$('loadTxt').textContent='Loading '+Math.round(n/imgs.length*100)+'%'}))),wait(6000)])}
+  if(first){const imgs=[...new Set(P.map(p=>V(p.s[0])))];let k=0;
+    loaded=Promise.race([Promise.all(imgs.map(s=>loadImg(s).then(()=>{k++;$('loadTxt').textContent='Loading '+Math.round(k/imgs.length*100)+'%'}))),wait(6000)])}
   else $('loadTxt').textContent='';
-  await Promise.race([Promise.all([loaded,wait(still?900:first?3300:2900)]),skipped.then(()=>loaded)]);
-  washAll();
-  removeEventListener('keydown',sk);removeEventListener('wheel',sk);
+  // A direct link on first load skips the focus reading and goes straight there.
+  if(first&&location.hash){await Promise.all([loaded,wait(still?600:1800)]);its.forEach(w=>{w.style.transitionDelay='0s';w.classList.add('lit')})}
+  else{
+    // Focus text. Nothing moves on its own: scroll position picks the word in focus, forwards or back,
+    // from the very first scroll (even while the line is still arriving). The choice appears at the last word.
+    $('rebus').insertAdjacentHTML('beforeend','<span class="lframe" id="lframe" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></span>');
+    const corners=[...$('lframe').children];let act=-1;
+    const place=dir=>{const tb=$('rebus').getBoundingClientRect(),w=its[act],r={left:w.offsetLeft,top:w.offsetTop,width:w.offsetWidth,height:w.offsetHeight},
+        em=parseFloat(getComputedStyle($('rebus')).fontSize),c=em*.2,ox=em*.08,iy=em*.11;
+      const x0=r.left-ox,x1=r.left+r.width+ox-c,y0=r.top+iy,y1=r.top+r.height-iy-c,pos=[[x0,y0],[x1,y0],[x0,y1],[x1,y1]];
+      corners.forEach((k,i)=>{const lead=dir>=0?(i===1||i===3):(i===0||i===2);k.style.transitionDelay=lead?'0s':'.04s';
+        k.style.transform='translate3d('+pos[i][0].toFixed(2)+'px,'+pos[i][1].toFixed(2)+'px,0)'})};
+    const focusOn=a=>{if(a===act)return;const dir=act<0?0:a-act;act=a;
+      its.forEach((w,i)=>{w.classList.toggle('act',i===a);w.style.setProperty('--d',(Math.min(3,Math.abs(i-a))/3).toFixed(3))});
+      $('lcount').textContent=String(a+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');place(dir)};
+    ld.classList.add('focus');ld.focus({preventScroll:true});
+    const prog=()=>{const max=ld.scrollHeight-ld.clientHeight;return max>0?Math.min(1,Math.max(0,ld.scrollTop/max)):1};
+    focusOn(Math.min(n-1,Math.floor(prog()*n*0.9999)));
+    await new Promise(res=>{const onScroll=()=>{const p=prog();focusOn(Math.min(n-1,Math.floor(p*n*0.9999)));
+        if(p>=0.995){ld.removeEventListener('scroll',onScroll);removeEventListener('resize',onRs);res()}};
+      const onRs=()=>place(0);ld.addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onRs);onScroll()});
+    await loaded;
+    // the last word reached: the whole line comes into focus together, then the choice
+    its.forEach(w=>{w.classList.remove('act');w.classList.add('lit')});ld.classList.remove('focus')}
   // A direct link on first load goes straight there; otherwise the visitor picks where to go.
   let dest=null;
-  if(!(first&&location.hash)){ld.classList.add('ask');
+  if(!(first&&location.hash)){ld.classList.add('ask');ld.focus({preventScroll:true});
     if(!still)[...$('pick').children].forEach((b,j)=>setTimeout(()=>ditherReveal(b),j*90));
     dest=await new Promise(res=>{$('pick').onclick=e=>{const b=e.target.closest('[data-go]');if(b)res(b.dataset.go)};
       const k=e=>{if(e.key==='Enter'&&!e.target.closest('button')){removeEventListener('keydown',k);res('work')}};addEventListener('keydown',k);
