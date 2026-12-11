@@ -104,7 +104,7 @@ body.navhide .ctl,body.navhide .backpill{transform:translateY(-140%);opacity:0;p
 .mwork a{display:flex;align-items:center;gap:10px;padding:5px;border-radius:12px;color:var(--mtx);text-decoration:none;font-size:14px;letter-spacing:-.03em;transition:background-color .3s,color .3s}
 .mwork a img{width:38px;height:38px;border-radius:8px;object-fit:cover;flex:0 0 auto;filter:saturate(.85);transition:filter .3s}
 .mwork a span{display:flex;flex-direction:column;gap:3px}
-.mwork a small{font:400 9px/1 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.02em;color:var(--mlo)}
+.mwork a small{font:400 10px/1.2 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.02em;color:var(--mlo)}
 .mwork a:hover{background:var(--mbtn);color:var(--mhi)}
 .mwork a:hover img{filter:none}
 .mfoot{margin-top:22px;padding-top:16px;border-top:1px solid var(--mline);display:flex;flex-wrap:wrap;gap:8px;opacity:0;transition:opacity .5s ease}
@@ -174,8 +174,8 @@ body.navhide .ctl,body.navhide .backpill{transform:translateY(-140%);opacity:0;p
 .card canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 .card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(128,78,13,0) 55%,rgba(26,16,3,.5))}
 .card .cap{position:absolute;left:calc(20px*var(--ps,1));right:calc(20px*var(--ps,1));bottom:calc(20px*var(--ps,1));z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;pointer-events:none}
-.card h3{margin:0;font:600 calc(24px*var(--ps,1))/1.1 var(--sans);letter-spacing:-.04em}
-.card .cap .mono{font-size:calc(10px*var(--ps,1))}
+.card h3{margin:0;font:600 max(16px,calc(24px*var(--ps,1)))/1.1 var(--sans);letter-spacing:-.04em}
+.card .cap .mono{font-size:max(9px,calc(10px*var(--ps,1)))}
 .card .mono{text-align:right;color:var(--onphoto2)}
 .pills{position:fixed;left:50%;bottom:7.5%;transform:translateX(-50%);z-index:30;display:flex;gap:8px;pointer-events:none;transition:opacity .3s}
 .case .pills,.case .tagline,.case .hint{display:none}
@@ -254,9 +254,13 @@ body.case{background:#080808;transition:background-color .5s ease}
 .hero{display:grid;grid-template-columns:53.2fr 46.8fr;gap:4px;height:calc(100svh - 8px);min-height:560px;margin:0}
 .rcol{display:grid;grid-template-rows:46fr 54fr;gap:4px}
 .desc{background:#0d0d0d;border-radius:12px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
-.desc .intro{margin:0;font-size:14px;line-height:1.1;letter-spacing:-.04em;color:var(--t2);max-width:max(19.7vw,240px)}
-.meta{display:grid;grid-template-columns:60px 1fr;margin:16px 0 0;color:var(--t3);max-width:max(24.8vw,280px)}
+/* Small reading text: never under 15px, line height 1.45, normal spacing, about 45 characters a line, #b4b4b4 on the dark panels. */
+.desc .intro{margin:0;font-size:16px;line-height:1.45;letter-spacing:-.005em;color:#b4b4b4;max-width:45ch}
+/* Details: labels stay small mono capitals, values are normal text. Colours come from two variables so each surface can set its own. */
+.meta{--mlab:#7d7d7d;--mval:#c4c4c4;display:grid;grid-template-columns:84px 1fr;gap:6px 12px;margin:20px 0 0;max-width:max(26vw,320px);text-transform:none;letter-spacing:normal}
 .meta dt,.meta dd{margin:0}
+.meta dt{font:400 11px/1.45 "Geist Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--mlab)}
+.meta dd{font:500 13px/1.45 var(--sans);letter-spacing:0;color:var(--mval)}
 .desc h1{margin:0;font:600 32px/1 var(--sans);letter-spacing:-.04em;color:var(--t1)}
 .desc h1 span{display:block;color:var(--t2)}
 .logo{border-radius:12px;display:grid;place-items:center;position:relative}
@@ -266,7 +270,7 @@ body.case{background:#080808;transition:background-color .5s ease}
 .row.r{grid-template-columns:56.8fr 43fr}
 .row.compact{height:62svh;min-height:380px}
 .tblock{background:#1c1c1c;border-radius:20px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
-.tblock p{margin:0 0 0 50%;font-size:14px;line-height:1.1;letter-spacing:-.04em;color:var(--t2);max-width:46ch}
+.tblock p{margin:0 0 0 50%;font-size:15px;line-height:1.45;letter-spacing:-.005em;color:#b4b4b4;max-width:46ch}
 .tblock p+p{margin-top:14px}
 .tblock h2{margin:0;font:600 24px/1 var(--sans);letter-spacing:-.06em;text-transform:uppercase;color:var(--t1);max-width:min(420px,75%)}
 .portraits{display:grid;grid-template-columns:1fr 1fr;gap:4px;height:129svh;min-height:600px}
@@ -274,7 +278,7 @@ body.case{background:#080808;transition:background-color .5s ease}
 .para p,.foot .copy p{margin:0 0 .9em;font:600 clamp(22px,2.2vw,32px)/1 var(--sans);letter-spacing:-.04em;max-width:min(43vw,19em)}
 .para p:last-child{margin-bottom:0}
 .foot{display:grid;grid-template-columns:50fr 50fr;gap:4%;padding:112px 58px 150px;color:var(--para);transition:color .5s}
-.foot .meta{color:var(--ml);max-width:none;margin-top:6px}
+.foot .meta{--mlab:var(--ml);--mval:var(--body);max-width:none;margin-top:6px}
 .tobck{display:inline-flex;align-items:center;gap:10px;margin-top:40px;padding:20px 26px 20px 20px;border-radius:32px;background:var(--pill);color:var(--pilltx);font-size:15px;text-decoration:none;transition:background-color .3s ease,color .3s ease}
 .tobck:hover{background:var(--pillhi);color:var(--body)}
 .tobck .ring{width:22px;height:22px;font-size:11px;transition:transform .45s cubic-bezier(.2,.7,.2,1)}.tobck:hover .ring{transform:translateX(-3px)}
@@ -295,8 +299,8 @@ body.case{background:#080808;transition:background-color .5s ease}
 .sfoot{min-height:62svh;border-radius:20px;background:linear-gradient(145deg,#141414 4%,#000101 91%);display:flex;align-items:flex-end;justify-content:flex-end;padding:64px 5.58%}
 .send{width:min(360px,100%);color:var(--t2);opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1);pointer-events:none}
 .send.on{opacity:1;transform:none;pointer-events:auto}
-.send .meta{color:var(--t3);max-width:none;margin:0 0 18px}
-.send p{margin:0 0 26px;font-size:14px}
+.send .meta{max-width:none;margin:0 0 18px}
+.send p{margin:0 0 26px;font-size:15px}
 .scont{display:inline-flex;align-items:center;gap:10px;padding:12px 12px 12px 18px;border-radius:24px;background:rgba(255,255,255,.08);color:var(--t1);font-size:15px;text-decoration:none;transition:background-color .3s,color .3s}
 .scont:hover{background:rgba(255,255,255,.16);color:var(--hi)}
 .scont .ring{transition:transform .45s cubic-bezier(.2,.7,.2,1)}.scont:hover .ring{transform:translateX(3px)}
@@ -365,7 +369,8 @@ body.case{background:#080808;transition:background-color .5s ease}
 :root[data-theme=light] .scopy .sw.lit{color:#0e0e0e}
 :root[data-theme=light] .sfoot{background:linear-gradient(145deg,#f2f2f2 4%,#dcdcdc 91%)}
 :root[data-theme=light] .send{color:#4a4a4a}
-:root[data-theme=light] .send .meta,:root[data-theme=light] .shint{color:#7a7a7a}
+:root[data-theme=light] .send .meta{--mlab:#7a7a7a;--mval:#3b3b3b}
+:root[data-theme=light] .shint{color:#7a7a7a}
 :root[data-theme=light] .send .mlink{color:#262626;border-color:#bdbdbd}
 :root[data-theme=light] .send .mlink:hover{color:#0e0e0e;border-color:#0e0e0e}
 :root[data-theme=light] .scont{background:rgba(0,0,0,.06);color:#262626}
@@ -380,14 +385,14 @@ body.case{background:#080808;transition:background-color .5s ease}
   .hero{grid-template-columns:1fr;grid-template-rows:auto;height:auto;min-height:0}
   .rcol{grid-template-rows:auto auto}
   .desc{min-height:360px;padding:90px 24px 24px;gap:40px}
-  .desc .intro{font-size:12px;max-width:none}
-  .meta{font-size:8px;grid-template-columns:44px 1fr;gap:3px;max-width:none}
+  .desc .intro{font-size:15px;max-width:none}
+  .meta{grid-template-columns:1fr;gap:0;max-width:none}.meta dd{margin-bottom:10px}.meta dd:last-child{margin-bottom:0}
   .desc h1{font-size:23px}
   .logo{min-height:260px}
   .fig,.wide,.hero>.fig{height:auto;min-height:0;aspect-ratio:var(--ar,16/9)}
   .row,.row.r,.row.compact,.portraits{grid-template-columns:1fr;height:auto;min-height:0}
   .tblock{min-height:380px;gap:48px;padding:24px}
-  .tblock p{margin-left:0;max-width:65%;font-size:13px;line-height:1.15}
+  .tblock p{margin-left:0;max-width:none;font-size:15px}
   .tblock h2{max-width:75%;font-size:22px}
   .para{padding:65px 24px}
   .para p,.foot .copy p{font-size:25px;max-width:none}
@@ -646,7 +651,7 @@ async function replayIntro(){if(busy||intro)return;navOpen(false);const dest=awa
 // ---------- Project case studies ----------
 // One recipe of blocks, the same order for every project. Placeholder text marks what to write.
 function caseHTML(p,i){
-  const meta='<dl class="meta mono"><dt>Client</dt><dd>'+esc(p.n)+'</dd><dt>Field</dt><dd>'+esc(p.d)+'</dd><dt>Services</dt><dd>'+p.cr.map(esc).join(', ')+'</dd><dt>Year</dt><dd>'+esc(p.y)+'</dd></dl>';
+  const meta='<dl class="meta mono"><dt>Client</dt><dd>'+esc(p.n)+'</dd><dt>Field</dt><dd>'+esc(p.d)+'</dd><dt>Services</dt><dd>'+p.cr.map((c,i)=>esc(i?c.toLowerCase():c)).join(', ')+'</dd><dt>Year</dt><dd>'+esc(p.y)+'</dd></dl>';
   const lede=p.t.replace(/^Placeholder:\s*/,'').replace(/^./,c=>c.toUpperCase());
   const pool=[p.s[1],p.s[2],p.x[0],p.s[3],p.x[1],p.x[2],p.s[0]];let k=0;const nextImg=()=>L(pool[k++%pool.length]);
   const fig=(src,cls)=>'<figure class="fig'+(cls?' '+cls:'')+'" style="--ar:'+(src.includes('/v')?'900/1250':'16/9')+'" data-px="'+src+'"><img alt="" src="'+src+'"></figure>';
