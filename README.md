@@ -10,6 +10,7 @@ The portfolio website of BaseQ Labs, a small design studio.
 - **Work:** a pannable wall of projects with a cursor-led spotlight. Each project opens into a case-study page.
 - **Journal:** a grid of posts sharing the wall's spotlight. Each post opens into a long-form reading layout.
 - **About:** a single passage of large type that brightens word by word as the reader scrolls.
+- **Brand mark:** the Base Q wordmark closes into the BQ monogram as the page scrolls, with the B and Q moving together like two doors. The monogram also serves as the favicon.
 
 The site supports light and dark modes and is adapted for phones.
 

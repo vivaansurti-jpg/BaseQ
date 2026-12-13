@@ -6,6 +6,7 @@
 <title>BaseQ</title>
 <meta name="claude:search" content="BaseQ Labs, a small design studio portfolio with work, a journal and an about page. The home page is a dark, curved wall of project cards that you drag, scroll or arrow through, bulging gently like a dome, with a soft flashlight that follows the cursor and darkens the cards around it; each project opens a case-study page of rounded image and text blocks on a dark stage, with images and text resolving from pixel mosaics as you scroll. Similar to studio portfolio sites with a pannable project gallery. Photos and text are placeholders.">
 <script>try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}</script>
+<link rel="icon" id="fav" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Geist+Mono:wght@400&family=Mrs+Saint+Delafield&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
@@ -33,14 +34,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #f5ff3a;outline-offset:3p
 <body>
 
 <style>
-.mark{position:fixed;top:18px;left:20px;z-index:40;font:600 15px/1 var(--sans);letter-spacing:-.04em;color:#fff;mix-blend-mode:difference;text-decoration:none;display:inline-flex;align-items:baseline}
-.mark .wd{display:inline-block;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1),filter .35s ease}
-.mark .rb{position:absolute;left:0;top:50%;display:flex;align-items:center;gap:3px;transform:translateY(-50%);pointer-events:none}
-.mark .rb svg{width:19px;height:19px;overflow:visible}
-.mark .rb path{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s cubic-bezier(.65,0,.35,1)}
-.mark .rb .q path{transition-delay:.12s}.mark .rb .butt{stroke-width:3.2}
-.mark:hover .wd,.mark:focus-visible .wd{opacity:0;transform:translateY(-.35em);filter:blur(3px)}
-.mark:hover .rb path,.mark:focus-visible .rb path{stroke-dashoffset:0}
+.mark{position:fixed;top:17px;left:20px;z-index:40;display:block;line-height:0;color:var(--brand);text-decoration:none}
+/* Base Q brand mark: one SVG with three groups (B, ase, Q). Base Black #111111 in light mode, Base Ivory #EEE8DD in dark mode. */
+:root{--brand:#111111}:root[data-theme=dark]{--brand:#EEE8DD}
+.bq{display:block;height:18px;width:auto;overflow:visible}
+.bq .glyph{fill:none;stroke:currentColor;stroke-width:20;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
 
 .ctl{position:fixed;top:14px;right:16px;z-index:40;display:flex;align-items:center;padding:4px;border-radius:14px;background:rgba(64,64,64,.35);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);transition:transform .5s cubic-bezier(.76,0,.24,1),opacity .35s ease}
 .ctl .btn{flex:0 0 auto;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:#0d0d0d;color:var(--t1);font-size:13px;text-decoration:none;transition:background-color .3s ease,color .3s ease,transform .2s ease}
@@ -126,8 +124,7 @@ body.navhide .ctl,body.navhide .backpill{transform:translateY(-140%);opacity:0;p
 .case .backpill{display:flex}
 .ring{width:16px;height:16px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:9px;line-height:1}
 </style>
-<a class="mark" href="#" id="mark" data-cursor="hover" aria-label="BaseQ, all projects"><span class="wd" aria-hidden="true">BaseQ</span>
-  <span class="rb" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M6.5 10.2a.9.9 0 1 1 0-.1M6.4 9.8C6.6 6 10 4.3 13 5.4c3.6 1.4 3.2 6.6.1 9.6-2.1 2-4.6 3.4-7.6 4.6"/><path pathLength="1" d="M18.6 8.2v.1M18.6 13v.1"/></svg><svg class="q" viewBox="0 0 24 24"><path pathLength="1" d="M3 21L14.2 9.8"/><path class="butt" pathLength="1" d="M3.4 20.6l3.6-3.6"/><path pathLength="1" d="M20.6 5.6a2.3 2.3 0 1 1-4.6 0a2.3 2.3 0 1 1 4.6 0"/></svg></span></a>
+<a class="mark" href="#" id="mark" data-cursor="hover" aria-label="Base Q, all work"></a>
 <nav class="ctl" id="nav" aria-label="Site">
   <span class="where" id="where" aria-live="polite">Work</span>
   <div class="more" id="navMore">
@@ -837,6 +834,51 @@ async function storyIn(){if(!story||story.shown)return;story.shown=true;const el
 $('casev').addEventListener('scroll',()=>{if(story)requestAnimationFrame(storyScroll)},{passive:true});
 addEventListener('resize',()=>{if(story){storyFit();storyScroll()}});
 
+// ---------- Base Q brand mark ----------
+// The wordmark "Base Q" closes into the monogram "BQ" as the page scrolls: B and Q slide towards the
+// shared centre by equal amounts (so the visual centre never moves), and "ase" stays put while a clip
+// window spanning the gap between the B's right edge and the Q's left edge narrows with them, so the
+// middle letters are covered by the closing doors. Letterforms: capital height 100, stroke 20.
+// Stand-in B and Q until the approved monogram's paths replace them (widths must match).
+const BRAND=(()=>{
+  const G={
+    B:{w:68,d:'M10 0V100 M0 10H34A19 19 0 0 1 34 48H10 M10 48H37A21 21 0 0 1 37 90H0'},
+    a:{w:72,d:'M62 28V100 M62 64A26 26 0 1 1 10 64A26 26 0 1 1 62 64'},
+    s:{w:53,sw:17,d:'M46 36.5H26A13.75 13.75 0 0 0 26 64H30A13.75 13.75 0 0 1 30 91.5H0'},
+    e:{w:72,d:'M10 64H62A26 26 0 1 0 55.9 80.7'},
+    Q:{w:100,d:'M90 50A40 40 0 1 1 10 50A40 40 0 1 1 90 50 M58 64L94 100'}};
+  const GAP=10,SPACE=30,DOOR=8,X={B:0};X.a=G.B.w+GAP;X.s=X.a+G.a.w+GAP;X.e=X.s+G.s.w+GAP;X.Q=X.e+G.e.w+SPACE;
+  const W=X.Q+G.Q.w,C=W/2,closedW=G.B.w+DOOR+G.Q.w,shift=C-closedW/2;
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;   // cubic in-out: no overshoot, no bounce
+  const path=(k,x)=>'<path class="glyph"'+(G[k].sw?' style="stroke-width:'+G[k].sw+'"':'')+(x?' transform="translate('+x+' 0)"':'')+' d="'+G[k].d+'"/>';
+  function mount(host){
+    host.innerHTML='<svg class="bq" viewBox="-4 -6 '+(W+8)+' 116" aria-hidden="true">'+
+      '<defs><clipPath id="bqDoor" clipPathUnits="userSpaceOnUse"><rect id="bqWin" x="0" y="-20" width="'+W+'" height="140"/></clipPath></defs>'+
+      '<g clip-path="url(#bqDoor)">'+path('a',X.a)+path('s',X.s)+path('e',X.e)+'</g>'+
+      '<g id="bqB">'+path('B')+'</g><g id="bqQ" transform="translate('+X.Q+' 0)">'+path('Q')+'</g></svg>';
+    const gB=$('bqB'),gQ=$('bqQ'),win=$('bqWin');let last=-1;
+    return function set(p){p=Math.min(1,Math.max(0,p));const k=still?(p<.5?0:1):ease(p);if(Math.abs(k-last)<1e-4)return;last=k;
+      const dB=shift*k,dQ=-shift*k,l=G.B.w+dB+DOOR/2*k,r=X.Q+dQ-DOOR/2*k;
+      gB.setAttribute('transform','translate('+dB.toFixed(3)+' 0)');gQ.setAttribute('transform','translate('+(X.Q+dQ).toFixed(3)+' 0)');
+      win.setAttribute('x',l.toFixed(3));win.setAttribute('width',Math.max(0,r-l).toFixed(3))}}
+  // the monogram alone, as the favicon: Base Ivory BQ on a Base Black tile
+  function favicon(){const pad=closedW*.28,s=closedW+2*pad,oy=50-s/2;
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+(-pad)+' '+oy+' '+s+' '+s+'"><rect x="'+(-pad)+'" y="'+oy+'" width="'+s+'" height="'+s+'" rx="'+s*.22+'" fill="#111111"/>'+
+      '<g fill="none" stroke="#EEE8DD" stroke-width="20"><path d="'+G.B.d+'"/><path transform="translate('+(G.B.w+DOOR)+' 0)" d="'+G.Q.d+'"/></g></svg>'}
+  return{mount,favicon}})();
+$('fav').href='data:image/svg+xml,'+encodeURIComponent(BRAND.favicon());
+const setMark=BRAND.mount($('mark'));
+// Progress follows the page's scroll directly over the first 200px. When a page change resets the scroll,
+// the mark eases to its new state instead of jumping; the motion can be interrupted at any point.
+const MARK_RANGE=200;let markCur=0,markRaf=0;
+function markTarget(){return view==='case'?Math.min(1,$('casev').scrollTop/MARK_RANGE):0}
+function markTick(){markRaf=0;const t=markTarget(),d=t-markCur;
+  if(Math.abs(d)<.15||still)markCur=t;else{markCur+=d*.2;markRaf=requestAnimationFrame(markTick)}
+  setMark(markCur)}
+function markUpdate(){if(!markRaf)markRaf=requestAnimationFrame(markTick)}
+$('casev').addEventListener('scroll',markUpdate,{passive:true});
+setMark(0);
+
 // ---------- Pages and routing ----------
 let shown='',busy=false,pending='';
 const ease='cubic-bezier(.76,0,.24,1)';
@@ -846,7 +888,7 @@ function pageFor(h){const i=P.findIndex(p=>slug(p.n)===h);if(i>=0)return{html:()
 function render(h){const pg=pageFor(h),cv=$('casev');cv.innerHTML=pg.html();cv.scrollTop=0;splitWash(cv);storySetup();cv.querySelectorAll('[data-px],.dz').forEach(el=>io.observe(el));requestAnimationFrame(updateWash);document.title=pg.title+' · BaseQ Labs'}
 function setTab(){const k=!shown||P.some(p=>slug(p.n)===shown)?'work':shown.split('/')[0];setWhere({work:'Work',blog:'Journal',about:'About'}[k]||'Work');
   document.querySelectorAll('.ctl .tab').forEach(t=>t.toggleAttribute('aria-current',false)||t.dataset.tab===k&&t.setAttribute('aria-current','page'))}
-function arrive(h){shown=h;view='case';document.body.classList.add('case');if(location.hash.slice(1)!==h)location.hash=h;setTab();if(story&&h==='about')storyIn()}
+function arrive(h){shown=h;view='case';document.body.classList.add('case');if(location.hash.slice(1)!==h)location.hash=h;setTab();markUpdate();if(story&&h==='about')storyIn()}
 // Dive in: the card breaks into pixels, the wall pushes towards it, and the project page rises from below.
 async function openCase(i,w){const sl=slug(P[i].n);w=w||cells.get(litKey);if(busy)return;pending=sl;
   if(view!=='wall'){go(sl);return}
@@ -878,7 +920,7 @@ function go(h){if(busy||h===shown&&(h===''?view==='wall':view==='case'))return;p
 function resetPlane(){plane.style.transition='none';plane.style.transform=plane.style.opacity='';plane.querySelectorAll('canvas').forEach(c=>c.remove());plane.offsetWidth;plane.style.transition=''}
 // Back to the wall: the page falls away and the wall settles back into place.
 async function closeCase(){if(busy)return;if(still||view!=='case'){showWall();history.pushState(null,'',location.pathname+location.search);return}
-  busy=true;const cv=$('casev');view='wall';
+  busy=true;const cv=$('casev');view='wall';markUpdate();
   document.body.classList.add('leaving');document.body.classList.remove('case');rebuildWall();
   plane.style.transition='none';plane.style.transform='scale(1.12)';plane.style.opacity='.4';plane.offsetWidth;
   plane.style.transition='transform 1s cubic-bezier(.2,.7,.2,1) .2s,opacity .7s ease .2s';plane.style.transform='none';plane.style.opacity='1';
@@ -890,7 +932,7 @@ function pixelOut(box,src){const w=box.clientWidth,h=box.clientHeight,c=document
     if(ia>ba){sh=im.naturalHeight;sw=sh*ba;sx=(im.naturalWidth-sw)/2;sy=0}else{sw=im.naturalWidth;sh=sw/ba;sx=0;sy=(im.naturalHeight-sh)/2}
     const o=document.createElement('canvas'),og=o.getContext('2d');[3,6,12,22,36,56].forEach((s,k)=>setTimeout(()=>{const cw=Math.max(1,Math.round(w/s)),ch=Math.max(1,Math.round(h/s));
       o.width=cw;o.height=ch;og.drawImage(im,sx,sy,sw,sh,0,0,cw,ch);g.imageSmoothingEnabled=false;g.drawImage(o,0,0,cw,ch,0,0,w,h)},k*80))})}
-function showWall(){story=null;requestAnimationFrame(rebuildWall);document.body.classList.remove('navhide');view='wall';shown='';document.body.classList.remove('case');$('casev').innerHTML='';document.title='BaseQ Labs';setTab()}
+function showWall(){story=null;requestAnimationFrame(markUpdate);requestAnimationFrame(rebuildWall);document.body.classList.remove('navhide');view='wall';shown='';document.body.classList.remove('case');$('casev').innerHTML='';document.title='BaseQ Labs';setTab()}
 // Browser back/forward and typed links: no animation, just go there.
 function route(){if(busy)return;const h=location.hash.slice(1);if(h===shown&&(h?view==='case':view==='wall'))return;
   if(h&&pageFor(h)){render(h);arrive(h)}else showWall()}
