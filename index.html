@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BaseQ</title>
 <meta name="claude:search" content="BaseQ Labs, a small design studio portfolio with work, a journal and an about page. The home page is a dark, curved wall of project cards that you drag, scroll or arrow through, bulging gently like a dome, with a soft flashlight that follows the cursor and darkens the cards around it; each project opens a case-study page of rounded image and text blocks on a dark stage, with images and text resolving from pixel mosaics as you scroll. Similar to studio portfolio sites with a pannable project gallery. Photos and text are placeholders.">
 <script>try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}</script>
@@ -40,113 +40,76 @@ a:focus-visible,button:focus-visible{outline:2px solid #f5ff3a;outline-offset:3p
 .bq{display:block;height:18px;width:auto;overflow:visible}
 .bq .glyph{fill:none;stroke:currentColor;stroke-width:20;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
 
-.ctl{position:fixed;top:14px;right:16px;z-index:40;display:flex;align-items:center;padding:4px;border-radius:14px;background:rgba(64,64,64,.35);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);transition:transform .5s cubic-bezier(.76,0,.24,1),opacity .35s ease}
-.ctl .btn{flex:0 0 auto;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:#0d0d0d;color:var(--t1);font-size:13px;text-decoration:none;transition:background-color .3s ease,color .3s ease,transform .2s ease}
-.ctl .btn:hover{background:#1c1c1c;color:var(--hi)}
-.ctl .btn:active{transform:scale(.94)}
-/* Collapsed it is just the yellow mark; opening slides the rest out to the left of it. */
-.ctl .more{display:flex;align-items:center;gap:4px;width:0;overflow:hidden;opacity:0;transition:width .6s cubic-bezier(.76,0,.24,1),opacity .35s ease .1s,margin .6s cubic-bezier(.76,0,.24,1)}
-.ctl.open .more{opacity:1;margin-right:4px;transition:width .6s cubic-bezier(.76,0,.24,1),opacity .25s ease,margin .6s cubic-bezier(.76,0,.24,1)}
-.ctl .more>*{flex:0 0 auto;opacity:0;transform:translateX(14px);transition:opacity .25s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
-.ctl.open .more>*{opacity:1;transform:none}
-.ctl.open .more>:nth-child(1){transition-delay:.08s}.ctl.open .more>:nth-child(2){transition-delay:.14s}.ctl.open .more>:nth-child(3){transition-delay:.2s}
-.ctl .tabs{position:relative;height:38px;display:flex;align-items:center;gap:2px;padding:0 3px;border-radius:10px;background:#0d0d0d}
-.ctl .tab{position:relative;z-index:1;height:32px;padding:0 11px;border-radius:7px;display:flex;align-items:center;color:var(--t2);font:500 13px/1 var(--sans);letter-spacing:-.03em;text-decoration:none;white-space:nowrap;transition:background-color .3s ease,color .3s ease}
-.ctl .tab:hover{color:var(--hi)}
-.ctl .tab[aria-current=page]{color:var(--hi)}
-/* One highlight that glides to whichever tab you point at, and back to the current page when you leave. */
-.ctl .hl{position:absolute;left:0;top:3px;height:32px;width:0;border-radius:7px;background:#262626;opacity:0;transition:transform .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
-/* Folded, the bar says where you are. */
-.ctl .where{flex:0 0 auto;max-width:120px;overflow:hidden;white-space:nowrap;padding:0 12px 0 10px;color:var(--t2);font:500 13px/38px var(--sans);letter-spacing:-.03em;transition:max-width .5s cubic-bezier(.76,0,.24,1),opacity .3s ease,padding .5s cubic-bezier(.76,0,.24,1)}
-.ctl.open .where{max-width:0;opacity:0;padding:0}
-.ctl .where.swap{opacity:0}
-/* Long pages: the bar and Back step out of the way while you read downwards. */
-body.navhide .ctl,body.navhide .backpill{transform:translateY(-140%);opacity:0;pointer-events:none}
+/* ---- Navigation: one menu. A plain "Menu" label opens a sheet pulled out from the right edge. ----
+   The sheet wears the brand mark's own pair of colours, inverted: Base Black with Ivory type in light mode,
+   Base Ivory with Black type in dark mode. Its leading edge is a curve through five points that each travel
+   on their own clock, so the edge bends while it moves and lies straight once it rests. */
+:root{--sheet:#111111;--sink:#EEE8DD;--srest:rgba(238,232,221,.5);--sdim:rgba(238,232,221,.64)}
+:root[data-theme=dark]{--sheet:#EEE8DD;--sink:#111111;--srest:rgba(17,17,17,.5);--sdim:rgba(17,17,17,.64)}
+body.menu-vis .mark{z-index:76;transition:color .3s ease}
+body.menu-cover .mark{color:var(--sink)}
+/* The label inverts whatever sits behind it, as the cursor does, so it reads on photos, dark panels and paper alike. */
+.mtrig{position:fixed;top:8px;right:12px;z-index:45;display:flex;align-items:center;gap:10px;padding:9px 8px;color:#fff;mix-blend-mode:difference;
+  font:500 14px/18px var(--sans);letter-spacing:-.02em;-webkit-tap-highlight-color:transparent;transition:transform .5s cubic-bezier(.76,0,.24,1),opacity .35s ease}
+body.menu-vis .mtrig{z-index:75}
+.mtrig .mlab{display:block;height:18px;overflow:hidden}
+.mtrig .mlab span{display:block;transition:transform .55s cubic-bezier(.76,0,.24,1)}
+.mtrig[aria-expanded=true] .mlab span{transform:translateY(-100%)}
+.mtrig .mico{position:relative;width:18px;height:8px}
+.mtrig .mico i{position:absolute;left:0;top:0;width:100%;height:1.5px;background:currentColor;transition:transform .55s cubic-bezier(.76,0,.24,1),width .45s cubic-bezier(.76,0,.24,1)}
+.mtrig .mico i+i{top:6.5px;width:62%}
+.mtrig:hover .mico i+i{width:100%}
+.mtrig[aria-expanded=true] .mico i{transform:translateY(3.25px) rotate(45deg)}
+.mtrig[aria-expanded=true] .mico i+i{width:100%;transform:translateY(-3.25px) rotate(-45deg)}
+.mtrig:focus-visible{outline-color:#fff}
+body.navhide .mtrig,body.navhide .backpill{transform:translateY(-140%);opacity:0;pointer-events:none}
 
-/* ---- Menu: a panel from the right on laptops, the whole screen on phones ----
-   It is built like the site's own blocks (rounded panel, mono labels, hairline rules, photo cards), and it
-   always has an edge: the page behind dims and blurs, and the panel carries a hairline border and a deep shadow. */
-.menu{position:fixed;inset:0;z-index:70;pointer-events:none;visibility:hidden;transition:visibility 0s .8s}
-.menu.open{pointer-events:auto;visibility:visible;transition:none}
-.mscrim{position:absolute;inset:0;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .7s ease}
-.menu.open .mscrim{opacity:1}
-.mpanel{--mb:#141414;--mline:rgba(255,255,255,.09);--mtx:#8e8e8e;--mlo:#5f5f5f;--mhi:#eeeeee;--mbtn:#1f1f1f;--mbtnh:#2a2a2a;
-  position:absolute;top:8px;right:8px;bottom:8px;width:clamp(420px,40vw,620px);border-radius:20px;background:var(--mb);color:var(--mtx);
-  border:1px solid var(--mline);box-shadow:0 0 0 1px rgba(0,0,0,.35),0 40px 120px rgba(0,0,0,.55),-24px 0 60px rgba(0,0,0,.25);
-  padding:20px 24px 22px;display:flex;flex-direction:column;overflow:auto;transform:translateX(calc(100% + 24px));transition:transform .8s cubic-bezier(.76,0,.24,1)}
-.menu.open .mpanel{transform:none}
-.mtop{display:flex;justify-content:space-between;align-items:center;color:var(--mlo);padding-bottom:16px;border-bottom:1px solid var(--mline)}
-.mtop .mono b{font-weight:400;color:var(--mtx)}
-.mclose{width:38px;height:38px;border-radius:10px;background:var(--mbtn);color:var(--mhi);display:grid;place-items:center;transition:background-color .3s,transform .5s cubic-bezier(.76,0,.24,1)}
-.mclose:hover{background:var(--mbtnh);transform:rotate(90deg)}
-.mclose svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
-/* Sections: one row each, ruled like the site's "Next post" line, number on the left, arrow on hover */
-.mlinks{margin-top:auto;padding-top:32px;display:flex;flex-direction:column}
-.mlinks a{position:relative;display:flex;align-items:center;gap:18px;padding:10px 0;border-bottom:1px solid var(--mline);color:var(--mtx);text-decoration:none;opacity:0;transform:translateY(28px)}
-.mlinks a .mono{width:22px;color:var(--mlo);transition:color .3s}
-.mlinks b{font:600 clamp(40px,3.9vw,60px)/1 var(--sans);letter-spacing:-.05em;transition:color .14s linear,transform .5s cubic-bezier(.2,.7,.2,1)}
-.mlinks a .ma{margin-left:auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--mline);display:grid;place-items:center;color:var(--mhi);font-size:14px;
-  opacity:0;transform:translateX(-8px);transition:opacity .3s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
-.mlinks a:hover b,.mlinks a:focus-visible b{color:var(--mhi);transform:translateX(6px)}
-.mlinks a:hover .ma,.mlinks a:focus-visible .ma{opacity:1;transform:none}
-.mlinks a[aria-current=page] b,.mlinks a[aria-current=page] .mono{color:var(--mhi)}
-.mlinks a[aria-current=page] .mono::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#f5ff3a;margin-right:6px;vertical-align:1px}
-.mlinks b.lit{color:var(--mhi)}
-.menu.open .mlinks a{animation:mrise .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--md,0s)}
-@keyframes mrise{to{opacity:1;transform:none}}
-/* Selected work: small photo cards, the same photos as the wall */
-.mwork{margin-top:28px;opacity:0;transition:opacity .5s ease}
-.menu.open .mwork{opacity:1;transition-delay:.45s}
-.mwork .mono{margin:0 0 12px;color:var(--mlo)}
-.mwork ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.mwork a{display:flex;align-items:center;gap:10px;padding:5px;border-radius:12px;color:var(--mtx);text-decoration:none;font-size:14px;letter-spacing:-.03em;transition:background-color .3s,color .3s}
-.mwork a img{width:38px;height:38px;border-radius:8px;object-fit:cover;flex:0 0 auto;filter:saturate(.85);transition:filter .3s}
-.mwork a span{display:flex;flex-direction:column;gap:3px}
-.mwork a small{font:400 10px/1.2 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.02em;color:var(--mlo)}
-.mwork a:hover{background:var(--mbtn);color:var(--mhi)}
-.mwork a:hover img{filter:none}
-.mfoot{margin-top:22px;padding-top:16px;border-top:1px solid var(--mline);display:flex;flex-wrap:wrap;gap:8px;opacity:0;transition:opacity .5s ease}
-.menu.open .mfoot{opacity:1;transition-delay:.55s}
-.mpill{height:40px;padding:0 16px;border-radius:20px;background:var(--mbtn);color:var(--mhi);font-size:13px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:background-color .3s}
-.mpill:hover{background:var(--mbtnh)}
-@media(max-height:860px) and (min-width:701px){
-  .mlinks{padding-top:18px}.mlinks a{padding:6px 0}.mlinks b{font-size:clamp(34px,3.3vw,48px)}
-  .mwork{margin-top:18px}.mwork a{padding:3px 5px}.mwork a img{width:30px;height:30px;border-radius:7px}
-  .mfoot{margin-top:14px;padding-top:12px}.mtop{padding-bottom:12px}
-}
-
-.ctl .yel{background:#f5ff3a;color:#0d0d0d;font-weight:600;letter-spacing:-.05em;gap:0;display:flex;align-items:center;justify-content:center}
-.ctl .yel:hover{background:#eaff00}
-.ctl .yel .ys{display:inline-block;transition:transform .6s cubic-bezier(.76,0,.24,1)}
-.ctl.open .yel .ys{transform:rotate(135deg)}
-.ctl svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.4}
+.menu{--mw:clamp(380px,36vw,560px);position:fixed;inset:0;z-index:70;visibility:hidden;pointer-events:none}
+body.menu-vis .menu{visibility:visible}
+body.menu-on .menu{pointer-events:auto}
+.mscrim{position:absolute;inset:0;background:rgba(0,0,0,.42);opacity:0}
+:root[data-theme=light] .mscrim{background:rgba(17,17,17,.16)}
+.msheet{position:absolute;inset:0;background:var(--sheet);clip-path:inset(0 0 0 100%);transition:background-color .5s ease}
+.min{position:absolute;right:0;top:0;bottom:0;width:var(--mw);display:flex;flex-direction:column;justify-content:space-between;gap:48px;
+  padding:clamp(96px,16vh,160px) 20px 16px;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none}
+.min::-webkit-scrollbar{display:none}
+/* Lighter renderers for phones and modest machines (chosen in the script): the sheet slides on the GPU and only
+   a narrow strip at its leading edge is redrawn per frame, or (lightest) the edge simply stays straight. */
+.medge{position:absolute;top:0;right:calc(100% - 1px);height:100%;overflow:visible;display:none;fill:var(--sheet);transition:fill .5s ease}
+.menu:not([data-tier="2"]) .msheet{left:auto;width:var(--mw);clip-path:none;will-change:transform}
+.menu,.menu *{-webkit-tap-highlight-color:transparent}
+/* Destinations speak in the intro's voice (Golos 400, tight): grey at rest, ink when pointed at or current. */
+.mlinks{display:flex;flex-direction:column;align-items:flex-start}
+.mlinks a{display:inline-flex;align-items:center;gap:.22em;color:var(--srest);text-decoration:none;font:400 clamp(40px,4.2vw,64px)/1.08 var(--sans);letter-spacing:-.03em;transition:color .14s linear}
+.mlinks a::after{content:"→";font-size:.4em;letter-spacing:0;opacity:0;transform:translateX(-.4em);transition:opacity .2s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.mlinks a:hover,.mlinks a:focus-visible,.mlinks a[aria-current=page]{color:var(--sink)}
+.mlinks a:hover::after,.mlinks a:focus-visible::after{opacity:1;transform:none}
+.mlinks a[aria-current=page]::after{display:none}
+/* Contact and theme: plain text at the foot, on the wall tagline's line. */
+.mfoot{display:flex;flex-wrap:wrap;gap:4px 24px;font:500 14px/1.45 var(--sans);letter-spacing:-.01em}
+.mfoot :is(a,button){color:var(--sdim);text-decoration:none;transition:color .14s linear}
+.mfoot :is(a,button):hover{color:var(--sink)}
+.menu :is(a,button):focus-visible{outline:1px solid currentColor;outline-offset:4px}
 .backpill{transition:transform .5s cubic-bezier(.76,0,.24,1),opacity .35s ease;position:fixed;top:58px;left:20px;z-index:40;display:none;align-items:center;gap:7px;padding:9px 14px 9px 10px;border-radius:20px;background:rgba(64,64,64,.6);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);font-size:13px;color:var(--t1);text-decoration:none}
 .case .backpill{display:flex}
 .ring{width:16px;height:16px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:9px;line-height:1}
 </style>
 <a class="mark" href="#" id="mark" data-cursor="hover" aria-label="Base Q, all work"></a>
-<nav class="ctl" id="nav" aria-label="Site">
-  <span class="where" id="where" aria-live="polite">Work</span>
-  <div class="more" id="navMore">
-    <span class="tabs"><span class="hl" id="navHl" aria-hidden="true"></span><a class="tab" href="#" data-tab="intro">Intro</a><a class="tab" href="#" data-tab="work">Work</a><a class="tab" href="#blog" data-tab="blog">Blog</a><a class="tab" href="#about" data-tab="about">About</a></span>
-    <button class="btn" id="themeBtn" aria-label="Switch light or dark mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5v15" /><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor" stroke="none"/></svg></button>
-    <a class="btn" href="mailto:hello@example.com" title="hello@example.com" aria-label="Email" data-cursor="external"><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="1.5"/><path d="M4 7l8 6 8-6"/></svg></a>
-  </div>
-  <button class="btn yel" id="homeBtn" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span>B</span><span class="ys">✳</span></button>
-</nav>
+<button class="mtrig" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span class="mlab" aria-hidden="true"><span>Menu</span><span>Close</span></span><span class="mico" aria-hidden="true"><i></i><i></i></span></button>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="mscrim" data-close></div>
-  <aside class="mpanel">
-    <div class="mtop"><span class="mono">Menu · <b id="mWhere">Work</b></span><button class="mclose" data-close aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <nav class="mlinks" aria-label="Sections">
-      <a href="#" data-go="intro"><span class="mono">01</span><b>Intro</b><span class="ma">→</span></a>
-      <a href="#" data-go="work"><span class="mono">02</span><b>Work</b><span class="ma">→</span></a>
-      <a href="#blog" data-go="blog"><span class="mono">03</span><b>Journal</b><span class="ma">→</span></a>
-      <a href="#about" data-go="about"><span class="mono">04</span><b>About</b><span class="ma">→</span></a>
-    </nav>
-    <div class="mwork"><p class="mono">Selected work</p><ul id="mWork"></ul></div>
-    <div class="mfoot"><button class="mpill" id="mTheme">Dark mode</button><a class="mpill" href="mailto:hello@example.com" data-cursor="external">hello@example.com ↗</a></div>
-  </aside>
+  <div class="msheet" id="msheet">
+    <svg class="medge" id="mEdge" aria-hidden="true" focusable="false"><path/></svg>
+    <div class="min" id="mIn">
+      <nav class="mlinks" aria-label="Sections">
+        <a href="#" data-go="intro">Intro</a>
+        <a href="#" data-go="work">Work</a>
+        <a href="#blog" data-go="blog">Journal</a>
+        <a href="#about" data-go="about">About</a>
+      </nav>
+      <div class="mfoot"><button type="button" id="mTheme">Dark mode</button><a href="mailto:hello@example.com" data-cursor="external">hello@example.com ↗</a></div>
+    </div>
+  </div>
 </div>
 <a class="backpill" href="#" id="backPill" data-cursor="previous"><span class="ring">←</span>Back</a>
 
@@ -154,12 +117,6 @@ body.navhide .ctl,body.navhide .backpill{transform:translateY(-140%);opacity:0;p
 .wallbg{position:fixed;inset:0;background:#080808}
 .case .wallbg{display:none}
 .wall{position:fixed;inset:4px;overflow:hidden;border-radius:20px;background:linear-gradient(145deg,#262626 4%,#000101 91%);touch-action:none;user-select:none;-webkit-user-select:none}
-.spot{position:absolute;inset:0;z-index:5;pointer-events:none;--lx:50%;--ly:50%;
-  background:radial-gradient(circle clamp(260px,25vw,420px) at var(--lx) var(--ly),rgba(0,0,0,0) 0%,rgba(0,0,0,.07) 30%,rgba(0,0,0,.65) 100%);
-  -webkit-mask-image:radial-gradient(240px 140px at 50% calc(92.5% - 18px),rgba(0,0,0,0) 0%,rgba(0,0,0,.1) 25%,rgba(0,0,0,.44) 55%,rgba(0,0,0,.85) 82%,#000 100%);
-  mask-image:radial-gradient(240px 140px at 50% calc(92.5% - 18px),rgba(0,0,0,0) 0%,rgba(0,0,0,.1) 25%,rgba(0,0,0,.44) 55%,rgba(0,0,0,.85) 82%,#000 100%);
-  opacity:0;transition:opacity .65s ease}
-.spot.on{opacity:1}
 .plane{position:absolute;inset:0}
 .diving .casev,.leaving .casev{display:block;z-index:35}
 .diving .pills,.diving .hint,.diving .tagline,.leaving .pills{opacity:0;pointer-events:none}
@@ -233,11 +190,11 @@ body.navhide .ctl,body.navhide .backpill{transform:translateY(-140%);opacity:0;p
 .pick button canvas.dither{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated}
 .loader.ask .loadbar{opacity:0}
 </style>
-<div class="wallbg"></div><main class="wall" id="wall" data-cursor="drag" aria-label="Projects. Drag, scroll or use the arrow keys to explore."><div class="plane" id="plane"></div><div class="spot" id="spot"></div></main>
+<div class="wallbg"></div><main class="wall" id="wall" data-cursor="drag" aria-label="Projects. Drag, scroll or use the arrow keys to explore."><div class="plane" id="plane"></div></main>
 <div class="pills" id="pills"><button id="wallBack" data-cursor="previous"><span class="ring">←</span>Back</button><button id="wallGo" data-cursor="open">Continue<span class="ring">→</span></button></div>
 <p class="tagline mono" aria-hidden="true">✳ Independent design studio</p>
 <p class="hint mono" id="hint" aria-hidden="true"><span class="hm">Drag to explore · Scroll to move · Enter to open</span><span class="ht">Swipe to explore · Tap to open</span></p>
-<div class="loader" id="loader" tabindex="-1"><div class="lrun"><div class="lstage"><p class="rebus" id="rebus" aria-label="BaseQ Labs designs and builds little things for the world wide web"></p><nav class="pick" id="pick" aria-label="Where to"><button data-go="work" data-cursor="open">Work<span class="ring">→</span></button><button data-go="blog" data-cursor="open">Blog<span class="ring">→</span></button><button data-go="about" data-cursor="open">About<span class="ring">→</span></button></nav><p class="lhint mono" aria-hidden="true"><span id="lcount">01 / 17</span><span>Scroll</span></p></div></div><p class="loadbar mono" id="loadTxt" aria-hidden="true">Loading 0%</p></div>
+<div class="loader" id="loader" tabindex="-1"><div class="lrun"><div class="lstage"><p class="rebus" id="rebus" aria-label="BaseQ Labs designs and builds little things for the world wide web"></p><nav class="pick" id="pick" aria-label="Where to"><button data-go="work" data-cursor="open">Work<span class="ring">→</span></button><button data-go="blog" data-cursor="open">Journal<span class="ring">→</span></button><button data-go="about" data-cursor="open">About<span class="ring">→</span></button></nav><p class="lhint mono" aria-hidden="true"><span id="lcount">01 / 17</span><span>Scroll</span></p></div></div><p class="loadbar mono" id="loadTxt" aria-hidden="true">Loading 0%</p></div>
 
 <style>
 .casev{display:none;position:fixed;inset:4px;border-radius:20px;overflow:hidden auto;overscroll-behavior:contain;background:var(--page);transition:background-color .5s ease}
@@ -346,7 +303,6 @@ body.case{background:#080808;transition:background-color .5s ease}
 :root[data-theme=light] body,:root[data-theme=light] .wallbg,:root[data-theme=light] body.case{background:#e2e2e2}
 :root[data-theme=light] .wall{background:linear-gradient(145deg,#f6f6f6 4%,#dadada 91%)}
 :root[data-theme=light] .cardw{background:#d6d6d6}
-:root[data-theme=light] .spot{background:radial-gradient(circle clamp(260px,25vw,420px) at var(--lx) var(--ly),rgba(250,250,250,0) 0%,rgba(250,250,250,.08) 30%,rgba(250,250,250,.72) 100%)}
 :root[data-theme=light] .bcard .sl{background:radial-gradient(circle clamp(260px,25vw,420px) at var(--lx,50vw) var(--ly,50vh),rgba(250,250,250,0) 0%,rgba(250,250,250,.08) 30%,rgba(250,250,250,.72) 100%) fixed}
 :root[data-theme=light] .tagline,:root[data-theme=light] .hint{color:rgba(0,0,0,.42)}
 :root[data-theme=light] .pills button{background:rgba(255,255,255,.72);color:#262626}
@@ -372,10 +328,6 @@ body.case{background:#080808;transition:background-color .5s ease}
 :root[data-theme=light] .send .mlink:hover{color:#0e0e0e;border-color:#0e0e0e}
 :root[data-theme=light] .scont{background:rgba(0,0,0,.06);color:#262626}
 :root[data-theme=light] .scont:hover{background:rgba(0,0,0,.11);color:#0e0e0e}
-/* menu */
-:root[data-theme=light] .mscrim{background:rgba(20,20,20,.28)}
-:root[data-theme=light] .mpanel{--mb:#ffffff;--mline:rgba(0,0,0,.09);--mtx:#8a8a8a;--mlo:#a3a3a3;--mhi:#0e0e0e;--mbtn:#f0f0f0;--mbtnh:#e6e6e6;
-  box-shadow:0 0 0 1px rgba(0,0,0,.04),0 40px 120px rgba(0,0,0,.22),-24px 0 60px rgba(0,0,0,.08)}
 
 /* Phones: the same blocks stacked in one column, each photo at its own shape (as garcy.studio does under 700px) */
 @media(max-width:700px){
@@ -400,32 +352,25 @@ body.case{background:#080808;transition:background-color .5s ease}
   .bhead .intro,.bhead .meta{margin-left:0}.bhead{padding-top:110px}
   .bgrid{grid-template-columns:1fr}.bcard,.bcard.feat{height:auto;min-height:0;aspect-ratio:var(--ar)}.bhead{height:auto;min-height:360px}
   .rd{padding:56px 24px}.rd .col{margin-left:0}.rd p{font-size:17px}.pq{padding:40px 24px 0}.pq blockquote{margin-left:0}.nextl{margin:0 24px}
-  .ctl .tab{padding:0 8px;font-size:12px}
 }
 @media(max-width:520px){
   .casev,.wall{border-radius:16px}
   .mark{top:16px;left:12px}
   .tagline{left:14px}
 }
-/* Phones and touch screens: no hover, so the bar is just "where you are" + the yellow button, down by your thumb. */
+/* Phones and touch screens: no hover, so the wall hints and pills make room. */
 @media(max-width:700px),(hover:none){
-  .ctl{top:auto;bottom:14px;right:12px}
-  .ctl .more{display:none}
-  body.navhide .ctl{transform:translateY(140%)}
-  .ctl .btn{width:44px;height:44px;border-radius:12px}
-  .ctl .where{line-height:44px}
   .pills{bottom:78px}
   .hint{left:16px;transform:none;bottom:28px}
   .tagline{display:none}
 }
 @media(max-width:700px){
-  .mpanel{top:6px;right:6px;bottom:6px;left:6px;width:auto;border-radius:16px;padding:16px 18px 20px}
-  .mlinks b{font-size:clamp(38px,11vw,56px)}
-  .mlinks a{padding:8px 0}.mlinks a .ma{opacity:1;transform:none;width:30px;height:30px}
-  .mclose{width:44px;height:44px}
-  .mwork ul{gap:4px}.mwork a{font-size:15px}
-  .mpill{height:44px}
+  .menu{--mw:100vw}
+  .min{padding:clamp(88px,14svh,124px) max(20px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+  .mlinks a{font-size:clamp(40px,12vw,58px)}
+  .mfoot{gap:0 24px}.mfoot :is(a,button){padding:10px 0;font-size:15px}
 }
+@media(max-width:520px){.min{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}.mtrig{right:6px}}
 
 </style>
 <div class="casev" id="casev"></div>
@@ -495,7 +440,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 // ---------- Home: the project wall ----------
 // A flat grid drawn as if on a shallow dome: every card's corners are pushed outwards by how far they sit from the
 // centre, and the cursor acts as a soft lens. Each card is then mapped onto its four warped corners with one matrix3d.
-const wall=$('wall'),spot=$('spot'),plane=$('plane');let W=innerWidth,H=innerHeight,cw=1,ch=1,gap=4,sx=1,sy=1;
+const wall=$('wall'),plane=$('plane');let W=innerWidth,H=innerHeight,cw=1,ch=1,gap=4,sx=1,sy=1;
 let x=0,y=0,tx=0,ty=0,vx=0,vy=0,dragging=false,moved=0,litKey='',intro=true;
 let mx=-1e4,my=-1e4,lens=0,lensT=0,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const cells=new Map();
@@ -543,14 +488,14 @@ function edgeZone(px,py,t){if(view!=='wall'||intro||busy||!t||!t.closest('#wall'
 addEventListener('wheel',e=>{if(view!=='wall'||menuOn||intro)return;e.preventDefault();const m=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;tx+=e.deltaX*m;ty+=e.deltaY*m},{passive:false});
 let dx0=0,dy0=0,tx0=0,ty0=0,mult=1.5,lastPt=0,lpx=0,lpy=0;
 wall.addEventListener('pointerdown',e=>{if(e.button)return;dragging=true;moved=0;mult=e.pointerType==='mouse'?1.5:2.5;dx0=e.clientX;dy0=e.clientY;tx0=tx;ty0=ty;vx=vy=0;lpx=e.clientX;lpy=e.clientY;lastPt=performance.now();wall.setPointerCapture(e.pointerId)});
-function setLight(e){const r=wall.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;spot.style.setProperty('--lx',mx+'px');spot.style.setProperty('--ly',my+'px')}
+function setLight(e){const r=wall.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;wallDirty=true}
 wall.addEventListener('pointermove',e=>{
-  if(e.pointerType==='mouse'&&fine&&!still){setLight(e);lensT=1;spot.classList.add('on')}
+  if(e.pointerType==='mouse'&&fine&&!still){setLight(e);lensT=1}
   if(!dragging)return;const now=performance.now(),dt=Math.max(1,now-lastPt);
   moved=Math.max(moved,Math.hypot(e.clientX-dx0,e.clientY-dy0));
   vx=-(e.clientX-lpx)*mult/dt*16.67;vy=-(e.clientY-lpy)*mult/dt*16.67;lpx=e.clientX;lpy=e.clientY;lastPt=now;
   tx=tx0-(e.clientX-dx0)*mult;ty=ty0-(e.clientY-dy0)*mult});
-wall.addEventListener('pointerleave',()=>{lensT=0;spot.classList.remove('on')});
+wall.addEventListener('pointerleave',()=>{lensT=0});
 const endDrag=()=>{if(!dragging)return;dragging=false;if(performance.now()-lastPt>80)vx=vy=0};
 wall.addEventListener('pointerup',endDrag);wall.addEventListener('pointercancel',endDrag);
 wall.addEventListener('click',e=>{const hit=document.elementFromPoint(e.clientX,e.clientY);
@@ -560,15 +505,18 @@ wall.addEventListener('click',e=>{const hit=document.elementFromPoint(e.clientX,
 $('wallBack').onclick=()=>glideTo(Math.round(tx/sx)-1,Math.round(ty/sy));$('wallGo').onclick=()=>openCase(centred(),cells.get(litKey));
 addEventListener('keydown',e=>{if(view!=='wall'||intro||busy||menuOn)return;const k={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key];
   if(k){e.preventDefault();nudge(k[0],k[1])}else if(e.key===' '&&!e.target.closest('button,a')){e.preventDefault();ty+=innerHeight*.85}
-  else if(e.key==='Enter'&&!e.target.closest('button,.ctl,.backpill,.mark')){e.preventDefault();openCase(centred())}else if(e.key==='Home'){tx=ty=0}});
-let lastT=performance.now(),px=0,py=0;
+  else if(e.key==='Enter'&&!e.target.closest('button,.mtrig,.backpill,.mark,.menu')){e.preventDefault();openCase(centred())}else if(e.key==='Home'){tx=ty=0}});
+// The loop keeps ticking, but the cards are only re-laid while something moves (glide, drag, momentum,
+// the cursor lens, a resize); a wall at rest costs a few comparisons a frame.
+let lastT=performance.now(),px=0,py=0,wallDirty=true,lensPrev=-1,pillsOp='';
 function frame(now){const dt=Math.min(40,now-lastT),f=dt/16.67;lastT=now;
   if(view==='wall'){
     if(!dragging&&(Math.abs(vx)>.1||Math.abs(vy)>.1)&&!still){tx+=vx*f;ty+=vy*f;const d=Math.pow(.9,f);vx*=d;vy*=d}
-    const k=still?1:1-Math.pow(.9,f);x+=(tx-x)*k;y+=(ty-y)*k;
+    const k=still?1:1-Math.pow(.9,f);x+=(tx-x)*k;y+=(ty-y)*k;if(Math.abs(tx-x)<.05)x=tx;if(Math.abs(ty-y)<.05)y=ty;
     const step=Math.hypot(x-px,y-py);px=x;py=y;
-    const lk=1-Math.pow(.92,f);lens+=((still?0:lensT/(1+step/40))-lens)*lk;
-    $('pills').style.opacity=Math.hypot(tx-x,ty-y)>40||dragging&&moved>5?.35:1;layoutWall()}
+    const lt=still?0:lensT/(1+step/40),lk=1-Math.pow(.92,f);lens+=(lt-lens)*lk;if(Math.abs(lt-lens)<.002)lens=lt;
+    const op=Math.hypot(tx-x,ty-y)>40||dragging&&moved>5?'.35':'1';if(op!==pillsOp){pillsOp=op;$('pills').style.opacity=op}
+    if(wallDirty||step>0||lens!==lensPrev||!cells.size){wallDirty=false;lensPrev=lens;layoutWall()}}
   requestAnimationFrame(frame)}
 // Intro: preload what is on screen, then the cards resolve from the centre outwards.
 // ---------- Opening: a rebus of the studio line while the photos load ----------
@@ -641,9 +589,9 @@ async function startWall(){sizes();layoutWall();
   [...cells.values()].map(e=>{const r=e.getBoundingClientRect();return[e,Math.hypot(r.left+r.width/2-W/2,r.top+r.height/2-H/2)]}).sort((a,b)=>a[1]-b[1])
     .forEach(([e,d])=>{const c=+e.dataset.c,r=+e.dataset.r;pixelReveal(e.firstChild,V(P[itemAt(c,r)].s[0]),Math.min(900,d*.9))});
   if(dest&&dest!=='work')go(dest);
-  setTab();navHint();
+  setTab();
   setTimeout(()=>$('hint').style.opacity=0,4200)}
-async function replayIntro(){if(busy||intro)return;navOpen(false);const dest=await playIntro(false);if(dest)go(dest==='work'?'':dest)}
+async function replayIntro(){if(busy||intro)return;const dest=await playIntro(false);if(dest)go(dest==='work'?'':dest)}
 
 // ---------- Project case studies ----------
 // One recipe of blocks, the same order for every project. Placeholder text marks what to write.
@@ -781,8 +729,6 @@ function updateWash(){washQ=false;const cv=$('casev');if(view==='wall')return;co
 $('casev').addEventListener('scroll',()=>{if(!washQ){washQ=true;requestAnimationFrame(updateWash)}},{passive:true});
 addEventListener('resize',()=>requestAnimationFrame(updateWash));
 
-function setWhere(t){const w=$('where');if(!w||w.textContent===t)return;w.classList.add('swap');setTimeout(()=>{w.textContent=t;w.classList.remove('swap')},220);
-  if(typeof moveHl==='function')requestAnimationFrame(()=>moveHl())}
 // ---------- About story ----------
 // Grain: one small tile of random greys, laid over the stage at 3.5%.
 (()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),d=g.createImageData(128,128);
@@ -886,8 +832,6 @@ function pageFor(h){const i=P.findIndex(p=>slug(p.n)===h);if(i>=0)return{html:()
   if(h==='blog')return{html:blogHTML,title:'Journal'};if(h==='about')return{html:aboutHTML,title:'About'};
   if(h.startsWith('blog/')){const j=B.findIndex(p=>slug(p.n)===h.slice(5));if(j>=0)return{html:()=>postHTML(j),title:B[j].n}}return null}
 function render(h){const pg=pageFor(h),cv=$('casev');cv.innerHTML=pg.html();cv.scrollTop=0;splitWash(cv);storySetup();cv.querySelectorAll('[data-px],.dz').forEach(el=>io.observe(el));requestAnimationFrame(updateWash);document.title=pg.title+' · BaseQ Labs'}
-function setTab(){const k=!shown||P.some(p=>slug(p.n)===shown)?'work':shown.split('/')[0];setWhere({work:'Work',blog:'Journal',about:'About'}[k]||'Work');
-  document.querySelectorAll('.ctl .tab').forEach(t=>t.toggleAttribute('aria-current',false)||t.dataset.tab===k&&t.setAttribute('aria-current','page'))}
 function arrive(h){shown=h;view='case';document.body.classList.add('case');if(location.hash.slice(1)!==h)location.hash=h;setTab();markUpdate();if(story&&h==='about')storyIn()}
 // Dive in: the card breaks into pixels, the wall pushes towards it, and the project page rises from below.
 async function openCase(i,w){const sl=slug(P[i].n);w=w||cells.get(litKey);if(busy)return;pending=sl;
@@ -939,57 +883,111 @@ function route(){if(busy)return;const h=location.hash.slice(1);if(h===shown&&(h?
 addEventListener('hashchange',route);
 const nav=to=>e=>{e.preventDefault();go(to)};
 $('backPill').onclick=e=>{e.preventDefault();go(shown.startsWith('blog/')?'blog':'')};
-$('mark').onclick=nav('');
-// Navbar: hover (or focus) slides the tabs out; it folds back to "where you are" + the yellow mark when left.
-const navEl=$('nav'),navMore=$('navMore'),hoverable=()=>matchMedia('(hover:hover) and (pointer:fine) and (min-width:701px)').matches;let navT=0,navEnterT=0;
-function navOpen(v){if(v&&!hoverable())return;navEl.classList.toggle('open',v);navMore.style.width=v?navMore.scrollWidth+'px':'0px';clearTimeout(navT);if(v){requestAnimationFrame(()=>moveHl(null,true));navIdle(3200)}}
-function navIdle(ms){clearTimeout(navT);navT=setTimeout(()=>{if(!navEl.matches(':hover')&&!navEl.contains(document.activeElement))navOpen(false);else navIdle(1600)},ms)}
-function navHint(){if(still||!hoverable())return;setTimeout(()=>{navOpen(true);navIdle(2200)},400)}
-navEl.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;clearTimeout(navT);clearTimeout(navEnterT);navEnterT=setTimeout(()=>navOpen(true),90)});
-navEl.addEventListener('pointerleave',()=>{clearTimeout(navEnterT);if(navEl.classList.contains('open'))navIdle(450)});
-navEl.addEventListener('focusin',e=>{if(e.target!==$('homeBtn'))navOpen(true)});
-navEl.addEventListener('focusout',()=>{if(navEl.classList.contains('open'))navIdle(900)});
-// The gliding highlight.
-const hl=$('navHl');
-function moveHl(t,snap){t=t||navEl.querySelector('.tab[aria-current]');if(!t){hl.style.opacity=0;return}
-  if(snap)hl.style.transition='none';hl.style.transform='translateX('+t.offsetLeft+'px)';hl.style.width=t.offsetWidth+'px';hl.style.opacity=1;
-  if(snap){hl.offsetWidth;hl.style.transition=''}}
-navEl.querySelectorAll('.tab').forEach(t=>{t.addEventListener('pointerenter',()=>moveHl(t));t.addEventListener('focus',()=>moveHl(t))});
-navEl.querySelector('.tabs').addEventListener('pointerleave',()=>moveHl());
-navEl.querySelectorAll('.ctl .tab').forEach(t=>t.onclick=e=>{e.preventDefault();navIdle(900);if(t.dataset.tab==='intro')replayIntro();else go(t.dataset.tab==='work'?'':t.dataset.tab)});
-// Hide the bar and Back while reading down a long page; bring them back on any scroll up.
+$('mark').onclick=e=>{e.preventDefault();if(menuOn)closeMenu(()=>go(''));else go('')};
+// Hide Back and the menu label while reading down a long page; bring them back on any scroll up.
 let lastY=0;$('casev').addEventListener('scroll',()=>{const y=$('casev').scrollTop,d=y-lastY;lastY=y;
-  if(menuOn||navEl.classList.contains('open'))return;if(y<120||d<-6)document.body.classList.remove('navhide');else if(d>6)document.body.classList.add('navhide')},{passive:true});
+  if(menuOn)return;if(y<120||d<-6)document.body.classList.remove('navhide');else if(d>6)document.body.classList.add('navhide')},{passive:true});
 
 // ---------- Menu ----------
-let menuOn=false;const menu=$('menu');
-$('mWork').innerHTML=P.map(p=>'<li><a href="#'+slug(p.n)+'" data-go="'+slug(p.n)+'"><img alt="" src="'+V(p.s[0])+'" loading="lazy"><span>'+esc(p.n)+'<small>'+esc(p.d)+' · '+esc(p.y)+'</small></span></a></li>').join('');
-function openMenu(){if(menuOn||intro)return;menuOn=true;navOpen(false);document.body.classList.remove('navhide');
-  const k=!shown||P.some(p=>slug(p.n)===shown)?'work':shown.split('/')[0];
-  // links rise from the bottom up, each a touch early or late, and wash white like the intro
-  const ls=[...menu.querySelectorAll('.mlinks a')];ls.forEach((a,i)=>{if(a.dataset.go===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
-    a.style.setProperty('--md',(0.22+(ls.length-1-i)*0.07+Math.random()*0.06).toFixed(2)+'s')});
-  $('mTheme').textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode';$('mWhere').textContent={work:'Work',blog:'Journal',about:'About'}[k]||'Work';
-  menu.classList.add('open');(menu._ts||[]).forEach(clearTimeout);menu._ts=[];
-  // word-by-word wash down the list, then each link settles back to its resting grey (the current page stays bright)
-  ls.forEach((a,i)=>{const b=a.querySelector('b');b.classList.remove('lit');menu._ts.push(setTimeout(()=>b.classList.add('lit'),620+i*110),setTimeout(()=>b.classList.remove('lit'),620+i*110+520))});$('homeBtn').setAttribute('aria-expanded','true');setTimeout(()=>menu.querySelector('.mclose').focus({preventScroll:true}),60)}
-function closeMenu(then){if(!menuOn)return;menuOn=false;menu.classList.remove('open');$('homeBtn').setAttribute('aria-expanded','false');
-  if(then)setTimeout(then,380);else $('homeBtn').focus({preventScroll:true})}
-$('homeBtn').onclick=()=>menuOn?closeMenu():openMenu();
+// One sheet, pulled out from the right edge. Its leading edge is a smooth curve through five points, top to
+// bottom; each point has its own start and duration, so the edge bows while it travels and lies straight
+// once it rests. Opening, the corners lead and the middle trails (the lower corner a touch ahead), like a
+// sheet drawn by its edge with a little resistance; closing, the middle gives way first.
+// Every value is a tween from wherever it is now, so turning round mid-flight just turns round.
+// Nothing runs while the menu is still.
+const menu=$('menu'),sheet=$('msheet'),mIn=$('mIn'),mBtn=$('menuBtn'),mScrim=menu.querySelector('.mscrim'),
+  mLinks=[...menu.querySelectorAll('.mlinks a')],mFoot=menu.querySelector('.mfoot'),mItems=[...mLinks,mFoot],mBody=document.body.classList;
+// Rendering adapts to the device. 2: the whole sheet is clipped by the curve (desktops). 1: the sheet slides on
+// the GPU and only a narrow SVG strip at its edge is redrawn each frame (phones, tablets, 4-core machines).
+// 0: the same slide with a straight edge (2-core or low-memory devices, Data Saver). If an opening or closing
+// still runs below ~40fps, the next one uses the next lighter renderer, for the rest of the visit.
+const mEdgeEl=$('mEdge'),mEdgePath=mEdgeEl.firstChild;
+let tier=(()=>{try{const t=sessionStorage.getItem('bqMenuTier');if(t!==null)return Math.max(0,Math.min(2,+t))}catch(e){}
+  const n=navigator,cores=n.hardwareConcurrency||4,mem=n.deviceMemory||8,save=!!(n.connection&&n.connection.saveData),
+    touch=matchMedia('(max-width:700px),(pointer:coarse)').matches;
+  return save||cores<=2||mem<=2?0:touch||cores<=4||mem<=4?1:2})();
+let mDt=[],mPrevT=0;
+function setTier(t){tier=t;menu.dataset.tier=t;sheet.style.clipPath=sheet.style.transform='';mEdgeEl.style.display='none';try{sessionStorage.setItem('bqMenuTier',t)}catch(e){}}
+menu.dataset.tier=tier;
+const EDGE_Y=[0,.26,.52,.77,1],
+  OPEN={dur:[720,750,780,755,700],del:[30,60,85,50,0]},
+  SHUT={dur:[540,500,470,500,560],del:[150,115,90,120,165]};
+// CSS cubic-bezier() as a function
+function bez(x1,y1,x2,y2){const cx=3*x1,bx=3*(x2-x1)-cx,ax=1-cx-bx,cy=3*y1,by=3*(y2-y1)-cy,ay=1-cy-by;
+  const X=t=>((ax*t+bx)*t+cx)*t,dX=t=>(3*ax*t+2*bx)*t+cx,Y=t=>((ay*t+by)*t+cy)*t;
+  return x=>{if(x<=0)return 0;if(x>=1)return 1;let t=x;for(let i=0;i<8;i++){const e=X(t)-x,d=dX(t);if(Math.abs(e)<1e-5||!d)break;t=Math.min(1,Math.max(0,t-e/d))}return Y(t)}}
+const pull=bez(.66,0,.2,1),give=bez(.6,0,.3,1),soft=bez(.2,.7,.2,1);
+const tween=()=>({v:0,from:0,to:0,t0:0,dur:1,del:0,ez:pull});
+const pts=EDGE_Y.map(tween),its=mItems.map(tween);
+let menuOn=false,menuThen=null,mRaf=0,mW=0,mEdge=60;
+const avg=a=>a.reduce((s,p)=>s+p.v,0)/a.length;
+function curKey(){return !shown||P.some(p=>slug(p.n)===shown)?'work':shown.split('/')[0]}
+function aim(open){const now=performance.now(),S0=open?OPEN:SHUT,shown_=avg(its),to=open?1:0;mDt=[];mPrevT=0;
+  // lightest renderer: every point keeps the same clock, so the edge stays straight
+  const S=tier?S0:{dur:S0.dur.map(()=>S0.dur[2]),del:S0.del.map(()=>S0.del[2])};
+  mW=mIn.offsetWidth;{const r=$('mark').getBoundingClientRect();mEdge=r.left+r.width*.45}
+  pts.forEach((p,i)=>{const left=Math.abs(to-p.v);Object.assign(p,{from:p.v,to,t0:now,ez:open?pull:give,
+    dur:S.dur[i]*(.35+.65*left),del:open?S.del[i]*left:S.del[i]-120*(1-shown_)})});
+  // links arrive one after another as the sheet carries them in; on the way out they all leave at once
+  its.forEach((p,i)=>{const left=Math.abs(to-p.v);Object.assign(p,{from:p.v,to,t0:now,ez:open?soft:give,
+    dur:open?620*(.4+.6*left):190*Math.max(.3,left),del:open?(250+i*36)*left:(its.length-1-i)*14})});
+  run()}
+function paint(){const w=mW,h=innerHeight,vw=innerWidth,mean=avg(pts);
+  // Catmull-Rom through the edge points, written as cubic Béziers
+  const curve=(Q,d)=>{const n=Q.length,E=[[2*Q[0][0]-Q[1][0],2*Q[0][1]-Q[1][1]],...Q,[2*Q[n-1][0]-Q[n-2][0],2*Q[n-1][1]-Q[n-2][1]]],f=v=>v.toFixed(1);
+    for(let i=1;i<n;i++){const a=E[i-1],b=E[i],c=E[i+1],e=E[i+2];
+      d+='C'+f(b[0]+(c[0]-a[0])/6)+' '+f(b[1]+(c[1]-a[1])/6)+' '+f(c[0]-(e[0]-b[0])/6)+' '+f(c[1]-(e[1]-b[1])/6)+' '+f(c[0])+' '+f(c[1])}return d};
+  if(tier===2){
+    if(pts.every(p=>p.v===1))sheet.style.clipPath='inset(0 0 0 calc(100% - var(--mw)))';
+    else if(pts.every(p=>p.v===0))sheet.style.clipPath='inset(0 0 0 100%)';
+    else sheet.style.clipPath="path('"+curve(EDGE_Y.map((y,i)=>[vw-pts[i].v*w,y*h]),'M'+vw+' 0L'+(vw-pts[0].v*w).toFixed(1)+' 0')+'L'+vw+' '+h+"Z')"}
+  else{
+    // the body sits at the most-retracted point; the strip draws what leads it
+    let lo=1,hi=0;pts.forEach(p=>{lo=Math.min(lo,p.v);hi=Math.max(hi,p.v)});
+    sheet.style.transform=lo<1?'translate3d('+((1-lo)*w).toFixed(1)+'px,0,0)':'';
+    if(hi-lo>.002){const sw=Math.ceil((hi-lo)*w)+24,Q=EDGE_Y.map((y,i)=>[sw-(pts[i].v-lo)*w,y*h]);
+      mEdgeEl.setAttribute('width',sw);mEdgeEl.setAttribute('viewBox','0 0 '+sw+' '+h);
+      mEdgePath.setAttribute('d',curve(Q,'M'+(sw+1)+' 0L'+Q[0][0].toFixed(1)+' 0')+'L'+(sw+1)+' '+h+'Z');mEdgeEl.style.display='block'}
+    else mEdgeEl.style.display='none'}
+  mScrim.style.opacity=mean.toFixed(3);
+  // the type rides on the sheet: it travels a little with it, and each line settles 12px into place
+  mIn.style.transform=mean<1?'translate3d('+((1-mean)*64).toFixed(2)+'px,0,0)':'';
+  mItems.forEach((el,i)=>{const t=its[i].v;el.style.opacity=t<1?t.toFixed(3):'';el.style.transform=t<1?'translate3d(0,'+((1-t)*12).toFixed(2)+'px,0)':''});
+  mBody.toggle('menu-cover',vw-pts[0].v*w<mEdge)}
+function tick(now){mRaf=0;let live=false;if(mPrevT)mDt.push(now-mPrevT);mPrevT=now;
+  const step=p=>{const k=(now-p.t0-p.del)/p.dur;if(k>=1){p.v=p.to;return}live=true;if(k>0)p.v=p.from+(p.to-p.from)*p.ez(k)};
+  pts.forEach(step);its.forEach(step);paint();
+  // choosing a destination: the next page starts once the sheet is halfway home, so the two moves overlap
+  if(menuThen&&!menuOn&&avg(pts)<.5)leave();
+  if(live)mRaf=requestAnimationFrame(tick);else settle()}
+function leave(){const f=menuThen;menuThen=null;if(f)f()}
+function settle(){
+  // judge the run just finished: skip the first frames (style and layout warm-up), then average the rest
+  if(mDt.length>10&&tier>0){const d=mDt.slice(3),ms=d.reduce((a,b)=>a+b,0)/d.length;if(ms>25){setTier(tier-1);paint()}}mDt=[];
+  if(!menuOn){mBody.remove('menu-vis','menu-cover');leave()}}
+function run(){if(still){pts.forEach(p=>p.v=p.to);its.forEach(p=>p.v=p.to);paint();settle();return}if(!mRaf)mRaf=requestAnimationFrame(tick)}
+function setTab(){const k=curKey();mLinks.forEach(a=>{if(a.dataset.go===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+function themeLabel(){$('mTheme').textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'}
+function openMenu(){if(menuOn||intro)return;menuOn=true;menuThen=null;setTab();themeLabel();
+  mBody.add('menu-vis','menu-on');mBody.remove('navhide');mBtn.setAttribute('aria-expanded','true');mBtn.setAttribute('aria-label','Close menu');
+  aim(true);(menu.querySelector('[aria-current]')||mLinks[0]).focus({preventScroll:true})}
+function closeMenu(then){if(!menuOn)return;menuOn=false;menuThen=then||null;mBody.remove('menu-on');
+  mBtn.setAttribute('aria-expanded','false');mBtn.setAttribute('aria-label','Menu');aim(false);mBtn.focus({preventScroll:true})}
+mBtn.onclick=()=>menuOn?closeMenu():openMenu();
 menu.addEventListener('click',e=>{if(e.target.closest('[data-close]')){closeMenu();return}
   const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();const g=a.dataset.go;
-  closeMenu(()=>{if(g==='intro')replayIntro();else if(g==='work')go('');else{const i=P.findIndex(p=>slug(p.n)===g);
-    if(i>=0&&view==='wall'){const c=[...cells.values()].filter(e=>itemAt(+e.dataset.c,+e.dataset.r)===i).sort((a,b)=>{const d=e=>{const r=e.getBoundingClientRect();return Math.hypot(r.left+r.width/2-innerWidth/2,r.top+r.height/2-innerHeight/2)};return d(a)-d(b)})[0];openCase(i,c)}
-    else go(g)}})});
-$('mTheme').onclick=()=>{$('themeBtn').click();$('mTheme').textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'};
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(menuOn)closeMenu();else if(navEl.classList.contains('open')){navOpen(false);$('homeBtn').focus()}});
-// keep focus inside the menu while it is open
-menu.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[...menu.querySelectorAll('a,button')],i=f.indexOf(document.activeElement);
-  if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}});
+  if(g==='work'?view==='wall'&&!shown:g!=='intro'&&shown===g){closeMenu();return}   // already here
+  closeMenu(()=>{if(g==='intro')replayIntro();else go(g==='work'?'':g)})});
+$('mTheme').onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}themeLabel()};
+// Escape closes; Tab stays inside the label and the sheet while it is open.
+addEventListener('keydown',e=>{if(!menuOn)return;if(e.key==='Escape'){e.preventDefault();closeMenu();return}
+  if(e.key!=='Tab')return;const f=[mBtn,...mLinks,...mFoot.querySelectorAll('a,button')],i=f.indexOf(document.activeElement);
+  if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i<0||i===f.length-1)){e.preventDefault();f[0].focus()}});
+addEventListener('resize',()=>{if(mBody.contains('menu-vis')){mW=mIn.offsetWidth;paint()}});
+paint();
 $('casev').addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const h=a.dataset.to!==undefined?a.dataset.to:a.getAttribute('href').slice(1);
   if(a.classList.contains('bcard')&&!still&&!busy&&pageFor(h)){pending=h;divePost(a,h)}else go(h)});
-$('themeBtn').onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}};
-function rebuildWall(){sizes();cells.forEach(e=>e.remove());cells.clear()}
+function rebuildWall(){sizes();cells.forEach(e=>e.remove());cells.clear();wallDirty=true}
 addEventListener('resize',()=>{rebuildWall();fine=matchMedia('(hover:hover) and (pointer:fine)').matches});
 // ---------- Cursor: a small circle and precision dot that morphs with context ----------
 // Opt in anywhere with data-cursor="hover|open|external|previous|drag|native|default"; up/down come from the wall's edge bands (drag becomes grabbing while pressed).
@@ -1015,16 +1013,20 @@ const BaseQCursor=(()=>{
     const t=document.elementFromPoint(x,y);if(!t)return'default';
     const z=!pressing&&typeof edgeZone==='function'&&edgeZone(x,y,t);if(z)return z;
     const d=t.closest('[data-cursor]');if(d){const v=d.dataset.cursor;return v==='drag'&&pressing?'grabbing':v}
-    if(t.closest('button,a[href],summary,[role=button],.ctl'))return'hover';
+    if(t.closest('button,a[href],summary,[role=button]'))return'hover';
     if(t.closest('input,textarea,select,[contenteditable]'))return'native';
     return'default'}
-  function move(e){if(off||e.pointerType==='touch')return;x=e.clientX;y=e.clientY;
+  function move(e){if(off||e.pointerType==='touch')return;x=e.clientX;y=e.clientY;need=true;
     el.style.transform='translate3d('+x+'px,'+y+'px,0)';
     if(!root.classList.contains('cur-on'))root.classList.add('cur-on');
     if(!shown){shown=true;setState(resolve());r=tr;ring.setAttribute('r',r);el.classList.add('vis')}}
   function hide(){shown=false;el&&el.classList.remove('vis')}
+  // Hit-testing every frame is the expensive part, so it runs when the pointer moves, presses or scrolls,
+  // and otherwise only a few times a second (enough to follow page transitions under a still pointer).
+  let need=true,tk=0,lastR=-1;
   function loop(now){if(off)return;const dt=Math.min(50,now-lastT);lastT=now;
-    try{if(shown){setState(resolve());const k=reduce?1:1-Math.exp(-dt/55);r+=(tr-r)*k;if(Math.abs(tr-r)<.02)r=tr;ring.setAttribute('r',r.toFixed(2))}}
+    try{if(shown){if(need||++tk%12===0){need=false;setState(resolve())}const k=reduce?1:1-Math.exp(-dt/55);r+=(tr-r)*k;if(Math.abs(tr-r)<.02)r=tr;
+      if(r!==lastR){lastR=r;ring.setAttribute('r',r.toFixed(2))}}}
     catch(err){disable(true);return}
     requestAnimationFrame(loop)}
   function disable(temp){off=true;root.classList.remove('cur-on');if(el)el.style.display='none';if(!temp)try{localStorage.setItem('cursor','native')}catch(e){}}
@@ -1032,7 +1034,8 @@ const BaseQCursor=(()=>{
   if(!off){
     addEventListener('pointermove',move,{passive:true});
     addEventListener('pointerdown',e=>{move(e);pressing=true;el.classList.add('press')},{passive:true});
-    const up=()=>{pressing=false;el.classList.remove('press')};addEventListener('pointerup',up);addEventListener('pointercancel',up);
+    addEventListener('wheel',()=>{need=true},{passive:true});addEventListener('scroll',()=>{need=true},{passive:true,capture:true});
+    const up=()=>{pressing=false;need=true;el.classList.remove('press')};addEventListener('pointerup',up);addEventListener('pointercancel',up);
     document.documentElement.addEventListener('mouseleave',hide);addEventListener('blur',()=>{hide();up()});
     document.addEventListener('visibilitychange',()=>{if(document.hidden)hide()});
     requestAnimationFrame(loop)}
