@@ -15,7 +15,7 @@
    IDEA: the work is a wall you can pan across; each project is a case study laid out as a mosaic on a dark stage.
    PICTURE: the full-screen card wall on the home page; the photo mosaic on project pages.
    COLOUR and TYPE: near-black stages, light grey reading page (dark at night), white and grey text; Golos Text (standing in for Restart Soft) + Geist Mono.
-   LAYOUT: full-bleed blocks with 4px gutters and 12/20px corners; fixed wordmark, Back pill and control pills. */
+   LAYOUT: full-bleed blocks with 4px gutters and 12/20px corners; fixed wordmark and Back pill. */
 :root{--sans:"Restart Soft","Golos Text",Arial,sans-serif;color-scheme:light;--page:#fafafa;--para:#4a4a4a;--pill:#e8e8e8;--pilltx:#4a4a4a;--pillhi:#dedede;--ml:#7a7a7a;--wash:#0e0e0e;--body:#262626;
   /* Text is grey at rest. Near-white only for hover/active, softened white only on photos. */
   --t1:#d4d4d4;--t2:#8e8e8e;--t3:#6b6b6b;--hi:#ededed;--onphoto:rgba(255,255,255,.88);--onphoto2:rgba(255,255,255,.6)}
@@ -44,8 +44,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #f5ff3a;outline-offset:3p
    The sheet wears the brand mark's own pair of colours, inverted: Base Black with Ivory type in light mode,
    Base Ivory with Black type in dark mode. Its leading edge is a curve through five points that each travel
    on their own clock, so the edge bends while it moves and lies straight once it rests. */
-:root{--sheet:#111111;--sink:#EEE8DD;--srest:rgba(238,232,221,.5);--sdim:rgba(238,232,221,.64)}
-:root[data-theme=dark]{--sheet:#EEE8DD;--sink:#111111;--srest:rgba(17,17,17,.5);--sdim:rgba(17,17,17,.64)}
+:root{--sheet:#111111;--sink:#EEE8DD;--srest:rgba(238,232,221,.5);--sdim:rgba(238,232,221,.64);--sline:rgba(238,232,221,.2);--sfaint:rgba(238,232,221,.22)}
+:root[data-theme=dark]{--sheet:#EEE8DD;--sink:#111111;--srest:rgba(17,17,17,.5);--sdim:rgba(17,17,17,.64);--sline:rgba(17,17,17,.14);--sfaint:rgba(17,17,17,.2)}
 body.menu-vis .mark{z-index:76;transition:color .3s ease}
 body.menu-cover .mark{color:var(--sink)}
 /* The label inverts whatever sits behind it, as the cursor does, so it reads on photos, dark panels and paper alike. */
@@ -70,6 +70,11 @@ body.menu-on .menu{pointer-events:auto}
 .mscrim{position:absolute;inset:0;background:rgba(0,0,0,.42);opacity:0}
 :root[data-theme=light] .mscrim{background:rgba(17,17,17,.16)}
 .msheet{position:absolute;inset:0;background:var(--sheet);clip-path:inset(0 0 0 100%);transition:background-color .5s ease}
+/* Where the sheet starts: a hairline in its own ink on its leading edge, and a soft shade cast on the page,
+   so a black sheet still reads over a dark project page (and an ivory one over paper). */
+.mrule{position:absolute;top:0;bottom:0;left:calc(100% - var(--mw));width:1px;background:var(--sline);pointer-events:none}
+.mshade{position:absolute;top:0;bottom:0;right:var(--mw);width:160px;pointer-events:none;opacity:0;background:linear-gradient(to right,rgba(0,0,0,0),rgba(0,0,0,.45))}
+:root[data-theme=dark] .mshade{background:linear-gradient(to right,rgba(0,0,0,0),rgba(0,0,0,.6))}
 .min{position:absolute;right:0;top:0;bottom:0;width:var(--mw);display:flex;flex-direction:column;justify-content:space-between;gap:48px;
   padding:clamp(96px,16vh,160px) 20px 16px;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none}
 .min::-webkit-scrollbar{display:none}
@@ -86,7 +91,43 @@ body.menu-on .menu{pointer-events:auto}
 .mlinks a:hover::after,.mlinks a:focus-visible::after{opacity:1;transform:none}
 .mlinks a[aria-current=page]::after{display:none}
 /* Contact and theme: plain text at the foot, on the wall tagline's line. */
-.mfoot{display:flex;flex-wrap:wrap;gap:4px 24px;font:500 14px/1.45 var(--sans);letter-spacing:-.01em}
+.mfoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;font:500 14px/1.45 var(--sans);letter-spacing:-.01em}
+/* Theme: a small switch. The knob is the sun by day; at night its rays fold in, it swells, and a bite slides
+   across it to leave a crescent. The word beside it rolls to say which mode you are in. */
+.tsw{display:inline-flex;align-items:center;gap:10px;padding:0}
+.ttrack{position:relative;width:46px;height:26px;border-radius:13px;border:1px solid var(--sfaint);transition:border-color .3s ease}
+.tsw:hover .ttrack{border-color:var(--sdim)}
+.tknob{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:var(--sink);
+  transition:transform .6s cubic-bezier(.68,-.35,.27,1.35)}
+:root[data-theme=dark] .tknob{transform:translateX(20px) rotate(360deg)}
+.tknob svg{width:20px;height:20px;overflow:visible}
+.tcore{fill:currentColor;transform-box:fill-box;transform-origin:center;transform:scale(.62);transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.tbite{transform-box:fill-box;transform-origin:center;transform:translate(15px,-15px);transition:transform .55s cubic-bezier(.76,0,.24,1)}
+.trays{stroke:currentColor;stroke-width:1.8;stroke-linecap:round;fill:none;transform-box:view-box;transform-origin:12px 12px;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
+:root[data-theme=dark] .tcore{transform:scale(1.1)}
+:root[data-theme=dark] .tbite{transform:translate(4.5px,-4.5px)}
+:root[data-theme=dark] .trays{transform:rotate(90deg) scale(.4);opacity:0}
+.tsw:hover .trays{transform:rotate(45deg)}
+:root[data-theme=dark] .tsw:hover .tknob{transform:translateX(20px) rotate(340deg)}
+.tlab{display:block;height:20px;overflow:hidden;color:var(--sdim);transition:color .14s linear}
+.tsw:hover .tlab{color:var(--sink)}
+.tlab span{display:block;line-height:20px;transition:transform .55s cubic-bezier(.76,0,.24,1)}
+:root[data-theme=dark] .tlab span{transform:translateY(-100%)}
+/* The new theme spreads from the switch as a growing circle (browsers with view transitions). */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+/* Wall map: a fixed patch of the wall, one dot per card; the card you are on is the square.
+   Pointing at a dot names its project; choosing one takes you there. */
+.mmap{margin-top:auto;display:flex;align-items:flex-end;gap:20px}
+.mgrid{display:grid;grid-template-columns:repeat(7,18px);grid-auto-rows:18px}
+.mgrid button{position:relative;padding:0;width:18px;height:18px}
+.mgrid button::before{content:"";position:absolute;left:50%;top:50%;width:2px;height:2px;margin:-1px 0 0 -1px;background:var(--srest);
+  transition:transform .3s cubic-bezier(.2,.7,.2,1),background-color .14s linear}
+.mgrid button:hover::before{transform:scale(2.5);background:var(--sink)}
+.mgrid button.on::before{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--sink)}
+.mgrid button.on:hover::before{transform:scale(1.25)}
+.mmlab{margin:0 0 1px;display:flex;flex-direction:column;gap:2px;font:400 10px/1.3 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.02em;color:var(--sdim)}
+.mmlab #mmName{color:var(--sink)}
+.min{gap:28px}
 .mfoot :is(a,button){color:var(--sdim);text-decoration:none;transition:color .14s linear}
 .mfoot :is(a,button):hover{color:var(--sink)}
 .menu :is(a,button):focus-visible{outline:1px solid currentColor;outline-offset:4px}
@@ -98,7 +139,8 @@ body.menu-on .menu{pointer-events:auto}
 <button class="mtrig" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span class="mlab" aria-hidden="true"><span>Menu</span><span>Close</span></span><span class="mico" aria-hidden="true"><i></i><i></i></span></button>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="mscrim" data-close></div>
-  <div class="msheet" id="msheet">
+  <div class="mshade" id="mShade"></div>
+  <div class="msheet" id="msheet"><i class="mrule"></i>
     <svg class="medge" id="mEdge" aria-hidden="true" focusable="false"><path/></svg>
     <div class="min" id="mIn">
       <nav class="mlinks" aria-label="Sections">
@@ -107,7 +149,11 @@ body.menu-on .menu{pointer-events:auto}
         <a href="#blog" data-go="blog">Journal</a>
         <a href="#about" data-go="about">About</a>
       </nav>
-      <div class="mfoot"><button type="button" id="mTheme">Dark mode</button><a href="mailto:hello@example.com" data-cursor="external">hello@example.com ↗</a></div>
+      <div class="mmap" id="mMap" aria-hidden="true"><div class="mgrid" id="mGrid"></div><p class="mmlab"><span id="mmName">Pebble</span><span id="mmNum">01 / 07</span></p></div>
+      <div class="mfoot"><button type="button" id="mTheme" class="tsw" role="switch" aria-checked="false" data-cursor="hover">
+        <span class="ttrack" aria-hidden="true"><span class="tknob"><svg viewBox="0 0 24 24"><defs><mask id="tBite"><rect width="24" height="24" fill="#fff"/><circle class="tbite" cx="12" cy="12" r="7.5" fill="#000"/></mask></defs>
+          <circle class="tcore" cx="12" cy="12" r="7" mask="url(#tBite)"/><g class="trays"><path d="M12 1.5v2.6M12 19.9v2.6M1.5 12h2.6M19.9 12h2.6M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg></span></span>
+        <span class="tlab"><span>Light</span><span>Dark</span></span></button><a href="mailto:hello@example.com" data-cursor="external">hello@example.com ↗</a></div>
     </div>
   </div>
 </div>
@@ -121,7 +167,7 @@ body.menu-on .menu{pointer-events:auto}
 /* the wall drops away as a whole when a project opens; behind it is the page colour */
 .diving .wall{will-change:transform}
 .diving .casev{display:block;z-index:35}
-.diving .pills,.diving .hint,.diving .tagline{opacity:0;pointer-events:none}
+.diving .hint,.diving .tagline{opacity:0;pointer-events:none}
 .diving .wall{pointer-events:none}
 .case .wall{display:none}
 .cardw{position:absolute;left:0;top:0;transform-origin:0 0;border-radius:var(--rad,17px);overflow:hidden;background:#232323;backface-visibility:hidden;will-change:transform;contain:layout paint style}
@@ -133,17 +179,15 @@ body.menu-on .menu{pointer-events:auto}
 .card h3{margin:0;font:600 max(16px,calc(24px*var(--ps,1)))/1.1 var(--sans);letter-spacing:-.04em}
 .card .cap .mono{font-size:max(9px,calc(10px*var(--ps,1)))}
 .card .mono{text-align:right;color:var(--onphoto2)}
-.pills{position:fixed;left:50%;bottom:7.5%;transform:translateX(-50%);z-index:30;display:flex;gap:8px;pointer-events:none;transition:opacity .3s}
-.case .pills,.case .tagline,.case .hint{display:none}
+.case .tagline,.case .hint{display:none}
 .hint .ht{display:none}@media (hover:none),(pointer:coarse){.hint .hm{display:none}.hint .ht{display:inline}}
-.pills button{transition:background-color .3s ease,color .3s ease;pointer-events:auto;display:flex;align-items:center;gap:8px;padding:11px 15px 11px 11px;border-radius:22px;background:rgba(255,255,255,.09);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);font-size:13px;color:var(--t1)}
-.pills button:last-child{padding:11px 11px 11px 15px}
-.pills button:hover{background:rgba(255,255,255,.16);color:var(--hi)}
 .tagline{position:fixed;left:20px;bottom:16px;z-index:30;pointer-events:none;color:rgba(255,255,255,.4);display:flex;gap:8px;align-items:center}
 .hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;pointer-events:none;color:rgba(255,255,255,.45);transition:opacity .8s}
 .loader{position:fixed;inset:0;z-index:60;background:#080808;display:block;padding:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;outline:none;transition:opacity .7s ease}
 .loader.done{opacity:0;pointer-events:none}
 .rebus .it{display:inline-block;opacity:0;transform:translateY(.35em)}
+.rebus br.bp{display:none}
+@media(max-width:700px){.rebus br.bw{display:none}.rebus br.bp{display:inline}}
 .loader.in .rebus .it{opacity:1;transform:none}
 .rebus svg{width:.8em;height:.8em;vertical-align:-.06em;margin:0 .06em;overflow:visible}
 .rebus svg path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s cubic-bezier(.65,0,.35,1)}
@@ -193,7 +237,6 @@ body.menu-on .menu{pointer-events:auto}
 .loader.ask .loadbar{opacity:0}
 </style>
 <div class="wallbg"></div><main class="wall" id="wall" data-cursor="drag" aria-label="Projects. Drag, scroll or use the arrow keys to explore."><div class="plane" id="plane"></div></main>
-<div class="pills" id="pills"><button id="wallBack" data-cursor="previous"><span class="ring">←</span>Back</button><button id="wallGo" data-cursor="open">Continue<span class="ring">→</span></button></div>
 <p class="tagline mono" aria-hidden="true">✳ Independent design studio</p>
 <p class="hint mono" id="hint" aria-hidden="true"><span class="hm">Drag to explore · Scroll to move · Enter to open</span><span class="ht">Swipe to explore · Tap to open</span></p>
 <div class="loader" id="loader" tabindex="-1"><div class="lrun"><div class="lstage"><p class="rebus" id="rebus" aria-label="BaseQ Labs designs and builds little things for the world wide web"></p><nav class="pick" id="pick" aria-label="Where to"><button data-go="work" data-cursor="open">Work<span class="ring">→</span></button><button data-go="blog" data-cursor="open">Journal<span class="ring">→</span></button><button data-go="about" data-cursor="open">About<span class="ring">→</span></button></nav><p class="lhint mono" aria-hidden="true"><span id="lcount">01 / 17</span><span>Scroll</span></p></div></div><p class="loadbar mono" id="loadTxt" aria-hidden="true">Loading 0%</p></div>
@@ -300,8 +343,6 @@ body.case{background:#080808;transition:background-color .5s ease}
 :root[data-theme=light] .wall{background:linear-gradient(145deg,#f6f6f6 4%,#dadada 91%)}
 :root[data-theme=light] .cardw{background:#d6d6d6}
 :root[data-theme=light] .tagline,:root[data-theme=light] .hint{color:rgba(0,0,0,.42)}
-:root[data-theme=light] .pills button{background:rgba(255,255,255,.72);color:#262626}
-:root[data-theme=light] .pills button:hover{background:#fff;color:#0e0e0e}
 /* intro */
 :root[data-theme=light] .loader{background:#fafafa}
 :root[data-theme=light] .fly{color:#0e0e0e}
@@ -343,19 +384,22 @@ body.case{background:#080808;transition:background-color .5s ease}
   .foot{grid-template-columns:1fr;padding:65px 24px 110px;gap:40px}
   .tobck{margin-top:40px}
   .backpill{top:58px;left:16px}
-  .pills{left:auto;right:12px;transform:none}
   .bhead .intro,.bhead .meta{margin-left:0}.bhead{padding-top:110px}
   .bgrid{grid-template-columns:1fr}.bcard,.bcard.feat{height:auto;min-height:0;aspect-ratio:var(--ar)}.bhead{height:auto;min-height:360px}
   .rd{padding:56px 24px}.rd .col{margin-left:0}.rd p{font-size:17px}.pq{padding:40px 24px 0}.pq blockquote{margin-left:0}.nextl{margin:0 24px}
+}
+/* Phones: headings and big lines break into even lengths, body text never ends on a lone word. */
+@media(max-width:700px){
+  h1,h1 span,h2,h3,.pq blockquote,.rd p.big,.para p,.foot .copy p,.nextl b,.desc .intro{text-wrap:balance}
+  .rd p,.tblock p,.bcap h3{text-wrap:pretty}
 }
 @media(max-width:520px){
   .casev,.wall{border-radius:16px}
   .mark{top:16px;left:12px}
   .tagline{left:14px}
 }
-/* Phones and touch screens: no hover, so the wall hints and pills make room. */
+/* Phones and touch screens: no hover, so the wall hint moves to the corner. */
 @media(max-width:700px),(hover:none){
-  .pills{bottom:78px}
   .hint{left:16px;transform:none;bottom:28px}
   .tagline{display:none}
 }
@@ -509,13 +553,12 @@ wall.addEventListener('click',e=>{const hit=document.elementFromPoint(e.clientX,
   if(e.pointerType!=='touch'&&fine&&!(e.detail&&moved>5)){const z=edgeZone(e.clientX,e.clientY,hit);if(z){e.preventDefault();glideTo(Math.round(tx/sx),Math.round(ty/sy)+(z==='up'?-1:1));return}}
   const a=(hit||e.target).closest('.card');if(!a)return;e.preventDefault();if(e.detail&&moved>5)return;
   if(asm)return;const w=a.parentElement,c=+w.dataset.c,r=+w.dataset.r;if(c+','+r===litKey)openCase(itemAt(c,r),w);else glideTo(c,r)});
-$('wallBack').onclick=()=>glideTo(Math.round(tx/sx)-1,Math.round(ty/sy));$('wallGo').onclick=()=>openCase(centred(),cells.get(litKey));
 addEventListener('keydown',e=>{if(view!=='wall'||intro||busy||menuOn)return;const k={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key];
   if(k){e.preventDefault();nudge(k[0],k[1])}else if(e.key===' '&&!e.target.closest('button,a')){e.preventDefault();ty+=innerHeight*.85}
   else if(e.key==='Enter'&&!e.target.closest('button,.mtrig,.backpill,.mark,.menu')){e.preventDefault();openCase(centred())}else if(e.key==='Home'){tx=ty=0}});
 // The loop keeps ticking, but the cards are only re-laid while something moves (glide, drag, momentum,
 // the cursor lens, a resize); a wall at rest costs a few comparisons a frame.
-let lastT=performance.now(),px=0,py=0,wallDirty=true,lensPrev=-1,pillsOp='';
+let lastT=performance.now(),px=0,py=0,wallDirty=true,lensPrev=-1;
 function frame(now){const dt=Math.min(40,now-lastT),f=dt/16.67;lastT=now;
   if(view==='wall'){
     if(!dragging&&(Math.abs(vx)>.1||Math.abs(vy)>.1)&&!still){tx+=vx*f;ty+=vy*f;const d=Math.pow(.925,f);vx*=d;vy*=d}
@@ -523,7 +566,6 @@ function frame(now){const dt=Math.min(40,now-lastT),f=dt/16.67;lastT=now;
     const k=still?1:1-Math.pow(.915,f);x+=(tx-x)*k;y+=(ty-y)*k;if(Math.abs(tx-x)<.05)x=tx;if(Math.abs(ty-y)<.05)y=ty;
     const step=Math.hypot(x-px,y-py);px=x;py=y;
     const lt=still?0:lensT/(1+step/40),lk=1-Math.pow(.92,f);lens+=(lt-lens)*lk;if(Math.abs(lt-lens)<.002)lens=lt;
-    const op=Math.hypot(tx-x,ty-y)>40||dragging&&moved>5?'.35':'1';if(op!==pillsOp){pillsOp=op;$('pills').style.opacity=op}
     if(asm&&now>asm.t0+ASM_DUR+800)asm=null,wallDirty=true;
     if(asm||wallDirty||step>0||lens!==lensPrev||!cells.size){wallDirty=false;lensPrev=lens;layoutWall()}}
   requestAnimationFrame(frame)}
@@ -536,13 +578,17 @@ const GLYPH={
  bits:['M3.5 14.5h5v5h-5z','M10 6.5h5v5h-5z','M16 13.5h4.5v4.5H16z'],
  globe:['M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18z','M3 12h18','M12 3c3.2 3.4 3.2 14.6 0 18','M12 3c-3.2 3.4-3.2 14.6 0 18']};
 const RB=[[['g','star'],['w','BaseQ'],['w','Labs'],['g','pencil'],['w','designs']],[['w','and'],['g','hammer'],['w','builds'],['w','little'],['g','bits'],['w','things']],[['w','for'],['w','the'],['w','world'],['w','wide'],['w','web'],['g','globe']]];
+// Where the line turns. Wide screens: three even lines. Phones: five short ones, each opening on its drawing
+// where it can, so no word is left on its own ("✦ BaseQ Labs / ✎ designs and / ⚒ builds little / ⁘ things for the / world wide web ⊕").
+const BR_WIDE=[5,11],BR_PHONE=[3,6,9,13];
 const svgOf=v=>'<svg viewBox="0 0 24 24">'+GLYPH[v].map(p=>'<path pathLength="1" d="'+p+'"/>').join('')+'</svg>';
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 // The intro plays on arrival and again from the Intro tab. It resolves with where the visitor chose to go.
 async function playIntro(first){
   intro=true;const ld=$('loader');ld.className='loader';ld.offsetWidth;
-  let i=0;$('rebus').innerHTML=RB.map(line=>line.map(([k,v])=>{const d=' aria-hidden="true" style="transition-delay:'+(0.12+(i++)*0.1).toFixed(2)+'s"';
-    return k==='w'?'<span class="it w"'+d+'>'+v+'</span>':'<span class="it g" data-g="'+v+'"'+d+'>'+svgOf(v)+'</span>'}).join(' ')).join('<br>');
+  let i=0;$('rebus').innerHTML=RB.flat().map(([k,v],j)=>{const d=' aria-hidden="true" style="transition-delay:'+(0.12+(i++)*0.1).toFixed(2)+'s"';
+    const br=(BR_WIDE.includes(j)?'<br class="bw">':'')+(BR_PHONE.includes(j)?'<br class="bp">':'');
+    return br+(k==='w'?'<span class="it w"'+d+'>'+v+'</span>':'<span class="it g" data-g="'+v+'"'+d+'>'+svgOf(v)+'</span>')}).join(' ');
   const its=[...$('rebus').querySelectorAll('.it')],n=its.length;ld.style.setProperty('--n',n);ld.scrollTop=0;
   setTimeout(()=>its.forEach(w=>w.style.transitionDelay='0s'),still?0:Math.min(2400,600+n*100));
   ld.offsetWidth;ld.classList.add('in');
@@ -901,8 +947,8 @@ let lastY=0;$('casev').addEventListener('scroll',()=>{const y=$('casev').scrollT
 // sheet drawn by its edge with a little resistance; closing, the middle gives way first.
 // Every value is a tween from wherever it is now, so turning round mid-flight just turns round.
 // Nothing runs while the menu is still.
-const menu=$('menu'),sheet=$('msheet'),mIn=$('mIn'),mBtn=$('menuBtn'),mScrim=menu.querySelector('.mscrim'),
-  mLinks=[...menu.querySelectorAll('.mlinks a')],mFoot=menu.querySelector('.mfoot'),mItems=[...mLinks,mFoot],mBody=document.body.classList;
+const menu=$('menu'),sheet=$('msheet'),mShade=$('mShade'),mIn=$('mIn'),mBtn=$('menuBtn'),mScrim=menu.querySelector('.mscrim'),
+  mLinks=[...menu.querySelectorAll('.mlinks a')],mFoot=menu.querySelector('.mfoot'),mItems=[...mLinks,$('mMap'),mFoot],mBody=document.body.classList;
 // Rendering adapts to the device. 2: the whole sheet is clipped by the curve (desktops). 1: the sheet slides on
 // the GPU and only a narrow SVG strip at its edge is redrawn each frame (phones, tablets, 4-core machines).
 // 0: the same slide with a straight edge (2-core or low-memory devices, Data Saver). If an opening or closing
@@ -955,7 +1001,7 @@ function paint(){const w=mW,h=innerHeight,vw=innerWidth,mean=avg(pts);
       mEdgeEl.setAttribute('width',sw);mEdgeEl.setAttribute('viewBox','0 0 '+sw+' '+h);
       mEdgePath.setAttribute('d',curve(Q,'M'+(sw+1)+' 0L'+Q[0][0].toFixed(1)+' 0')+'L'+(sw+1)+' '+h+'Z');mEdgeEl.style.display='block'}
     else mEdgeEl.style.display='none'}
-  mScrim.style.opacity=mean.toFixed(3);
+  mScrim.style.opacity=mean.toFixed(3);mShade.style.opacity=(mean*mean*mean).toFixed(3);
   // the type rides on the sheet: it travels a little with it, and each line settles 12px into place
   mIn.style.transform=mean<1?'translate3d('+((1-mean)*64).toFixed(2)+'px,0,0)':'';
   mItems.forEach((el,i)=>{const t=its[i].v;el.style.opacity=t<1?t.toFixed(3):'';el.style.transform=t<1?'translate3d(0,'+((1-t)*12).toFixed(2)+'px,0)':''});
@@ -973,8 +1019,26 @@ function settle(){
   if(!menuOn){mBody.remove('menu-vis','menu-cover');leave()}}
 function run(){if(still){pts.forEach(p=>p.v=p.to);its.forEach(p=>p.v=p.to);paint();settle();return}if(!mRaf)mRaf=requestAnimationFrame(tick)}
 function setTab(){const k=curKey();mLinks.forEach(a=>{if(a.dataset.go===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
-function themeLabel(){$('mTheme').textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode'}
-function openMenu(){if(menuOn||intro)return;menuOn=true;menuThen=null;setTab();themeLabel();
+function themeLabel(){const d=document.documentElement.dataset.theme==='dark';$('mTheme').setAttribute('aria-checked',d);$('mTheme').setAttribute('aria-label','Dark mode')}
+// Wall map: a fixed 7 x 3 patch of the wall, with the card you are on marked.
+const mGrid=$('mGrid'),mmName=$('mmName'),mmNum=$('mmNum');
+function mapLabel(i){mmName.textContent=P[i].n;mmNum.textContent=String(i+1).padStart(2,'0')+' / '+String(P.length).padStart(2,'0')}
+function drawMap(){let c0=Math.round(tx/sx),r0=Math.round(ty/sy),h='';
+  // on a project page, the square marks that project: the nearest card of it to where the wall was left
+  const pi=P.findIndex(p=>slug(p.n)===shown);
+  if(pi>=0&&itemAt(c0,r0)!==pi){let best=null;for(let r=r0-3;r<=r0+3;r++)for(let c=c0-4;c<=c0+4;c++)if(itemAt(c,r)===pi){const d=Math.hypot(c-c0,r-r0);if(!best||d<best[0])best=[d,c,r]}
+    if(best){c0=best[1];r0=best[2]}}
+  // The map is a fixed 7 x 3 patch of the wall (the wall repeats in patches like it), so the square moves
+  // about inside it, top, bottom, left, right, as you move about the wall, instead of always sitting in the middle.
+  const md=(n,m)=>(n%m+m)%m,cA=c0-md(c0,7),rA=r0-md(r0,3);
+  for(let r=rA;r<=rA+2;r++)for(let c=cA;c<=cA+6;c++){const i=itemAt(c,r);h+='<button type="button" tabindex="-1" data-c="'+c+'" data-r="'+r+'" data-i="'+i+'"'+(c===c0&&r===r0?' class="on"':'')+' data-cursor="hover" aria-label="'+esc(P[i].n)+'"></button>'}
+  mGrid.innerHTML=h;mapLabel(itemAt(c0,r0))}
+mGrid.addEventListener('pointerover',e=>{const b=e.target.closest('button');if(b)mapLabel(+b.dataset.i)});
+mGrid.addEventListener('pointerleave',()=>{const o=mGrid.querySelector('.on');if(o)mapLabel(+o.dataset.i)});
+mGrid.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=+b.dataset.c,r=+b.dataset.r;
+  if(view==='wall'&&!shown)closeMenu(()=>glideTo(c,r));
+  else closeMenu(()=>{x=tx=c*sx;y=ty=r*sy;vx=vy=0;go('')})});
+function openMenu(){if(menuOn||intro)return;menuOn=true;menuThen=null;setTab();themeLabel();drawMap();
   mBody.add('menu-vis','menu-on');mBody.remove('navhide');mBtn.setAttribute('aria-expanded','true');mBtn.setAttribute('aria-label','Close menu');
   aim(true);(menu.querySelector('[aria-current]')||mLinks[0]).focus({preventScroll:true})}
 function closeMenu(then){if(!menuOn)return;menuOn=false;menuThen=then||null;mBody.remove('menu-on');
@@ -984,7 +1048,14 @@ menu.addEventListener('click',e=>{if(e.target.closest('[data-close]')){closeMenu
   const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();const g=a.dataset.go;
   if(g==='work'?view==='wall'&&!shown:g!=='intro'&&shown===g){closeMenu();return}   // already here
   closeMenu(()=>{if(g==='intro')replayIntro();else go(g==='work'?'':g)})});
-$('mTheme').onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}themeLabel()};
+// Switching theme: the switch animates, and the new colours spread out from it in a circle.
+$('mTheme').onclick=e=>{const root=document.documentElement,n=root.dataset.theme==='dark'?'light':'dark';
+  const apply=()=>{root.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}themeLabel()};
+  if(still||!document.startViewTransition){apply();return}
+  const r=$('mTheme').querySelector('.ttrack').getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,
+    R=Math.hypot(Math.max(cx,innerWidth-cx),Math.max(cy,innerHeight-cy));
+  document.startViewTransition(apply).ready.then(()=>root.animate({clipPath:['circle(0px at '+cx+'px '+cy+'px)','circle('+R+'px at '+cx+'px '+cy+'px)']},
+    {duration:850,easing:'cubic-bezier(.76,0,.24,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{})};
 // Escape closes; Tab stays inside the label and the sheet while it is open.
 addEventListener('keydown',e=>{if(!menuOn)return;if(e.key==='Escape'){e.preventDefault();closeMenu();return}
   if(e.key!=='Tab')return;const f=[mBtn,...mLinks,...mFoot.querySelectorAll('a,button')],i=f.indexOf(document.activeElement);
