@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BaseQ</title>
-<meta name="claude:search" content="BaseQ Labs, a small design studio portfolio with work, a journal and an about page. The home page is a dark, curved wall of project cards that you drag, scroll or arrow through, bulging gently like a dome, with a soft flashlight that follows the cursor and darkens the cards around it; each project opens a case-study page of rounded image and text blocks on a dark stage, with images and text resolving from pixel mosaics as you scroll. Similar to studio portfolio sites with a pannable project gallery. Photos and text are placeholders.">
+<meta name="claude:search" content="BaseQ Labs, a small design studio portfolio with work, a journal and an about page. The home page is a dark, curved wall of project cards that you drag, scroll or arrow through, bulging gently like a dome; each project opens a case-study page of rounded image and text blocks on a dark stage, with images and text resolving from pixel mosaics as you scroll. Similar to studio portfolio sites with a pannable project gallery. Photos and text are placeholders.">
 <script>try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}</script>
 <link rel="icon" id="fav" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -118,13 +118,15 @@ body.menu-on .menu{pointer-events:auto}
 .case .wallbg{display:none}
 .wall{position:fixed;inset:4px;overflow:hidden;border-radius:20px;background:linear-gradient(145deg,#262626 4%,#000101 91%);touch-action:none;user-select:none;-webkit-user-select:none}
 .plane{position:absolute;inset:0}
-.diving .casev,.leaving .casev{display:block;z-index:35}
-.diving .pills,.diving .hint,.diving .tagline,.leaving .pills{opacity:0;pointer-events:none}
-.diving .wall,.leaving .wall{pointer-events:none}
+/* the wall drops away as a whole when a project opens; behind it is the page colour */
+.diving .wall{will-change:transform}
+.diving .casev{display:block;z-index:35}
+.diving .pills,.diving .hint,.diving .tagline{opacity:0;pointer-events:none}
+.diving .wall{pointer-events:none}
 .case .wall{display:none}
-.cardw{position:absolute;left:0;top:0;transform-origin:0 0;border-radius:var(--rad,17px);overflow:hidden;background:#232323;backface-visibility:hidden}
+.cardw{position:absolute;left:0;top:0;transform-origin:0 0;border-radius:var(--rad,17px);overflow:hidden;background:#232323;backface-visibility:hidden;will-change:transform;contain:layout paint style}
 .card{position:absolute;inset:0;display:block;color:var(--onphoto);text-decoration:none}
-.card img{position:absolute;left:-3%;top:-3%;width:106%;height:106%;object-fit:cover;display:block;pointer-events:none}
+.card img{position:absolute;left:-3%;top:-3%;width:106%;height:106%;object-fit:cover;display:block;pointer-events:none;will-change:transform}
 .card canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 .card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(128,78,13,0) 55%,rgba(26,16,3,.5))}
 .card .cap{position:absolute;left:calc(20px*var(--ps,1));right:calc(20px*var(--ps,1));bottom:calc(20px*var(--ps,1));z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;pointer-events:none}
@@ -222,7 +224,6 @@ body.case{background:#080808;transition:background-color .5s ease}
 .wide{height:109svh;min-height:480px}
 .row{display:grid;grid-template-columns:43fr 56.8fr;gap:4px;height:82svh;min-height:440px}
 .row.r{grid-template-columns:56.8fr 43fr}
-.row.compact{height:62svh;min-height:380px}
 .tblock{background:#1c1c1c;border-radius:20px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
 .tblock p{margin:0 0 0 50%;font-size:15px;line-height:1.45;letter-spacing:-.005em;color:#b4b4b4;max-width:46ch}
 .tblock p+p{margin-top:14px}
@@ -273,10 +274,6 @@ body.case{background:#080808;transition:background-color .5s ease}
 .bcard{display:block;height:66svh;min-height:380px;color:var(--onphoto);text-decoration:none}
 .bcard.feat{grid-column:1/-1;height:88svh}
 .bcard img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-/* The Work wall's flashlight, cut to each card: one viewport-sized gradient, so the gaps stay light. */
-.bcard .sl{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .65s ease;
-  background:radial-gradient(circle clamp(260px,25vw,420px) at var(--lx,50vw) var(--ly,50vh),rgba(0,0,0,0) 0%,rgba(0,0,0,.07) 30%,rgba(0,0,0,.65) 100%) fixed}
-.bgrid.lit .bcard .sl{opacity:1}
 .bcard::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(128,78,13,0) 50%,rgba(26,16,3,.55))}
 .bcap{position:absolute;left:20px;right:20px;bottom:20px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
 .bcap h3{margin:0;font:600 clamp(22px,2vw,32px)/1.05 var(--sans);letter-spacing:-.04em;max-width:16ch}
@@ -298,12 +295,10 @@ body.case{background:#080808;transition:background-color .5s ease}
 
 
 /* ================= Light mode for the sections that used to be dark-only =================
-   Same structure, paper instead of black: grey type washes to ink instead of to white, and the
-   flashlight leaves the cards it is not on in a pale fog instead of shadow. Panels inside pages stay dark. */
+   Same structure, paper instead of black: grey type washes to ink instead of to white. Panels inside pages stay dark. */
 :root[data-theme=light] body,:root[data-theme=light] .wallbg,:root[data-theme=light] body.case{background:#e2e2e2}
 :root[data-theme=light] .wall{background:linear-gradient(145deg,#f6f6f6 4%,#dadada 91%)}
 :root[data-theme=light] .cardw{background:#d6d6d6}
-:root[data-theme=light] .bcard .sl{background:radial-gradient(circle clamp(260px,25vw,420px) at var(--lx,50vw) var(--ly,50vh),rgba(250,250,250,0) 0%,rgba(250,250,250,.08) 30%,rgba(250,250,250,.72) 100%) fixed}
 :root[data-theme=light] .tagline,:root[data-theme=light] .hint{color:rgba(0,0,0,.42)}
 :root[data-theme=light] .pills button{background:rgba(255,255,255,.72);color:#262626}
 :root[data-theme=light] .pills button:hover{background:#fff;color:#0e0e0e}
@@ -339,7 +334,7 @@ body.case{background:#080808;transition:background-color .5s ease}
   .desc h1{font-size:23px}
   .logo{min-height:260px}
   .fig,.wide,.hero>.fig{height:auto;min-height:0;aspect-ratio:var(--ar,16/9)}
-  .row,.row.r,.row.compact,.portraits{grid-template-columns:1fr;height:auto;min-height:0}
+  .row,.row.r,.portraits{grid-template-columns:1fr;height:auto;min-height:0}
   .tblock{min-height:380px;gap:48px;padding:24px}
   .tblock p{margin-left:0;max-width:none;font-size:15px}
   .tblock h2{max-width:75%;font-size:22px}
@@ -443,15 +438,16 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 const wall=$('wall'),plane=$('plane');let W=innerWidth,H=innerHeight,cw=1,ch=1,gap=4,sx=1,sy=1;
 let x=0,y=0,tx=0,ty=0,vx=0,vy=0,dragging=false,moved=0,litKey='',intro=true;
 let mx=-1e4,my=-1e4,lens=0,lensT=0,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
-const cells=new Map();
+const cells=new Map(),parked=new Map();
 // When the wall is hidden behind another page it measures 0x0; fall back to the window so the grid never collapses.
 function sizes(){const r=wall.getBoundingClientRect();W=r.width||innerWidth-8;H=r.height||innerHeight-8;cw=Math.min(560,Math.max(245,innerWidth/3.12));ch=cw*1.087;gap=Math.max(4,cw*.014);sx=cw+gap;sy=ch+gap;
   wall.style.setProperty('--rad',(cw*.036).toFixed(1)+'px');wall.style.setProperty('--ps',(cw/458).toFixed(3))}
 const itemAt=(c,r)=>((c+r*3)%P.length+P.length)%P.length;
-function cardEl(c,r){const k=c+','+r;let e=cells.get(k);if(e)return e;const p=P[itemAt(c,r)];
+function cardEl(c,r){const k=c+','+r;let e=cells.get(k);if(e)return e;
+  e=parked.get(k);if(e){parked.delete(k);plane.appendChild(e);cells.set(k,e);return e}const p=P[itemAt(c,r)];
   e=document.createElement('div');e.className='cardw';e.dataset.c=c;e.dataset.r=r;
   e.innerHTML='<a class="card" href="#'+slug(p.n)+'" draggable="false" data-cursor="drag"><img alt="" draggable="false" src="'+V(p.s[0])+'"><span class="cap"><h3>'+esc(p.n)+'</h3><span class="mono">'+p.cr.map(esc).join('<br>')+'</span></span></a>';
-  plane.appendChild(e);cells.set(k,e);e._new=true;return e}
+  plane.appendChild(e);cells.set(k,e);return e}
 function warp(px,py){const cx=W/2,cy=H/2,nx=(px-cx)/cx,ny=(py-cy)/cy,k=1+.15*(nx*nx+ny*ny);let qx=cx+(px-cx)*k,qy=cy+(py-cy)*k;
   if(lens>.001){const dx=qx-mx,dy=qy-my,sig=sx*.75,g=Math.exp(-(dx*dx+dy*dy)/(2*sig*sig))*.25*lens;qx+=dx*g;qy+=dy*g}return[qx,qy]}
 // Square-to-quad homography, written out for CSS matrix3d (column-major).
@@ -460,26 +456,37 @@ function quad(w,h,p){const[x0,y0]=p[0],[x1,y1]=p[1],[x2,y2]=p[2],[x3,y3]=p[3];
   const g=den?(dx3*dy2-dx2*dy3)/den:0,hh=den?(dx1*dy3-dx3*dy1)/den:0;
   const a=x1-x0+g*x1,b=x3-x0+hh*x3,d=y1-y0+g*y1,e=y3-y0+hh*y3;
   return 'matrix3d('+[a/w,d/w,0,g/w,b/h,e/h,0,hh/h,0,0,1,0,x0,y0,0,1].map(v=>+v.toFixed(6)).join(',')+')'}
-function layoutWall(){
+function layoutWall(){const now=performance.now();
   const c0=Math.floor((x-W/2)/sx)-2,c1=Math.ceil((x+W/2)/sx)+2,r0=Math.floor((y-H/2)/sy)-2,r1=Math.ceil((y+H/2)/sy)+2;
   const keep=new Set(),cc=Math.round(x/sx),cr=Math.round(y/sy);
   for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){
     const l=c*sx-x+W/2-cw/2,t=r*sy-y+H/2-ch/2;
     // the bulge would push cards off screen early, so cull on the warped box
-    const p=[warp(l,t),warp(l+cw,t),warp(l+cw,t+ch),warp(l,t+ch)];
+    let p=[warp(l,t),warp(l+cw,t),warp(l+cw,t+ch),warp(l,t+ch)];
     const minx=Math.min(p[0][0],p[3][0]),maxx=Math.max(p[1][0],p[2][0]),miny=Math.min(p[0][1],p[1][1]),maxy=Math.max(p[2][1],p[3][1]);
     if(maxx<-40||minx>W+40||maxy<-40||miny>H+40)continue;
     const e=cardEl(c,r);keep.add(c+','+r);
+    if(asm){const a=asmOf(c,r,now),qx=(p[0][0]+p[2][0])/2,qy=(p[0][1]+p[2][1])/2;
+      p=p.map(([X,Y])=>[qx+(X-qx)*a.s+a.ox,qy+(Y-qy)*a.s+a.oy]);e.style.opacity=a.o<1?a.o.toFixed(3):''}else if(e.style.opacity)e.style.opacity='';
     e.style.width=cw+'px';e.style.height=ch+'px';e.style.transform=quad(cw,ch,p);
     // image drifts a little towards the cursor
     const im=e.firstChild.firstChild,ccx=(p[0][0]+p[2][0])/2,ccy=(p[0][1]+p[2][1])/2;
     const ix=Math.max(-1,Math.min(1,(mx-ccx)/sx))*12*lens,iy=Math.max(-1,Math.min(1,(my-ccy)/sy))*12*lens;
     im.style.transform='translate3d('+ix.toFixed(2)+'px,'+iy.toFixed(2)+'px,0)';
     const lit=c===cc&&r===cr,a=e.firstChild;a.dataset.cursor=lit?'open':'drag';
-    if(e._new){e._new=false;if(!intro)pixelReveal(a,V(P[itemAt(c,r)].s[0]),40)}}
-  cells.forEach((e,k)=>{if(!keep.has(k)){e.remove();cells.delete(k)}});
+  }
+  cells.forEach((e,k)=>{if(!keep.has(k)){e.remove();cells.delete(k);parked.set(k,e);if(parked.size>60)parked.delete(parked.keys().next().value)}});
   litKey=cc+','+cr}
 const centred=()=>itemAt(Math.round(x/sx),Math.round(y/sy));
+// Assembly, when the wall arrives (after the intro, or coming back from a page): every card flies in from
+// off screen along the line from the centre through its own place, small and dark, and locks into the grid.
+// The middle card comes first, from the top right; the rest follow by how far out they sit.
+let asm=null;const ASM_DUR=1250;
+function assemble(hold){if(still){asm=null;return}asm={t0:hold?Infinity:performance.now(),c:Math.round(tx/sx),r:Math.round(ty/sy)};wallDirty=true}
+function assembleGo(){if(asm){asm.t0=performance.now();wallDirty=true}}
+function asmOf(c,r,now){const dc=c-asm.c,dr=r-asm.r,d=Math.hypot(dc,dr),delay=d*95+(((c*7+r*13)%4+4)%4)*30;
+  let q=(now-asm.t0-delay)/ASM_DUR;q=q<0?0:q>1?1:q;const e=1-Math.pow(1-q,4),ux=d?dc/d:.78,uy=d?dr/d:-.62,far=Math.max(W,H)*.8*(1-e);
+  return{ox:ux*far,oy:uy*far,s:.58+.42*e,o:Math.min(1,q*2.4)}}
 function nudge(dc,dr){tx+=dc*sx*.7;ty+=dr*sy*.7}
 function glideTo(c,r){tx=c*sx;ty=r*sy}
 // The top and bottom bands of the wall step one row up or down; the cursor shows an arrow there.
@@ -501,7 +508,7 @@ wall.addEventListener('pointerup',endDrag);wall.addEventListener('pointercancel'
 wall.addEventListener('click',e=>{const hit=document.elementFromPoint(e.clientX,e.clientY);
   if(e.pointerType!=='touch'&&fine&&!(e.detail&&moved>5)){const z=edgeZone(e.clientX,e.clientY,hit);if(z){e.preventDefault();glideTo(Math.round(tx/sx),Math.round(ty/sy)+(z==='up'?-1:1));return}}
   const a=(hit||e.target).closest('.card');if(!a)return;e.preventDefault();if(e.detail&&moved>5)return;
-  const w=a.parentElement,c=+w.dataset.c,r=+w.dataset.r;if(c+','+r===litKey)openCase(itemAt(c,r),w);else glideTo(c,r)});
+  if(asm)return;const w=a.parentElement,c=+w.dataset.c,r=+w.dataset.r;if(c+','+r===litKey)openCase(itemAt(c,r),w);else glideTo(c,r)});
 $('wallBack').onclick=()=>glideTo(Math.round(tx/sx)-1,Math.round(ty/sy));$('wallGo').onclick=()=>openCase(centred(),cells.get(litKey));
 addEventListener('keydown',e=>{if(view!=='wall'||intro||busy||menuOn)return;const k={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key];
   if(k){e.preventDefault();nudge(k[0],k[1])}else if(e.key===' '&&!e.target.closest('button,a')){e.preventDefault();ty+=innerHeight*.85}
@@ -511,12 +518,14 @@ addEventListener('keydown',e=>{if(view!=='wall'||intro||busy||menuOn)return;cons
 let lastT=performance.now(),px=0,py=0,wallDirty=true,lensPrev=-1,pillsOp='';
 function frame(now){const dt=Math.min(40,now-lastT),f=dt/16.67;lastT=now;
   if(view==='wall'){
-    if(!dragging&&(Math.abs(vx)>.1||Math.abs(vy)>.1)&&!still){tx+=vx*f;ty+=vy*f;const d=Math.pow(.9,f);vx*=d;vy*=d}
-    const k=still?1:1-Math.pow(.9,f);x+=(tx-x)*k;y+=(ty-y)*k;if(Math.abs(tx-x)<.05)x=tx;if(Math.abs(ty-y)<.05)y=ty;
+    if(!dragging&&(Math.abs(vx)>.1||Math.abs(vy)>.1)&&!still){tx+=vx*f;ty+=vy*f;const d=Math.pow(.925,f);vx*=d;vy*=d}
+    // a softer follow than before: the wall trails the input a little and settles without a snap
+    const k=still?1:1-Math.pow(.915,f);x+=(tx-x)*k;y+=(ty-y)*k;if(Math.abs(tx-x)<.05)x=tx;if(Math.abs(ty-y)<.05)y=ty;
     const step=Math.hypot(x-px,y-py);px=x;py=y;
     const lt=still?0:lensT/(1+step/40),lk=1-Math.pow(.92,f);lens+=(lt-lens)*lk;if(Math.abs(lt-lens)<.002)lens=lt;
     const op=Math.hypot(tx-x,ty-y)>40||dragging&&moved>5?'.35':'1';if(op!==pillsOp){pillsOp=op;$('pills').style.opacity=op}
-    if(wallDirty||step>0||lens!==lensPrev||!cells.size){wallDirty=false;lensPrev=lens;layoutWall()}}
+    if(asm&&now>asm.t0+ASM_DUR+800)asm=null,wallDirty=true;
+    if(asm||wallDirty||step>0||lens!==lensPrev||!cells.size){wallDirty=false;lensPrev=lens;layoutWall()}}
   requestAnimationFrame(frame)}
 // Intro: preload what is on screen, then the cards resolve from the centre outwards.
 // ---------- Opening: a rebus of the studio line while the photos load ----------
@@ -584,21 +593,21 @@ async function playIntro(first){
     await wait(650)}
   ld.classList.add('done');intro=false;setTimeout(()=>{if(ld.classList.contains('done'))ld.classList.add('gone')},800);
   return dest}
-async function startWall(){sizes();layoutWall();
+async function startWall(){sizes();assemble(true);layoutWall();
   const dest=await playIntro(true);
-  [...cells.values()].map(e=>{const r=e.getBoundingClientRect();return[e,Math.hypot(r.left+r.width/2-W/2,r.top+r.height/2-H/2)]}).sort((a,b)=>a[1]-b[1])
-    .forEach(([e,d])=>{const c=+e.dataset.c,r=+e.dataset.r;pixelReveal(e.firstChild,V(P[itemAt(c,r)].s[0]),Math.min(900,d*.9))});
+  if(location.hash.slice(1))asm=null,wallDirty=true;else assembleGo();
   if(dest&&dest!=='work')go(dest);
   setTab();
   setTimeout(()=>$('hint').style.opacity=0,4200)}
-async function replayIntro(){if(busy||intro)return;const dest=await playIntro(false);if(dest)go(dest==='work'?'':dest)}
+async function replayIntro(){if(busy||intro)return;const onWall=view==='wall';if(onWall)setTimeout(()=>{if(intro)assemble(true)},700);
+  const dest=await playIntro(false);if(onWall&&asm)assembleGo();if(dest)go(dest==='work'?'':dest)}
 
 // ---------- Project case studies ----------
 // One recipe of blocks, the same order for every project. Placeholder text marks what to write.
 function caseHTML(p,i){
   const meta='<dl class="meta mono"><dt>Client</dt><dd>'+esc(p.n)+'</dd><dt>Field</dt><dd>'+esc(p.d)+'</dd><dt>Services</dt><dd>'+p.cr.map((c,i)=>esc(i?c.toLowerCase():c)).join(', ')+'</dd><dt>Year</dt><dd>'+esc(p.y)+'</dd></dl>';
   const lede=p.t.replace(/^Placeholder:\s*/,'').replace(/^./,c=>c.toUpperCase());
-  const pool=[p.s[1],p.s[2],p.x[0],p.s[3],p.x[1],p.x[2],p.s[0]];let k=0;const nextImg=()=>L(pool[k++%pool.length]);
+  const pool=[p.s[1],p.x[0],p.s[2],p.x[1],p.s[3]];let k=0;const nextImg=()=>L(pool[k++%pool.length]);
   const fig=(src,cls)=>'<figure class="fig'+(cls?' '+cls:'')+'" style="--ar:'+(src.includes('/v')?'900/1250':'16/9')+'" data-px="'+src+'"><img alt="" src="'+src+'"></figure>';
   const wide=()=>fig(nextImg(),'wide');
   const tb=(h,ps)=>'<div class="tblock"><div>'+ps.map(t=>'<p class="dz">'+t+'</p>').join('')+'</div><h2 class="dz">'+h+'</h2></div>';
@@ -611,16 +620,11 @@ function caseHTML(p,i){
      '<div class="logo" style="background:'+p.lg+';color:'+p.ink+'"><b class="dz">'+esc(p.n.charAt(0))+'✳</b></div></div></div>'+
    wide()+
    row('l','Placeholder: what stayed, and what changed.',['Placeholder: what was already there, and what the work needed to do with it.','Placeholder: the one decision that shaped everything else.'])+
-   wide()+
    para(['Placeholder: a few plain sentences on how the identity works, what it leaves out, and why.','Placeholder: the detail people notice second, after the first impression lands.'])+
    wide()+
    row('r','Placeholder: a short, confident line about the system.',['Placeholder: how the parts fit together, from the mark to the smallest label.'])+
    '<div class="portraits">'+fig(V(p.s[2]))+fig(V(p.s[3]))+'</div>'+
-   para(['Placeholder: the practical side, from print to the smallest screen.','Placeholder: what looks simple is carefully controlled.'])+
-   wide()+wide()+
-   row('r','Placeholder: one line on how it lives day to day.',['Placeholder: where people meet it most often.'],'compact')+
-   wide()+
-   para(['Placeholder: what the work set out to prove, in a sentence or two.','Placeholder: one more line before the close.'])+
+   para(['Placeholder: the practical side, from print to the smallest screen.','Placeholder: what the work set out to prove, in a sentence or two.'])+
    wide()+
    '<footer class="foot"><div class="copy"><p class="dz">Placeholder: where the project stands now.</p><p class="dz">Placeholder: one more line to close.</p>'+
      back('','Back to work')+'</div><div>'+meta+'</div></footer></article>'}
@@ -638,7 +642,7 @@ const PI=id=>'img/p'+id+'.jpg';
 const figT=(src,cls,ar)=>'<figure class="fig'+(cls?' '+cls:'')+'" style="--ar:'+(ar||'16/9')+'" data-px="'+src+'"><img alt="" src="'+src+'"></figure>';
 const back=(to,label)=>'<a class="tobck" href="#'+to+'" data-to="'+to+'" data-cursor="previous"><span class="ring">←</span>'+label+'</a>';
 function blogHTML(){
-  const card=(p,i)=>'<a class="fig bcard'+(i===0?' feat':'')+'" href="#blog/'+slug(p.n)+'" data-cursor="open" style="--ar:'+(i===0?'16/9':'4/3')+'" data-d="'+i*70+'" data-px="'+PI(p.s[0])+'"><img alt="" src="'+PI(p.s[0])+'"><span class="sl"></span><span class="bcap"><h3>'+esc(p.n)+'</h3><span class="mono">'+esc(p.d)+'<br>'+esc(p.y)+'<br>'+esc(p.r)+'</span></span></a>';
+  const card=(p,i)=>'<a class="fig bcard'+(i===0?' feat':'')+'" href="#blog/'+slug(p.n)+'" data-cursor="open" style="--ar:'+(i===0?'16/9':'4/3')+'" data-d="'+i*70+'" data-px="'+PI(p.s[0])+'"><img alt="" src="'+PI(p.s[0])+'"><span class="bcap"><h3>'+esc(p.n)+'</h3><span class="mono">'+esc(p.d)+'<br>'+esc(p.y)+'<br>'+esc(p.r)+'</span></span></a>';
   return '<article class="cp"><section class="desc bhead"><div><p class="intro dz">Placeholder: a line on what the journal is for, notes from the studio, essays, and things learned along the way.</p>'+
     '<dl class="meta mono"><dt>Posts</dt><dd>'+B.length+'</dd><dt>Topics</dt><dd>Process, type, tools, reading</dd><dt>Updated</dt><dd>'+esc(B[0].y)+'</dd></dl></div>'+
     '<h1 class="dz">Journal<span>Notes, essays and things I am learning.</span></h1></section>'+
@@ -683,29 +687,23 @@ function aboutHTML(){
       '<p><a class="mlink" href="mailto:hello@example.com" data-cursor="external">hello@example.com ↗</a></p>'+
       '<a class="scont" href="#" data-to="" data-cursor="open">See the work<span class="ring">→</span></a></div></section></article>'}
 
-// The journal grid borrows the wall's light: a flashlight that follows the cursor and photos that lean towards it.
-let journalY=0;
+// The journal photos lean a little towards the cursor, as the wall's do.
+let journalY=0,leaning=false;
 function journalMove(e){const g=$('casev').querySelector('.bgrid');if(!g||e.pointerType!=='mouse'||!fine||still||busy)return;
   const over=e.target.closest&&e.target.closest('.bgrid');
-  if(!over){if(g.classList.contains('lit'))journalLeave(g);return}
-  g.classList.add('lit');g.style.setProperty('--lx',e.clientX+'px');g.style.setProperty('--ly',e.clientY+'px');
-  g.querySelectorAll('.bcard').forEach(c=>{const r=c.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,R=r.width*1.5,
+  if(!over){if(leaning)journalLeave(g);return}
+  leaning=true;g.querySelectorAll('.bcard').forEach(c=>{const r=c.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,R=r.width*1.5,
     f=Math.exp(-((e.clientX-cx)**2+(e.clientY-cy)**2)/(R*R)),ix=Math.max(-1,Math.min(1,(e.clientX-cx)/r.width))*12*f,iy=Math.max(-1,Math.min(1,(e.clientY-cy)/r.height))*12*f;
     c.querySelector('img').style.transform='translate3d('+ix.toFixed(1)+'px,'+iy.toFixed(1)+'px,0) scale(1.04)'})}
-function journalLeave(g){g.classList.remove('lit');g.querySelectorAll('.bcard img').forEach(i=>i.style.transform='')}
+function journalLeave(g){leaning=false;g.querySelectorAll('.bcard img').forEach(i=>i.style.transform='')}
 $('casev').addEventListener('pointermove',journalMove,{passive:true});
-$('casev').addEventListener('scroll',()=>{const g=$('casev').querySelector('.bgrid.lit');if(g)journalLeave(g)},{passive:true});
+$('casev').addEventListener('scroll',()=>{const g=leaning&&$('casev').querySelector('.bgrid');if(g)journalLeave(g)},{passive:true});
 $('casev').addEventListener('pointerleave',()=>{const g=$('casev').querySelector('.bgrid');if(g)journalLeave(g)});
-// Into a post: the card breaks into pixels, the journal pushes towards it, and the post rises.
-async function divePost(card,h){busy=true;const cv=$('casev'),art=cv.querySelector('.cp'),g=art.querySelector('.bgrid');if(g)journalLeave(g);journalY=cv.scrollTop;
-  pixelOut(card,card.querySelector('img').getAttribute('src'));
-  const ar=art.getBoundingClientRect(),cr=card.getBoundingClientRect();
-  art.style.transformOrigin=(cr.left+cr.width/2-ar.left)+'px '+(cr.top+cr.height/2-ar.top)+'px';
-  art.style.transition='transform .65s cubic-bezier(.7,0,.84,0) .15s,opacity .4s ease .5s';art.style.transform='scale(2.8)';art.style.opacity='0';
-  await wait(900);render(h);arrive(h);
-  const na=cv.querySelector('.cp');na.style.transition='none';na.style.transform='translateY(14vh)';na.style.opacity='0';na.offsetWidth;
-  na.style.transition='transform .95s '+ease+',opacity .5s ease';na.style.transform='none';na.style.opacity='1';
-  await wait(960);na.style.transition=na.style.transform=na.style.opacity='';busy=false}
+// Into a post: exactly the way into a project (see dive), with the journal page as the scene.
+function divePost(card,h){const cv=$('casev'),art=cv.querySelector('.cp'),g=art.querySelector('.bgrid');if(g)journalLeave(g);journalY=cv.scrollTop;
+  const tiles=[...art.querySelectorAll('.bcard')].filter(c=>{const r=c.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}).map(c=>[c,c.querySelector('img').getAttribute('src')]);
+  cv.style.overflow='hidden';
+  return dive(art,cv,card,tiles,h,()=>{cv.style.transition='none';cv.style.transform=cv.style.overflow=''})}
 // Back to the journal: the grid comes back together from slightly too close.
 async function settleJournal(h){busy=true;const cv=$('casev'),old=cv.querySelector('.cp');
   old.style.transition='transform .45s '+ease+',opacity .35s ease';old.style.transform='translateY(8vh)';old.style.opacity='0';
@@ -833,18 +831,29 @@ function pageFor(h){const i=P.findIndex(p=>slug(p.n)===h);if(i>=0)return{html:()
   if(h.startsWith('blog/')){const j=B.findIndex(p=>slug(p.n)===h.slice(5));if(j>=0)return{html:()=>postHTML(j),title:B[j].n}}return null}
 function render(h){const pg=pageFor(h),cv=$('casev');cv.innerHTML=pg.html();cv.scrollTop=0;splitWash(cv);storySetup();cv.querySelectorAll('[data-px],.dz').forEach(el=>io.observe(el));requestAnimationFrame(updateWash);document.title=pg.title+' · BaseQ Labs'}
 function arrive(h){shown=h;view='case';document.body.classList.add('case');if(location.hash.slice(1)!==h)location.hash=h;setTab();markUpdate();if(story&&h==='about')storyIn()}
-// Dive in: the card breaks into pixels, the wall pushes towards it, and the project page rises from below.
-async function openCase(i,w){const sl=slug(P[i].n);w=w||cells.get(litKey);if(busy)return;pending=sl;
+// Into a page, the studio way. A short beat, then the whole view pushes in towards what you picked while every
+// picture in sight breaks into growing pixels; then the scene drops out of the frame and the page arrives on
+// the empty stage. scene zooms, frame falls, tiles are [box, image] pairs to pixelate (the picked one first).
+async function dive(scene,frame_,pick,tiles,h,after){busy=true;const cv=$('casev');
+  const fr=scene.getBoundingClientRect(),pr=pick.getBoundingClientRect();
+  scene.style.transformOrigin=(pr.left+pr.width/2-fr.left)+'px '+(pr.top+pr.height/2-fr.top)+'px';
+  scene.style.transition='transform 1.05s cubic-bezier(.6,0,.3,1) .12s';scene.style.transform='scale(3.1)';
+  tiles.forEach(([b,src],i)=>setTimeout(()=>pixelOut(b,src),200+(b===pick?0:60+i*15)));
+  await wait(880);
+  const drop=frame_.getBoundingClientRect().height*1.04;
+  frame_.style.transition='transform .62s cubic-bezier(.7,0,.84,0)';frame_.style.transform='translate3d(0,'+drop+'px,0)';
+  await wait(700);
+  render(h);if(after)after();cv.style.transition='none';cv.style.opacity='0';cv.style.transform='translate3d(0,28px,0)';
+  if(document.body.classList.contains('diving'))arriveFromRise();else arrive(h);
+  cv.offsetWidth;cv.style.transition='opacity .5s ease,transform .8s cubic-bezier(.2,.7,.2,1)';cv.style.opacity='1';cv.style.transform='none';
+  await wait(820);cv.style.transition=cv.style.opacity=cv.style.transform='';busy=false}
+async function openCase(i,w){const sl=slug(P[i].n);w=w||cells.get(litKey);if(busy||asm)return;pending=sl;
   if(view!=='wall'){go(sl);return}
   if(still||!w){render(sl);arrive(sl);return}
-  busy=true;view='dive';const cv=$('casev');
-  render(sl);cv.style.transition='none';cv.style.transform='translateY(102%)';document.body.classList.add('diving');
-  pixelOut(w.firstChild,V(P[i].s[0]));
-  const wr=wall.getBoundingClientRect(),cr=w.getBoundingClientRect();
-  plane.style.transformOrigin=(cr.left+cr.width/2-wr.left)+'px '+(cr.top+cr.height/2-wr.top)+'px';
-  plane.style.transition='transform .65s cubic-bezier(.7,0,.84,0) .15s,opacity .4s ease .5s';plane.style.transform='scale(2.8)';plane.style.opacity='0';
-  await wait(260);cv.offsetWidth;cv.style.transition='transform .95s '+ease;cv.style.transform='none';
-  await wait(980);finishRise()}
+  view='dive';$('casev').style.opacity='0';document.body.classList.add('diving');
+  const tiles=[w,...[...cells.values()].filter(e=>{if(e===w)return false;const r=e.getBoundingClientRect();return r.right>0&&r.left<innerWidth&&r.bottom>0&&r.top<innerHeight})]
+    .map(e=>[e.firstChild,V(P[itemAt(+e.dataset.c,+e.dataset.r)].s[0])]);
+  await dive(plane,wall,w.firstChild,tiles,sl,()=>{wall.style.transition='none';wall.style.transform='';resetPlane()})}
 // From the wall to the journal or about: no pixels, the wall eases back and the page rises.
 async function risePage(h){busy=true;view='dive';const cv=$('casev');
   render(h);cv.style.transition='none';cv.style.transform='translateY(102%)';document.body.classList.add('diving');
@@ -862,24 +871,21 @@ function go(h){if(busy||h===shown&&(h===''?view==='wall':view==='case'))return;p
   if(view==='wall'){if(i>=0)openCase(i);else if(still){render(h);arrive(h)}else risePage(h)}
   else if(!still&&h==='blog'&&shown.startsWith('blog/'))settleJournal(h);else swapPage(h)}
 function resetPlane(){plane.style.transition='none';plane.style.transform=plane.style.opacity='';plane.querySelectorAll('canvas').forEach(c=>c.remove());plane.offsetWidth;plane.style.transition=''}
-// Back to the wall: the page falls away and the wall settles back into place.
+// Back to the wall: the page steps back and fades, and the wall assembles again, card by card.
 async function closeCase(){if(busy)return;if(still||view!=='case'){showWall();history.pushState(null,'',location.pathname+location.search);return}
-  busy=true;const cv=$('casev');view='wall';markUpdate();
-  document.body.classList.add('leaving');document.body.classList.remove('case');rebuildWall();
-  plane.style.transition='none';plane.style.transform='scale(1.12)';plane.style.opacity='.4';plane.offsetWidth;
-  plane.style.transition='transform 1s cubic-bezier(.2,.7,.2,1) .2s,opacity .7s ease .2s';plane.style.transform='none';plane.style.opacity='1';
-  cv.style.transition='transform .8s '+ease;cv.style.transform='translateY(102%)';
-  await wait(820);history.pushState(null,'',location.pathname+location.search);
-  document.body.classList.remove('leaving');showWall();cv.style.transition=cv.style.transform='';resetPlane();busy=false}
+  busy=true;const cv=$('casev');
+  cv.style.transition='opacity .38s ease,transform .5s '+ease;cv.style.opacity='0';cv.style.transform='translate3d(0,4vh,0)';
+  await wait(400);history.pushState(null,'',location.pathname+location.search);
+  assemble();showWall();cv.style.transition=cv.style.opacity=cv.style.transform='';busy=false}
 function pixelOut(box,src){const w=box.clientWidth,h=box.clientHeight,c=document.createElement('canvas');c.width=w;c.height=h;c.style.zIndex=3;box.appendChild(c);const g=c.getContext('2d');
   loadImg(src).then(im=>{if(!im)return;const ia=im.naturalWidth/im.naturalHeight,ba=w/h;let sw,sh,sx,sy;
     if(ia>ba){sh=im.naturalHeight;sw=sh*ba;sx=(im.naturalWidth-sw)/2;sy=0}else{sw=im.naturalWidth;sh=sw/ba;sx=0;sy=(im.naturalHeight-sh)/2}
-    const o=document.createElement('canvas'),og=o.getContext('2d');[3,6,12,22,36,56].forEach((s,k)=>setTimeout(()=>{const cw=Math.max(1,Math.round(w/s)),ch=Math.max(1,Math.round(h/s));
-      o.width=cw;o.height=ch;og.drawImage(im,sx,sy,sw,sh,0,0,cw,ch);g.imageSmoothingEnabled=false;g.drawImage(o,0,0,cw,ch,0,0,w,h)},k*80))})}
+    const o=document.createElement('canvas'),og=o.getContext('2d');[3,5,8,12,17,24,32,44,58].forEach((s,k)=>setTimeout(()=>{const cw=Math.max(1,Math.round(w/s)),ch=Math.max(1,Math.round(h/s));
+      o.width=cw;o.height=ch;og.drawImage(im,sx,sy,sw,sh,0,0,cw,ch);g.imageSmoothingEnabled=false;g.drawImage(o,0,0,cw,ch,0,0,w,h)},k*70))})}
 function showWall(){story=null;requestAnimationFrame(markUpdate);requestAnimationFrame(rebuildWall);document.body.classList.remove('navhide');view='wall';shown='';document.body.classList.remove('case');$('casev').innerHTML='';document.title='BaseQ Labs';setTab()}
 // Browser back/forward and typed links: no animation, just go there.
 function route(){if(busy)return;const h=location.hash.slice(1);if(h===shown&&(h?view==='case':view==='wall'))return;
-  if(h&&pageFor(h)){render(h);arrive(h)}else showWall()}
+  if(h&&pageFor(h)){render(h);arrive(h)}else{if(view==='case')assemble();showWall()}}
 addEventListener('hashchange',route);
 const nav=to=>e=>{e.preventDefault();go(to)};
 $('backPill').onclick=e=>{e.preventDefault();go(shown.startsWith('blog/')?'blog':'')};
@@ -987,7 +993,7 @@ addEventListener('resize',()=>{if(mBody.contains('menu-vis')){mW=mIn.offsetWidth
 paint();
 $('casev').addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const h=a.dataset.to!==undefined?a.dataset.to:a.getAttribute('href').slice(1);
   if(a.classList.contains('bcard')&&!still&&!busy&&pageFor(h)){pending=h;divePost(a,h)}else go(h)});
-function rebuildWall(){sizes();cells.forEach(e=>e.remove());cells.clear();wallDirty=true}
+function rebuildWall(){sizes();cells.forEach(e=>e.remove());cells.clear();parked.clear();wallDirty=true}
 addEventListener('resize',()=>{rebuildWall();fine=matchMedia('(hover:hover) and (pointer:fine)').matches});
 // ---------- Cursor: a small circle and precision dot that morphs with context ----------
 // Opt in anywhere with data-cursor="hover|open|external|previous|drag|native|default"; up/down come from the wall's edge bands (drag becomes grabbing while pressed).
@@ -1008,7 +1014,7 @@ const BaseQCursor=(()=>{
     el.classList.toggle('sym',!!sy);syms.forEach(g=>g.classList.toggle('on',g.dataset.sym===sy));el.classList.toggle('hid',st==='native')}
   // One place decides the cursor, in this order: page transition, dragging, wall edge bands, data-cursor, links, text fields.
   function resolve(){const b=document.body.classList;
-    if(b.contains('diving')||b.contains('leaving')||typeof busy!=='undefined'&&busy)return'default';
+    if(b.contains('diving')||typeof busy!=='undefined'&&busy)return'default';
     if(pressing&&typeof dragging!=='undefined'&&dragging&&moved>4)return'grabbing';
     const t=document.elementFromPoint(x,y);if(!t)return'default';
     const z=!pressing&&typeof edgeZone==='function'&&edgeZone(x,y,t);if(z)return z;
