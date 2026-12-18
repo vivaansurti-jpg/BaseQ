@@ -7,16 +7,27 @@
 <meta name="claude:search" content="BaseQ Labs, a small design studio portfolio with work, a journal and an about page. The home page is a dark, curved wall of project cards that you drag, scroll or arrow through, bulging gently like a dome; each project opens a case-study page of rounded image and text blocks on a dark stage, with images and text resolving from pixel mosaics as you scroll. Similar to studio portfolio sites with a pannable project gallery. Photos and text are placeholders.">
 <script>try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}</script>
 <link rel="icon" id="fav" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Geist+Mono:wght@400&family=Mrs+Saint+Delafield&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/satoshi-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/satoshi-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Satoshi;src:url(fonts/satoshi-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Satoshi;src:url(fonts/satoshi-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Satoshi;src:url(fonts/satoshi-500.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:Satoshi;src:url(fonts/satoshi-500-italic.woff2) format('woff2');font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:Satoshi;src:url(fonts/satoshi-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:Satoshi;src:url(fonts/satoshi-700-italic.woff2) format('woff2');font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:Satoshi;src:url(fonts/satoshi-900-italic.woff2) format('woff2');font-weight:900;font-style:italic;font-display:swap}
+
 /* VOICE: a studio portfolio; quiet, photographic, confident.
    IDEA: the work is a wall you can pan across; each project is a case study laid out as a mosaic on a dark stage.
    PICTURE: the full-screen card wall on the home page; the photo mosaic on project pages.
-   COLOUR and TYPE: near-black stages, light grey reading page (dark at night), white and grey text; Golos Text (standing in for Restart Soft) + Geist Mono.
+   COLOUR and TYPE: near-black stages, light grey reading page (dark at night), white and grey text. One family everywhere: Satoshi.
+   Regular for reading, Medium for small labels (set in capitals), Bold for headings and titles, Bold Italic for the
+   words that carry the emphasis (subtitles, quotes, the one leaning word in the About story),
+   and an underline for every link that sits inside running text.
    LAYOUT: full-bleed blocks with 4px gutters and 12/20px corners; fixed wordmark and Back pill. */
-:root{--sans:"Restart Soft","Golos Text",Arial,sans-serif;color-scheme:light;--page:#fafafa;--para:#4a4a4a;--pill:#e8e8e8;--pilltx:#4a4a4a;--pillhi:#dedede;--ml:#7a7a7a;--wash:#0e0e0e;--body:#262626;
+:root{--sans:Satoshi,system-ui,sans-serif;color-scheme:light;--page:#fafafa;--para:#4a4a4a;--pill:#e8e8e8;--pilltx:#4a4a4a;--pillhi:#dedede;--ml:#7a7a7a;--wash:#0e0e0e;--body:#262626;
   /* Text is grey at rest. Near-white only for hover/active, softened white only on photos. */
   --t1:#d4d4d4;--t2:#8e8e8e;--t3:#6b6b6b;--hi:#ededed;--onphoto:rgba(255,255,255,.88);--onphoto2:rgba(255,255,255,.6)}
 :root[data-theme=dark]{--wash:#f2f2f2;--body:#c9c9c9}
@@ -27,7 +38,9 @@ body{background:#080808;color:var(--t1);font:500 16px/1.2 var(--sans);letter-spa
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;letter-spacing:inherit}
 a{color:inherit}
 a:focus-visible,button:focus-visible{outline:2px solid #f5ff3a;outline-offset:3px}
-.mono{font:400 10px/1.25 "Geist Mono",ui-monospace,monospace;letter-spacing:.02em;text-transform:uppercase}
+.mono{font:500 10px/1.25 var(--sans);letter-spacing:.07em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+html{font-family:var(--sans)}
+em,i{font-style:italic}strong,b{font-weight:700}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -53,7 +66,13 @@ body.menu-cover .mark{color:var(--sink)}
   font:500 14px/18px var(--sans);letter-spacing:-.02em;-webkit-tap-highlight-color:transparent;transition:transform .5s cubic-bezier(.76,0,.24,1),opacity .35s ease}
 body.menu-vis .mtrig{z-index:75}
 .mtrig .mlab{display:block;height:18px;overflow:hidden}
-.mtrig .mlab span{display:block;transition:transform .55s cubic-bezier(.76,0,.24,1)}
+/* On a page, the word folds away with the wordmark: as Base Q closes into BQ, "Menu" slides into the icon and
+   only the icon is left. It comes back when you scroll to the top, or when the menu opens (to say "Close"). */
+.mtrig{gap:calc(10px*(1 - var(--mk,0)))}
+.mtrig .mlab{width:calc(var(--lw,40px)*(1 - var(--mk,0)));opacity:calc(1 - var(--mk,0)*1.4);transform:translateX(calc(var(--mk,0)*12px))}
+body.menu-vis .mtrig{gap:10px;transition:gap .45s cubic-bezier(.76,0,.24,1),transform .5s cubic-bezier(.76,0,.24,1),opacity .35s ease}
+body.menu-vis .mtrig .mlab{width:var(--lw,40px);opacity:1;transform:none;transition:width .45s cubic-bezier(.76,0,.24,1),opacity .3s ease,transform .45s cubic-bezier(.76,0,.24,1)}
+.mtrig .mlab span{display:block;width:max-content;white-space:nowrap;transition:transform .55s cubic-bezier(.76,0,.24,1)}
 .mtrig[aria-expanded=true] .mlab span{transform:translateY(-100%)}
 .mtrig .mico{position:relative;width:18px;height:8px}
 .mtrig .mico i{position:absolute;left:0;top:0;width:100%;height:1.5px;background:currentColor;transition:transform .55s cubic-bezier(.76,0,.24,1),width .45s cubic-bezier(.76,0,.24,1)}
@@ -83,13 +102,14 @@ body.menu-on .menu{pointer-events:auto}
 .medge{position:absolute;top:0;right:calc(100% - 1px);height:100%;overflow:visible;display:none;fill:var(--sheet);transition:fill .5s ease}
 .menu:not([data-tier="2"]) .msheet{left:auto;width:var(--mw);clip-path:none;will-change:transform}
 .menu,.menu *{-webkit-tap-highlight-color:transparent}
-/* Destinations speak in the intro's voice (Golos 400, tight): grey at rest, ink when pointed at or current. */
+/* Destinations speak in the intro's voice (Satoshi, tight): grey at rest, ink when pointed at or current. */
 .mlinks{display:flex;flex-direction:column;align-items:flex-start}
-.mlinks a{display:inline-flex;align-items:center;gap:.22em;color:var(--srest);text-decoration:none;font:400 clamp(40px,4.2vw,64px)/1.08 var(--sans);letter-spacing:-.03em;transition:color .14s linear}
+.mlinks a{display:inline-flex;align-items:center;gap:.22em;color:var(--srest);text-decoration:none;font:500 clamp(40px,4.2vw,64px)/1.08 var(--sans);letter-spacing:-.03em;transition:color .14s linear}
 .mlinks a::after{content:"→";font-size:.4em;letter-spacing:0;opacity:0;transform:translateX(-.4em);transition:opacity .2s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
 .mlinks a:hover,.mlinks a:focus-visible,.mlinks a[aria-current=page]{color:var(--sink)}
 .mlinks a:hover::after,.mlinks a:focus-visible::after{opacity:1;transform:none}
 .mlinks a[aria-current=page]::after{display:none}
+.mlinks a[aria-current=page]{text-decoration:underline;text-decoration-thickness:.045em;text-underline-offset:.12em}
 /* Contact and theme: plain text at the foot, on the wall tagline's line. */
 .mfoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;font:500 14px/1.45 var(--sans);letter-spacing:-.01em}
 /* Theme: a small switch. The knob is the sun by day; at night its rays fold in, it swells, and a bite slides
@@ -125,10 +145,12 @@ body.menu-on .menu{pointer-events:auto}
 .mgrid button:hover::before{transform:scale(2.5);background:var(--sink)}
 .mgrid button.on::before{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--sink)}
 .mgrid button.on:hover::before{transform:scale(1.25)}
-.mmlab{margin:0 0 1px;display:flex;flex-direction:column;gap:2px;font:400 10px/1.3 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.02em;color:var(--sdim)}
+.mmlab{margin:0 0 1px;display:flex;flex-direction:column;gap:2px;font:500 10px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.07em;font-variant-numeric:tabular-nums;color:var(--sdim)}
 .mmlab #mmName{color:var(--sink)}
 .min{gap:28px}
 .mfoot :is(a,button){color:var(--sdim);text-decoration:none;transition:color .14s linear}
+.mfoot a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;text-decoration-color:var(--sfaint)}
+.mfoot a:hover{text-decoration-color:currentColor}
 .mfoot :is(a,button):hover{color:var(--sink)}
 .menu :is(a,button):focus-visible{outline:1px solid currentColor;outline-offset:4px}
 .backpill{transition:transform .5s cubic-bezier(.76,0,.24,1),opacity .35s ease;position:fixed;top:58px;left:20px;z-index:40;display:none;align-items:center;gap:7px;padding:9px 14px 9px 10px;border-radius:20px;background:rgba(64,64,64,.6);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);font-size:13px;color:var(--t1);text-decoration:none}
@@ -176,7 +198,7 @@ body.menu-on .menu{pointer-events:auto}
 .card canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 .card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(128,78,13,0) 55%,rgba(26,16,3,.5))}
 .card .cap{position:absolute;left:calc(20px*var(--ps,1));right:calc(20px*var(--ps,1));bottom:calc(20px*var(--ps,1));z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;pointer-events:none}
-.card h3{margin:0;font:600 max(16px,calc(24px*var(--ps,1)))/1.1 var(--sans);letter-spacing:-.04em}
+.card h3{margin:0;font:700 max(16px,calc(24px*var(--ps,1)))/1.1 var(--sans);letter-spacing:-.04em}
 .card .cap .mono{font-size:max(9px,calc(10px*var(--ps,1)))}
 .card .mono{text-align:right;color:var(--onphoto2)}
 .case .tagline,.case .hint{display:none}
@@ -186,6 +208,7 @@ body.menu-on .menu{pointer-events:auto}
 .loader{position:fixed;inset:0;z-index:60;background:#080808;display:block;padding:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;outline:none;transition:opacity .7s ease}
 .loader.done{opacity:0;pointer-events:none}
 .rebus .it{display:inline-block;opacity:0;transform:translateY(.35em)}
+.rebus .k{font-weight:700}
 .rebus br.bp{display:none}
 @media(max-width:700px){.rebus br.bw{display:none}.rebus br.bp{display:inline}}
 .loader.in .rebus .it{opacity:1;transform:none}
@@ -258,22 +281,22 @@ body.case{background:#080808;transition:background-color .5s ease}
 /* Details: labels stay small mono capitals, values are normal text. Colours come from two variables so each surface can set its own. */
 .meta{--mlab:#7d7d7d;--mval:#c4c4c4;display:grid;grid-template-columns:84px 1fr;gap:6px 12px;margin:20px 0 0;max-width:max(26vw,320px);text-transform:none;letter-spacing:normal}
 .meta dt,.meta dd{margin:0}
-.meta dt{font:400 11px/1.45 "Geist Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--mlab)}
+.meta dt{font:500 11px/1.45 var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--mlab)}
 .meta dd{font:500 13px/1.45 var(--sans);letter-spacing:0;color:var(--mval)}
-.desc h1{margin:0;font:600 32px/1 var(--sans);letter-spacing:-.04em;color:var(--t1)}
-.desc h1 span{display:block;color:var(--t2)}
+.desc h1{margin:0;font:700 32px/1 var(--sans);letter-spacing:-.04em;color:var(--t1)}
+.desc h1 span{display:block;color:var(--t2);font-style:italic;font-weight:500}
 .logo{border-radius:12px;display:grid;place-items:center;position:relative}
-.logo b{display:block;font:600 clamp(48px,6vw,96px)/1 var(--sans);letter-spacing:-.07em}
+.logo b{display:block;font:700 clamp(48px,6vw,96px)/1 var(--sans);letter-spacing:-.07em}
 .wide{height:109svh;min-height:480px}
 .row{display:grid;grid-template-columns:43fr 56.8fr;gap:4px;height:82svh;min-height:440px}
 .row.r{grid-template-columns:56.8fr 43fr}
 .tblock{background:#1c1c1c;border-radius:20px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
 .tblock p{margin:0 0 0 50%;font-size:15px;line-height:1.45;letter-spacing:-.005em;color:#b4b4b4;max-width:46ch}
 .tblock p+p{margin-top:14px}
-.tblock h2{margin:0;font:600 24px/1 var(--sans);letter-spacing:-.06em;text-transform:uppercase;color:var(--t1);max-width:min(420px,75%)}
+.tblock h2{margin:0;font:700 24px/1 var(--sans);letter-spacing:-.06em;text-transform:uppercase;color:var(--t1);max-width:min(420px,75%)}
 .portraits{display:grid;grid-template-columns:1fr 1fr;gap:4px;height:129svh;min-height:600px}
 .para{padding:112px 58px;color:var(--para);transition:color .5s}
-.para p,.foot .copy p{margin:0 0 .9em;font:600 clamp(22px,2.2vw,32px)/1 var(--sans);letter-spacing:-.04em;max-width:min(43vw,19em)}
+.para p,.foot .copy p{margin:0 0 .9em;font:700 clamp(22px,2.2vw,32px)/1 var(--sans);letter-spacing:-.04em;max-width:min(43vw,19em)}
 .para p:last-child{margin-bottom:0}
 .foot{display:grid;grid-template-columns:50fr 50fr;gap:4%;padding:112px 58px 150px;color:var(--para);transition:color .5s}
 .foot .meta{--mlab:var(--ml);--mval:var(--body);max-width:none;margin-top:6px}
@@ -287,9 +310,9 @@ body.case{background:#080808;transition:background-color .5s ease}
 .story .srun{height:calc(235svh - 8px);position:relative}
 .story .sview{position:sticky;top:0;height:calc(100svh - 8px);overflow:hidden;border-radius:20px;background:linear-gradient(145deg,#262626 4%,#000101 91%)}
 .story .sview::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.035;background-image:var(--grain);z-index:5}
-.scopy{position:absolute;top:108px;left:5.58%;width:min(676px,75%);font:600 33.91px/1 var(--sans);letter-spacing:-.04em;color:#9d9d9d}
+.scopy{position:absolute;top:108px;left:5.58%;width:min(676px,75%);font:700 33.91px/1 var(--sans);letter-spacing:-.04em;color:#9d9d9d}
 .scopy p{margin:0 0 1em;position:relative}
-.scopy em{font:italic 400 1.08em/1 "Instrument Serif",serif;letter-spacing:-.02em}
+.scopy em{font-style:italic;font-weight:900;letter-spacing:-.03em}
 .scopy .sw{transition:color .14s linear}
 .scopy .sw.lit{color:#eeeeee}
 .scopy.pre .sw{opacity:0}
@@ -319,22 +342,32 @@ body.case{background:#080808;transition:background-color .5s ease}
 .bcard img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .bcard::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(128,78,13,0) 50%,rgba(26,16,3,.55))}
 .bcap{position:absolute;left:20px;right:20px;bottom:20px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
-.bcap h3{margin:0;font:600 clamp(22px,2vw,32px)/1.05 var(--sans);letter-spacing:-.04em;max-width:16ch}
+.bcap h3{margin:0;font:700 clamp(22px,2vw,32px)/1.05 var(--sans);letter-spacing:-.04em;max-width:16ch}
 .bcap .mono{text-align:right;color:var(--onphoto2)}
 .rd{padding:96px 58px;color:var(--body);transition:color .5s}
 .rd .col{max-width:640px;margin-left:45.5%}
 .rd p{margin:0 0 1em;font:400 18px/1.6 var(--sans);letter-spacing:-.01em}
 .rd p:last-child{margin-bottom:0}
-.rd p.big{font:600 clamp(22px,2.2vw,32px)/1.05 var(--sans);letter-spacing:-.04em;color:var(--para);margin-bottom:1.2em}
-.rd .sig{margin:1.4em 0 0;font:400 46px/1 "Mrs Saint Delafield",cursive;letter-spacing:0;color:var(--body)}
+.rd p.big{font:700 clamp(22px,2.2vw,32px)/1.05 var(--sans);letter-spacing:-.04em;color:var(--para);margin-bottom:1.2em}
+/* Sign-off line at the foot of a project or post: the way back on the left, the signature on the right,
+   like signing the bottom of a letter. */
+.fend{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:40px}
+.fend .tobck{margin-top:0}
+/* Signature: her own hand, drawn as a pen line in the text colour. */
+.sig{display:block;flex:0 0 auto;height:66px;width:auto;margin:0 -6px 0 0;color:var(--wash);overflow:visible}
+.sig path{fill:none;stroke:currentColor;stroke-width:5.7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+@media(max-width:700px){.fend{margin-top:8px}.sig{height:52px}}
+.rd em{font-style:italic}.rd strong{font-weight:700;color:var(--wash)}
+.rd a,.desc .intro a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;transition:text-decoration-color .2s}
+.rd a:hover,.desc .intro a:hover{text-decoration-thickness:2px}
 .pq{padding:56px 58px 0}
-.pq blockquote{margin:0 0 0 45.5%;max-width:16em;font:600 clamp(24px,2.6vw,38px)/1.02 var(--sans);letter-spacing:-.045em;color:var(--para);transition:color .5s}
+.pq blockquote{margin:0 0 0 45.5%;max-width:16em;font:italic 700 clamp(24px,2.6vw,38px)/1.04 var(--sans);letter-spacing:-.045em;color:var(--para);transition:color .5s}
 .nextl{display:block;margin:0 58px;padding:40px 0 0;border-top:1px solid rgba(128,128,128,.25);color:var(--body);text-decoration:none}
 .nextl .mono{display:block;color:var(--para);margin-bottom:12px}
-.nextl b{font:600 clamp(28px,3.2vw,48px)/1 var(--sans);letter-spacing:-.05em;transition:color .3s}
-.nextl:hover b{color:var(--para)}
-.mlink{color:var(--t1);text-decoration:none;border-bottom:1px solid #444;padding-bottom:2px;transition:color .3s,border-color .3s}
-.mlink:hover{color:var(--hi);border-color:var(--hi)}
+.nextl b{font:700 clamp(28px,3.2vw,48px)/1 var(--sans);letter-spacing:-.05em;transition:color .3s}
+.nextl:hover b{color:var(--para);text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.12em}
+.mlink{color:var(--t1);text-decoration:underline;text-decoration-color:#555;text-decoration-thickness:1px;text-underline-offset:.25em;transition:color .3s,text-decoration-color .3s}
+.mlink:hover{color:var(--hi);text-decoration-color:currentColor}
 
 
 /* ================= Light mode for the sections that used to be dark-only =================
@@ -360,8 +393,8 @@ body.case{background:#080808;transition:background-color .5s ease}
 :root[data-theme=light] .send{color:#4a4a4a}
 :root[data-theme=light] .send .meta{--mlab:#7a7a7a;--mval:#3b3b3b}
 :root[data-theme=light] .shint{color:#7a7a7a}
-:root[data-theme=light] .send .mlink{color:#262626;border-color:#bdbdbd}
-:root[data-theme=light] .send .mlink:hover{color:#0e0e0e;border-color:#0e0e0e}
+:root[data-theme=light] .send .mlink{color:#262626;text-decoration-color:#bdbdbd}
+:root[data-theme=light] .send .mlink:hover{color:#0e0e0e;text-decoration-color:#0e0e0e}
 :root[data-theme=light] .scont{background:rgba(0,0,0,.06);color:#262626}
 :root[data-theme=light] .scont:hover{background:rgba(0,0,0,.11);color:#0e0e0e}
 
@@ -588,7 +621,7 @@ async function playIntro(first){
   intro=true;const ld=$('loader');ld.className='loader';ld.offsetWidth;
   let i=0;$('rebus').innerHTML=RB.flat().map(([k,v],j)=>{const d=' aria-hidden="true" style="transition-delay:'+(0.12+(i++)*0.1).toFixed(2)+'s"';
     const br=(BR_WIDE.includes(j)?'<br class="bw">':'')+(BR_PHONE.includes(j)?'<br class="bp">':'');
-    return br+(k==='w'?'<span class="it w"'+d+'>'+v+'</span>':'<span class="it g" data-g="'+v+'"'+d+'>'+svgOf(v)+'</span>')}).join(' ');
+    return br+(k==='w'?'<span class="it w'+(j===1||j===2?' k':'')+'"'+d+'>'+v+'</span>':'<span class="it g" data-g="'+v+'"'+d+'>'+svgOf(v)+'</span>')}).join(' ');
   const its=[...$('rebus').querySelectorAll('.it')],n=its.length;ld.style.setProperty('--n',n);ld.scrollTop=0;
   setTimeout(()=>its.forEach(w=>w.style.transitionDelay='0s'),still?0:Math.min(2400,600+n*100));
   ld.offsetWidth;ld.classList.add('in');
@@ -673,7 +706,7 @@ function caseHTML(p,i){
    para(['Placeholder: the practical side, from print to the smallest screen.','Placeholder: what the work set out to prove, in a sentence or two.'])+
    wide()+
    '<footer class="foot"><div class="copy"><p class="dz">Placeholder: where the project stands now.</p><p class="dz">Placeholder: one more line to close.</p>'+
-     back('','Back to work')+'</div><div>'+meta+'</div></footer></article>'}
+     '</div><div>'+meta+'</div><div class="fend">'+back('','Back to work')+sigSVG()+'</div></footer></article>'}
 let view='wall';
 // ---------- Journal and About (placeholders: replace with your own) ----------
 const B=[
@@ -703,7 +736,7 @@ function postHTML(i){const p=B[i],nx=B[(i+1)%B.length];
    figT(PI(p.s[1]),'wide')+
    '<section class="rd"><div class="col">'+
      '<p class="big dz">Placeholder: open with the one idea the whole post hangs on, in a sentence or two.</p>'+
-     ps(['Placeholder: this is your space to write. Keep the paragraphs short, one thought each, and bring in an example as soon as an idea needs one.',
+     ps(['Placeholder: this is your space to write. Keep the paragraphs short, <em>one thought each</em>, and bring in an example as soon as an idea needs one.',
          'Placeholder: a second paragraph that builds on the first, with a concrete detail from your own work, a project, a mistake, a moment.',
          'Placeholder: a third paragraph that sets up the turn in the middle of the post.'])+
    '</div></section>'+
@@ -711,12 +744,11 @@ function postHTML(i){const p=B[i],nx=B[(i+1)%B.length];
    '<section class="pq"><blockquote class="dz">Placeholder: one line from the second half, worth reading twice.</blockquote></section>'+
    '<section class="rd"><div class="col">'+
      ps(['Placeholder: pick up where the first half left off. This is where the quote above comes from.',
-         'Placeholder: what you learned, what you would do differently, or what you are trying next.',
+         'Placeholder: <strong>what you learned</strong>, what you would do differently, or what you are trying next, with a <a href="mailto:hello@example.com" data-cursor="external">link like this</a> where you mention something.',
          'Placeholder: a short closing paragraph.'])+
-     '<p class="sig">Vivaan</p>'+
    '</div></section>'+
    '<a class="nextl" href="#blog/'+slug(nx.n)+'" data-cursor="open"><span class="mono">Next post</span><b>'+esc(nx.n)+'</b></a>'+
-   '<footer class="foot"><div class="copy"><p class="dz">Thanks for reading.</p>'+back('blog','Back to the journal')+'</div><div>'+meta+'</div></footer></article>'}
+   '<footer class="foot"><div class="copy"><p class="dz">Thanks for reading.</p></div><div>'+meta+'</div><div class="fend">'+back('blog','Back to the journal')+sigSVG()+'</div></footer></article>'}
 // About: one block of large grey type on a dark, grainy stage. It assembles out of pixels line by line,
 // then turns white word by word as you scroll. Draft copy: replace with your own.
 const STORY=[
@@ -758,6 +790,30 @@ async function settleJournal(h){busy=true;const cv=$('casev'),old=cv.querySelect
   na.style.transition='transform 1s cubic-bezier(.2,.7,.2,1),opacity .7s ease';na.style.transform='none';na.style.opacity='1';
   await wait(1000);na.style.transition=na.style.transform=na.style.opacity=na.style.transformOrigin='';busy=false}
 
+// Signature: Viv's own "– Viv", traced from her handwriting into four pen strokes in the order she wrote them
+// (dash, V, the "iv", the dot of the i). As it scrolls up into view the pen draws each stroke in turn;
+// scrolling back up un-draws it.
+const SIG_D=["M146.0 213.0C151.0 211.7 156.7 209.7 161.0 209.0C165.3 208.3 168.3 209.0 172.0 209.0", "M207.0 151.0C210.0 150.7 212.3 148.2 216.0 150.0C219.7 151.8 223.8 154.8 229.0 162.0C234.2 169.2 240.3 182.5 247.0 193.0C253.7 203.5 263.8 218.0 269.0 225.0C274.2 232.0 276.0 233.3 278.0 235.0C280.0 236.7 280.2 235.3 281.0 235.0C281.8 234.7 282.2 235.5 283.0 233.0C283.8 230.5 285.2 230.2 286.0 220.0C286.8 209.8 287.5 180.2 288.0 172.0C288.5 163.8 288.8 176.3 289.0 171.0C289.2 165.7 288.8 145.3 289.0 140.0C289.2 134.7 289.7 142.7 290.0 139.0C290.3 135.3 290.3 123.7 291.0 118.0C291.7 112.3 293.0 109.3 294.0 105.0", "M314.0 197.0C316.7 201.0 319.8 206.2 322.0 209.0C324.2 211.8 325.2 212.7 327.0 214.0C328.8 215.3 331.3 216.5 333.0 217.0C334.7 217.5 335.7 217.7 337.0 217.0C338.3 216.3 340.0 214.7 341.0 213.0C342.0 211.3 342.5 210.3 343.0 207.0C343.5 203.7 343.5 195.7 344.0 193.0C344.5 190.3 343.3 188.5 346.0 191.0C348.7 193.5 357.2 204.8 360.0 208.0C362.8 211.2 361.0 209.7 363.0 210.0C365.0 210.3 369.7 210.7 372.0 210.0C374.3 209.3 375.2 208.3 377.0 206.0C378.8 203.7 380.8 200.8 383.0 196.0C385.2 191.2 388.2 182.8 390.0 177.0C391.8 171.2 392.7 166.3 394.0 161.0", "M310.0 154.0C312.7 154.3 316.2 155.0 318.0 155.0C319.8 155.0 320.0 154.3 321.0 154.0"];
+const sigSVG=()=>'<svg class="sig" viewBox="136 95 268 150" role="img" aria-label="– Viv">'+SIG_D.map(d=>'<path pathLength="1" d="'+d+'"/>').join('')+'</svg>';
+// Scrolling sets how far the signature should be (0..1); the pen gets there at its own steady pace, never faster
+// than a whole signature in about two seconds, so a quick flick still gets a slow, deliberate signing.
+// Each stroke eases in and out, and the pen lifts for a beat between strokes. Un-signing (scrolling back) is quicker.
+const SIG_W=[.08,.42,.38,.05];
+const sigEase=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function sigDraw(svg,v){const ps=svg.children,tot=SIG_W.reduce((a,b)=>a+b,0),gap=.05;let at=0;
+  for(let i=0;i<ps.length;i++){const len=SIG_W[i]/tot*(1-gap*(ps.length-1)),k=Math.max(0,Math.min(1,(v-at)/len));at+=len+gap;
+    ps[i].style.strokeDashoffset=(1-sigEase(k)).toFixed(4);ps[i].style.opacity=k>0?1:0}}
+let sigRaf=0,sigT=0;
+function sigTick(now){sigRaf=0;const dt=sigT?Math.min(50,now-sigT):16;sigT=now;let live=false;
+  $('casev').querySelectorAll('svg.sig').forEach(svg=>{const tgt=svg._to||0,cur=svg._at||0,d=tgt-cur;
+    if(Math.abs(d)<.0005){if(cur!==tgt){svg._at=tgt;sigDraw(svg,tgt)}return}
+    const step=dt/(d>0?2200:1100),nv=cur+Math.max(-step,Math.min(step,d));svg._at=nv;sigDraw(svg,nv);live=true});
+  if(live)sigRaf=requestAnimationFrame(sigTick);else sigT=0}
+function updateSig(){const cv=$('casev'),left=cv.scrollHeight-cv.clientHeight-cv.scrollTop;cv.querySelectorAll('svg.sig').forEach(svg=>{const r=svg.getBoundingClientRect(),
+    // fully signed by the time it is 60% up the screen, or by the end of the page if it can never get that high
+    end=Math.max(innerHeight*.6,r.top-left+2),start=Math.max(innerHeight*.97,end+innerHeight*.2);
+  svg._to=still?1:Math.max(0,Math.min(1,(start-r.top)/(start-end)));if(still){svg._at=1;sigDraw(svg,1)}});
+  if(!still&&!sigRaf)sigRaf=requestAnimationFrame(sigTick)}
 // Scroll wash: each word of the big grey text gets a 0..1 fill from where it sits relative to a line low in the screen.
 const WASH='.para p,.foot .copy p,.pq blockquote,.rd p.big';
 function splitWash(root){root.querySelectorAll(WASH).forEach(p=>{
@@ -767,7 +823,7 @@ function splitWash(root){root.querySelectorAll(WASH).forEach(p=>{
     n.replaceWith(f)})})}
 let washQ=false;
 // Each block lights word by word in reading order: none lit when its top reaches 78% down the screen, all lit when its bottom does.
-function updateWash(){washQ=false;const cv=$('casev');if(view==='wall')return;const line=innerHeight*.78;
+function updateWash(){washQ=false;const cv=$('casev');if(view==='wall')return;updateSig();const line=innerHeight*.78;
   cv.querySelectorAll(WASH).forEach(p=>{const pr=p.getBoundingClientRect(),ws=p.querySelectorAll('.ww'),n=ws.length;
     const lit=still?n:Math.max(0,Math.min(1,(line-pr.top)/Math.max(1,pr.height)))*n;ws.forEach((w,i)=>w.classList.toggle('on',i<lit))})}
 $('casev').addEventListener('scroll',()=>{if(!washQ){washQ=true;requestAnimationFrame(updateWash)}},{passive:true});
@@ -864,10 +920,13 @@ const MARK_RANGE=200;let markCur=0,markRaf=0;
 function markTarget(){return view==='case'?Math.min(1,$('casev').scrollTop/MARK_RANGE):0}
 function markTick(){markRaf=0;const t=markTarget(),d=t-markCur;
   if(Math.abs(d)<.15||still)markCur=t;else{markCur+=d*.2;markRaf=requestAnimationFrame(markTick)}
-  setMark(markCur)}
+  setMark(markCur);$('menuBtn').style.setProperty('--mk',markCur.toFixed(3))}
 function markUpdate(){if(!markRaf)markRaf=requestAnimationFrame(markTick)}
 $('casev').addEventListener('scroll',markUpdate,{passive:true});
 setMark(0);
+// the menu label's natural width, so it can fold to nothing and open again exactly
+function labelWidth(){const l=$('menuBtn').querySelector('.mlab');let w=0;l.querySelectorAll('span').forEach(s=>w=Math.max(w,s.offsetWidth));$('menuBtn').style.setProperty('--lw',Math.ceil(w)+'px')}
+labelWidth();if(document.fonts)document.fonts.ready.then(labelWidth);
 
 // ---------- Pages and routing ----------
 let shown='',busy=false,pending='';
@@ -1065,6 +1124,7 @@ paint();
 $('casev').addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const h=a.dataset.to!==undefined?a.dataset.to:a.getAttribute('href').slice(1);
   if(a.classList.contains('bcard')&&!still&&!busy&&pageFor(h)){pending=h;divePost(a,h)}else go(h)});
 function rebuildWall(){sizes();cells.forEach(e=>e.remove());cells.clear();parked.clear();wallDirty=true}
+if(document.fonts)document.fonts.ready.then(()=>{dispatchEvent(new Event('resize'));if(typeof storyFit==='function')storyFit()});
 addEventListener('resize',()=>{rebuildWall();fine=matchMedia('(hover:hover) and (pointer:fine)').matches});
 // ---------- Cursor: a small circle and precision dot that morphs with context ----------
 // Opt in anywhere with data-cursor="hover|open|external|previous|drag|native|default"; up/down come from the wall's edge bands (drag becomes grabbing while pressed).
