@@ -1,6 +1,6 @@
 /* ---------- Research and Thoughts: one template ----------
    A title the size of Projects', a short line under it, then one full-width row per entry. A paper opens in place; a thought (.row) is a link to its own page.
-   all-thoughts.html and all-research.html use it too, with smaller rows. Research has a count under its title; All thoughts (.bare) has no title, only the list. */
+   all-research.html uses it too, with smaller rows, and the count under the title. */
 /* The space from the menu to the title matches the space from the line under it to the list, and both match the homepage (--clear, in site.css). */
 main.wrap{padding-top:0}
 .opening{display:flow-root;margin-bottom:calc(var(--clear) - 4px)}
@@ -63,6 +63,8 @@ main:not(.archive) .entries:not(:has(article)) ~ .page-links .try{display:none} 
 /* The same button as the contact form's. site.css gives it the lift. */
 .page-links .try{padding:12px 20px;min-height:48px;background:var(--green) var(--specks) center/360px;color:var(--on-ground)}
 .page-links .try::after{display:none}
+.page-links .more{--lift:-1px -1px;--offset:4px 4px;font-size:17px;font-weight:550;cursor:pointer}
+.page-links .more[hidden] + a{margin-left:auto}      /* Get in touch keeps its place on the right */
 
 /* ---------- the pages of everything ---------- */
 .archive h1{font-size:clamp(40px,14vw,148px * var(--k))}
@@ -76,15 +78,6 @@ main:not(.archive) .entries:not(:has(article)) ~ .page-links .try{display:none} 
 .archive .entry{padding:6px 0 48px 132px;max-width:792px}      /* the words line up under the title */
 .archive .entry p{font-size:18px}
 .archive .entries details .entry{--above:6px;--below:48px}
-
-/* All thoughts: no title to see, so the page opens with a line. Milo sits towards its left and his switch is at the right end, as on Thoughts. The title is still there for screen readers. */
-.bare h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
-.bare .opening{position:relative;height:calc(var(--clear) + 44px);margin:0}
-.bare .opening .bot-toggle{position:absolute;right:-5px;bottom:10px}
-.bare .opening .rule{position:absolute;inset:auto 0 0}
-.bare .entries article:first-of-type>.rule{display:none}      /* the line above is already there */
-.page:has(.bare){display:flex;flex-direction:column}      /* a short list still ends with the footer at the bottom of the window */
-.page>.bare{flex:1 0 auto}
 
 @media(max-width:1000px) and (min-width:701px){h1{font-size:clamp(104px,14.4vw,140px)}}
 @media(max-width:700px){
@@ -100,14 +93,13 @@ main:not(.archive) .entries:not(:has(article)) ~ .page-links .try{display:none} 
   .entry p{font-size:18px}
   .archive :is(summary,.row){grid-template-columns:72px 1fr 20px;grid-template-rows:auto auto auto;padding-block:22px}
   .stamp{grid-area:1/1/4/2;align-self:start;margin-top:4px}
-  .bare .entries article:first-of-type .row{padding-top:30px}      /* room for his feet */
   .archive :is(summary,.row) h3{align-self:start}
   .archive :is(summary,.row) p{margin-top:6px;font-size:15px}
   .archive :is(summary,.row) time{grid-area:3/2;align-self:start;padding-top:8px}
   .archive :is(summary,.row) b{grid-area:1/3;align-self:start;margin-top:.1em}
   .archive .entry{padding:4px 0 40px}
   .archive .entries details .entry{--above:4px;--below:40px}
-  .page-links .try{font-size:16px}
+  .page-links :is(.try,.more){font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){.entry{animation:none}.stamp{translate:none!important}}
 /* ---------- large monitors (--k is in site.css) ---------- */
@@ -118,7 +110,7 @@ main:not(.archive) .entries:not(:has(article)) ~ .page-links .try{display:none} 
   :is(summary,.row) time{font-size:calc(16px * var(--k))}
   .entry{max-width:calc(660px * var(--k))}
   .entry p{font-size:calc(19px * var(--k))}
-  .entry a,.page-links a{font-size:calc(17px * var(--k))}
+  .entry a,.page-links :is(a,.more){font-size:calc(17px * var(--k))}
   .archive :is(summary,.row){grid-template-columns:calc(104px * var(--k)) 1fr auto 22px}
   .archive :is(summary,.row) h3{font-size:calc(25px * var(--k))}
   .archive :is(summary,.row) p{font-size:calc(16px * var(--k))}

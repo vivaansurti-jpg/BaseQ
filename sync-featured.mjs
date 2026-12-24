@@ -1,6 +1,6 @@
-// Mark cards in projects.html and articles in all-thoughts.html with data-featured,
+// Mark cards in projects.html and articles in thoughts.html with data-featured,
 // then run node sync-featured.mjs. The published site needs no build tools.
-// all-thoughts.html and all-research.html hold every entry. The newest few are copied to thoughts.html and research.html.
+// thoughts.html holds every thought. all-research.html holds every paper, and the newest few are copied to research.html.
 const LATEST = 5;
 import { readFileSync, writeFileSync } from 'node:fs';
 const read = name => readFileSync(new URL(name, import.meta.url), 'utf8');
@@ -16,9 +16,9 @@ const cards = [...read('projects.html').matchAll(/<li data-featured>([\s\S]*?)<\
     }
     return '<li>' + card.replace(/<(\/?)h2\b/g, '<$1h3') + '</li>';
   });
-const entries = name => [...read('all-' + name + '.html').replace(/<!--[\s\S]*?-->/g, '').matchAll(/<article id="([a-z0-9-]+)"([^>]*)>[\s\S]*?<\/article>/g)]
-  .map(([html, id, marks], i) => ({ html, id, marks, page: (i < LATEST ? '' : 'all-') + name + '.html', title: html.match(/<h3>(.*?)<\/h3>/)[1], date: html.match(/<time .*?<\/time>/)[0] }));
-for (const [name, one, many] of [['thoughts', 'thought', 'thoughts'], ['research', 'paper', 'papers']]) {
+const entries = name => [...read((name === 'research' ? 'all-' : '') + name + '.html').replace(/<!--[\s\S]*?-->/g, '').matchAll(/<article id="([a-z0-9-]+)"([^>]*)>[\s\S]*?<\/article>/g)]
+  .map(([html, id, marks], i) => ({ html, id, marks, page: (name === 'thoughts' || i < LATEST ? '' : 'all-') + name + '.html', title: html.match(/<h[23]>(.*?)<\/h[23]>/)[1], date: html.match(/<time .*?<\/time>/)[0] }));
+for (const [name, one, many] of [['research', 'paper', 'papers']]) {
   const all = read('all-' + name + '.html'), n = entries(name).length;          // the line under the title: "3 papers, newest first."
   const counted = all.replace(/(<p class="count">)[^<]*/, '$1' + (n ? n + ' ' + (n === 1 ? one : many) + (n > 1 ? ', newest first.' : ' so far.') : 'Nothing here yet.'));
   if (counted !== all) writeFileSync(new URL('all-' + name + '.html', import.meta.url), counted);
