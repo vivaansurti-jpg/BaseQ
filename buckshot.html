@@ -8,9 +8,9 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <title>Buckshot Roulette for Mac – BaseQ Labs</title>
   <meta name="description" content="An unofficial installer and launcher for Mike Klubnika’s game on macOS.">
-  <link rel="stylesheet" href="site.css?v=header-1">
+  <link rel="stylesheet" href="site.css?v=all-1">
   <link rel="stylesheet" href="cards.css">
-  <link rel="stylesheet" href="project.css?v=marks-1">
+  <link rel="stylesheet" href="project.css?v=all-1">
 <script>
 /* Which holiday is it? Runs before anything is drawn. Change the dates here (month * 100 + day), in every page. */
 {
@@ -98,7 +98,6 @@ if (performance.getEntriesByType?.('navigation')[0]?.type === 'reload' && !match
       <section>
         <h2>Bring your own copy</h2>
         <p>You’ll need to <strong>own the game already</strong>. Choose where you bought it, then point the installer to your copy. If it’s from Steam, setup checks the licence and the game files too.</p>
-        <p>I wrote about what happens after that in <a href="thought-second-launch.html">Designing for the second launch</a>.</p>
       </section>
     </article>
     <i class="rule" data-perch=".73" aria-hidden="true"></i>
@@ -1521,7 +1520,7 @@ addEventListener('scroll', () => {
   trail = d > 0 === trail > 0 ? trail + d : d;
   if (y < 40 && d < 0) bar.classList.remove('up'); else if (trail > 14 && y > 40 && !held) rollUp(); else if (trail < -10) bar.classList.remove('up');
 }, { passive: true });
-/* On a phone the line under the bar waits until the page has moved, and on the homepage the small name waits until the big one has gone (home.css). */
+/* On a phone the line under the bar waits until the page has moved, and the name waits until the page's title has gone (site.css). */
 const title = document.querySelector('main h1');
 function edge() { bar.classList.toggle('moved', scrollY > 8); bar.classList.toggle('past', !title || title.getBoundingClientRect().bottom < 70); }
 addEventListener('scroll', edge, { passive: true }); addEventListener('resize', edge); addEventListener('pageshow', edge); edge();

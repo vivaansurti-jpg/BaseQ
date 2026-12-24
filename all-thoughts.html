@@ -8,7 +8,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <title>All thoughts – BaseQ Labs</title>
   <meta name="description" content="Every note written at BaseQ Labs, newest first.">
-  <link rel="stylesheet" href="site.css?v=header-1">
+  <link rel="stylesheet" href="site.css?v=all-1">
   <link rel="stylesheet" href="entries.css?v=clean-1">
 <script>
 /* Which holiday is it? Runs before anything is drawn. Change the dates here (month * 100 + day), in every page. */
@@ -74,7 +74,7 @@ if (performance.getEntriesByType?.('navigation')[0]?.type === 'reload' && !match
   <div class="opening">
     <h1 aria-label="All thoughts." style="--sun-at:4.04em;--behind:var(--art-thoughts)"><span aria-hidden="true">All tho<span class="ledge" data-perch=".5"><span>u</span></span>ghts.</span></h1>
     <div class="under">
-      <p class="count">3 thoughts, newest first.</p>
+      <p class="count">1 thought so far.</p>
       <button class="bot-toggle" type="button" role="switch" aria-checked="true" aria-label="Milo, the animated robot"><i aria-hidden="true"></i><span aria-hidden="true">Milo <b>on</b></span></button>
     </div>
   </div>
@@ -83,17 +83,9 @@ if (performance.getEntriesByType?.('navigation')[0]?.type === 'reload' && !match
          To add one: copy a thought-….html page and write it. Then copy an <article> here, give it the same id and a picture (square, 400 by 400), and point its link at the new page.
          Go easy on styling: <em> for titles of games and a light stress, <strong> once at most, and underlining only for links.
          Then run node sync-featured.mjs and node sync-site.mjs. The five newest show on Thoughts; the ones marked data-featured show on the homepage. -->
-    <article id="a-place-to-sit" data-featured>
+    <article id="purpose" data-featured>
       <i class="rule" data-perch=".73" aria-hidden="true"></i>
-      <a class="row" href="thought-a-place-to-sit.html"><img class="stamp" src="assets/print-ledge.jpg" width="400" height="400" alt="" loading="lazy" draggable="false"><h3>A robot needs a place to sit</h3><p>How a letter turned into a ledge.</p><time datetime="2026-12">Dec 2026</time><b aria-hidden="true">↗</b></a>
-    </article>
-    <article id="second-launch" data-featured>
-      <i class="rule" data-perch=".73" aria-hidden="true"></i>
-      <a class="row" href="thought-second-launch.html"><img class="stamp" src="assets/print-play.jpg" width="400" height="400" alt="" loading="lazy" draggable="false"><h3>Designing for the second launch</h3><p>What a launcher needs once the setup is done.</p><time datetime="2026-12">Dec 2026</time><b aria-hidden="true">↗</b></a>
-    </article>
-    <article id="neon-spade" data-featured>
-      <i class="rule" data-perch=".73" aria-hidden="true"></i>
-      <a class="row" href="thought-neon-spade.html"><img class="stamp" src="assets/print-spade.jpg" width="400" height="400" alt="" loading="lazy" draggable="false"><h3>A small spade in a neon sign</h3><p>The one shape that tells you it’s a card game.</p><time datetime="2026-12">Dec 2026</time><b aria-hidden="true">↗</b></a>
+      <a class="row" href="thought-purpose.html"><img class="stamp" src="assets/print-compass.jpg" width="400" height="400" alt="" loading="lazy" draggable="false"><h3>Purpose</h3><p>Why BaseQ Labs exists.</p><time datetime="2026-12">Dec 2026</time><b aria-hidden="true">↗</b></a>
     </article>
   </div>
   <i class="rule" data-perch=".73" aria-hidden="true"></i>
@@ -1515,7 +1507,7 @@ addEventListener('scroll', () => {
   trail = d > 0 === trail > 0 ? trail + d : d;
   if (y < 40 && d < 0) bar.classList.remove('up'); else if (trail > 14 && y > 40 && !held) rollUp(); else if (trail < -10) bar.classList.remove('up');
 }, { passive: true });
-/* On a phone the line under the bar waits until the page has moved, and on the homepage the small name waits until the big one has gone (home.css). */
+/* On a phone the line under the bar waits until the page has moved, and the name waits until the page's title has gone (site.css). */
 const title = document.querySelector('main h1');
 function edge() { bar.classList.toggle('moved', scrollY > 8); bar.classList.toggle('past', !title || title.getBoundingClientRect().bottom < 70); }
 addEventListener('scroll', edge, { passive: true }); addEventListener('resize', edge); addEventListener('pageshow', edge); edge();

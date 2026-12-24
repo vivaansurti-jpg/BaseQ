@@ -6,10 +6,10 @@
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <title>A robot needs a place to sit – BaseQ Labs</title>
-  <meta name="description" content="How a letter turned into a ledge.">
-  <link rel="stylesheet" href="site.css?v=header-1">
-  <link rel="stylesheet" href="project.css?v=marks-1">
+  <title>Purpose – BaseQ Labs</title>
+  <meta name="description" content="Why BaseQ Labs exists.">
+  <link rel="stylesheet" href="site.css?v=all-1">
+  <link rel="stylesheet" href="project.css?v=all-1">
 <script>
 /* Which holiday is it? Runs before anything is drawn. Change the dates here (month * 100 + day), in every page. */
 {
@@ -72,19 +72,19 @@ if (performance.getEntriesByType?.('navigation')[0]?.type === 'reload' && !match
 </svg></div>
 <main class="wrap">
     <article>
-      <h1>A robot needs a place to sit</h1>
-      <p class="subtitle">How a letter turned into a ledge.</p>
+      <h1>Purpose</h1>
+      <p class="subtitle">Why BaseQ Labs exists.</p>
       <p class="meta"><time datetime="2026-12">Dec 2026</time></p>
       <i class="rule" data-perch=".73" aria-hidden="true"></i>
       <section>
-        <p>Look at the Q at the top of this site. Now imagine taking Milo, the robot, away. It’s a letter again. Put him back and the curve becomes <em>a little ledge</em>, just wide enough for two dangling feet.</p>
-        <p>That trick works further down the page, too. The top of a picture becomes a bench. A thin line between two titles can take the weight of a very small visitor.</p>
-        <p>My favourite part is <strong>the landing</strong>. The picture gives a little under Milo’s weight, then springs back. That tiny movement makes the two feel like they live in the same place.</p>
-        <p><a href="robot.html">Meet Milo →</a></p>
+        <p>BaseQ Labs exists because I wanted one place for all the odd ideas I can’t leave alone. Some of them turn into apps. One turned into a robot who sits on the letters.</p>
+        <p>The projects here don’t have much in common, and I’m fine with that. There’s a notes app, a card game, and something that catches you scrolling in your lap. I wanted to see each of them exist, and I wanted them to look like somebody cared.</p>
+        <p>So <strong>the purpose</strong> is to explore what technology can be, and to learn how things work by making them. I don’t want to pick one field and stay there. When my interests change, the lab will change with them.</p>
+        <p>It should be fun, too. If something here makes you smile, it’s doing its job.</p>
+        <p><a href="projects.html">See the projects →</a></p>
       </section>
     </article>
     <i class="rule" data-perch=".73" aria-hidden="true"></i>
-    <a class="next" href="thought-second-launch.html"><small>Next thought</small><span>Designing for the second launch</span><b aria-hidden="true">→</b></a>
     <div class="page-links"><a class="try" href="all-thoughts.html"><span aria-hidden="true">←</span> All thoughts</a></div>
   </main>
 <footer class="end">
@@ -1503,7 +1503,7 @@ addEventListener('scroll', () => {
   trail = d > 0 === trail > 0 ? trail + d : d;
   if (y < 40 && d < 0) bar.classList.remove('up'); else if (trail > 14 && y > 40 && !held) rollUp(); else if (trail < -10) bar.classList.remove('up');
 }, { passive: true });
-/* On a phone the line under the bar waits until the page has moved, and on the homepage the small name waits until the big one has gone (home.css). */
+/* On a phone the line under the bar waits until the page has moved, and the name waits until the page's title has gone (site.css). */
 const title = document.querySelector('main h1');
 function edge() { bar.classList.toggle('moved', scrollY > 8); bar.classList.toggle('past', !title || title.getBoundingClientRect().bottom < 70); }
 addEventListener('scroll', edge, { passive: true }); addEventListener('resize', edge); addEventListener('pageshow', edge); edge();

@@ -8,9 +8,9 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <title>Mochila – BaseQ Labs</title>
   <meta name="description" content="A backpack for the MacBook notch: timers, notes, files and music in one small space.">
-  <link rel="stylesheet" href="site.css?v=header-1">
+  <link rel="stylesheet" href="site.css?v=all-1">
   <link rel="stylesheet" href="cards.css">
-  <link rel="stylesheet" href="project.css?v=marks-1">
+  <link rel="stylesheet" href="project.css?v=all-1">
 <script>
 /* Which holiday is it? Runs before anything is drawn. Change the dates here (month * 100 + day), in every page. */
 {
@@ -1510,7 +1510,7 @@ addEventListener('scroll', () => {
   trail = d > 0 === trail > 0 ? trail + d : d;
   if (y < 40 && d < 0) bar.classList.remove('up'); else if (trail > 14 && y > 40 && !held) rollUp(); else if (trail < -10) bar.classList.remove('up');
 }, { passive: true });
-/* On a phone the line under the bar waits until the page has moved, and on the homepage the small name waits until the big one has gone (home.css). */
+/* On a phone the line under the bar waits until the page has moved, and the name waits until the page's title has gone (site.css). */
 const title = document.querySelector('main h1');
 function edge() { bar.classList.toggle('moved', scrollY > 8); bar.classList.toggle('past', !title || title.getBoundingClientRect().bottom < 70); }
 addEventListener('scroll', edge, { passive: true }); addEventListener('resize', edge); addEventListener('pageshow', edge); edge();

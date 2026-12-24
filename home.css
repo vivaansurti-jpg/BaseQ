@@ -122,11 +122,6 @@
   .hero-info{top:0;margin:0 0 4px}
 }
 
-/* On a phone the small name in the bar stays away while the big one is on the screen. */
-@media(max-width:700px){
-  .logo .fold{transition:opacity .18s}
-  header:not(.past) .logo .fold{opacity:0}
-}
 /* Featured work and writing */
 .selection{max-width:calc(1120px * var(--k));margin-top:var(--gap);scroll-margin-top:112px}
 .hero + .selection{margin-top:calc(var(--gap) - var(--hero-slack))}

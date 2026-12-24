@@ -8,9 +8,9 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <title>Loser’s Bar – BaseQ Labs</title>
   <meta name="description" content="A card game set in a smoky bar. I designed the visuals and built the interactions.">
-  <link rel="stylesheet" href="site.css?v=header-1">
+  <link rel="stylesheet" href="site.css?v=all-1">
   <link rel="stylesheet" href="cards.css">
-  <link rel="stylesheet" href="project.css?v=marks-1">
+  <link rel="stylesheet" href="project.css?v=all-1">
 <script>
 /* Which holiday is it? Runs before anything is drawn. Change the dates here (month * 100 + day), in every page. */
 {
@@ -91,7 +91,7 @@ if (performance.getEntriesByType?.('navigation')[0]?.type === 'reload' && !match
       <section>
         <h2>A spade with two jobs</h2>
         <p>Cover the spade and the sign could belong to a music venue. Uncover it and you’re thinking about <strong>cards</strong>.</p>
-        <p>It also fills the space under the end of “Loser’s”, where the shorter word “Bar” leaves a gap. There’s more about it in <a href="thought-neon-spade.html">A small spade in a neon sign</a>.</p>
+        <p>It also fills the space under the end of “Loser’s”, where the shorter word “Bar” leaves a gap.</p>
       </section>
     </article>
     <i class="rule" data-perch=".73" aria-hidden="true"></i>
@@ -1514,7 +1514,7 @@ addEventListener('scroll', () => {
   trail = d > 0 === trail > 0 ? trail + d : d;
   if (y < 40 && d < 0) bar.classList.remove('up'); else if (trail > 14 && y > 40 && !held) rollUp(); else if (trail < -10) bar.classList.remove('up');
 }, { passive: true });
-/* On a phone the line under the bar waits until the page has moved, and on the homepage the small name waits until the big one has gone (home.css). */
+/* On a phone the line under the bar waits until the page has moved, and the name waits until the page's title has gone (site.css). */
 const title = document.querySelector('main h1');
 function edge() { bar.classList.toggle('moved', scrollY > 8); bar.classList.toggle('past', !title || title.getBoundingClientRect().bottom < 70); }
 addEventListener('scroll', edge, { passive: true }); addEventListener('resize', edge); addEventListener('pageshow', edge); edge();
