@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>BaseQ Experimental – BaseQ Labs</title>
     <meta name="description" content="A 3D opening for BaseQ Labs that starts inside the letters of its own logo.">
-    <style>@font-face{font-family:Inter Tight;src:url(./assets/inter-tight-normal.woff2)format("woff2");font-weight:100 900}html,body{height:100%;margin:0;overflow:hidden}#back{left:max(20px, env(safe-area-inset-left));top:max(20px, env(safe-area-inset-top));min-height:44px;color:var(--text);background:color-mix(in srgb, var(--behind) 62%, transparent);border-radius:22px;align-items:center;gap:6px;padding:0 16px;font:500 14px/1 Inter Tight,sans-serif;text-decoration:none;transition:background .2s;display:flex;position:fixed}#back:hover{background:color-mix(in srgb, var(--behind) 88%, transparent)}#back:focus-visible{outline:2px solid var(--text);outline-offset:2px}:fullscreen #back{display:none}</style>
+    <style>@font-face{font-family:Inter Tight;src:url(./assets/inter-tight-normal.woff2)format("woff2");font-weight:100 900}html,body{height:100%;margin:0;overflow:hidden}#back{left:max(20px, env(safe-area-inset-left));top:max(20px, env(safe-area-inset-top));min-height:44px;color:var(--text);background:color-mix(in srgb, var(--behind) 62%, transparent);border-radius:22px;align-items:center;gap:6px;padding:0 16px;font:500 14px/1 Inter Tight,sans-serif;text-decoration:none;transition:background .2s;display:flex;position:fixed}#back:hover{background:color-mix(in srgb, var(--behind) 88%, transparent)}#back:focus-visible{outline:2px solid var(--text);outline-offset:2px}:fullscreen #back{display:none}@media (height<=500px){body:not(.upright) main:not(.exploring):not(:has(#before:not([hidden]))) #back{display:none}}</style>
     <script type="module" crossorigin src="./assets/film.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index.css">
   </head>
@@ -35,6 +35,12 @@
         <button type="button" id="skip">Skip intro</button>
         <button type="button" id="replay" hidden>Replay</button>
       </div>
+      <section id="turn" role="status">
+        <svg viewBox="0 0 96 96" aria-hidden="true"><rect x="29" y="12" width="38" height="72" rx="7"/><path d="M43 76h10"/></svg>
+        <h2>Rotate your <span id="device">phone</span></h2>
+        <p>This experience is best viewed in landscape.</p>
+        <p>Nothing happening? Turn off rotation lock.</p>
+      </section>
     <a id="back" href="../baseq-experimental.html"><span aria-hidden="true">←</span> BaseQ Labs</a>
     </main>
   </body>
