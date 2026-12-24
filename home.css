@@ -32,6 +32,7 @@
   margin-top:28px;
   display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;
 }
+.hero-info{position:relative;top:8px}      /* a touch lower, without moving the title or the sections below */
 .hero-actions{display:flex;align-items:center}
 /* Text links in the poster's own serif. The first keeps its pen stroke; the second draws it on hover. */
 .hero-actions{gap:4px 28px;font:400 21px/1.2 "BaseQ Serif",Georgia,serif;letter-spacing:-.015em;color:var(--print)}
@@ -118,7 +119,7 @@
   .hero h1{width:var(--title)}
   .hero .mark{--unit:calc(var(--tall) * .00108)}
   .hero-info,.hero-actions{flex-direction:column;align-items:flex-start;gap:2px}
-  .hero-info{margin:0 0 4px}
+  .hero-info{top:0;margin:0 0 4px}
 }
 
 /* Featured work and writing */
