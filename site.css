@@ -18,6 +18,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* ---------- header ---------- */
 header{position:relative;display:flex;justify-content:space-between;align-items:baseline;padding-top:28px}
 .logo span{display:inline-block;white-space:pre}
+/* The BQ logo: the same drawing as favicon.svg, in the colours of the day. Its capitals are centred on the capitals of the name. */
+.logo svg{display:inline-block;width:1.92em;height:1.42em;margin-block:-.4em;vertical-align:-.105em}
+.logo .fold{margin-left:.5em}
 .logo{position:relative;font-size:20px;font-weight:640;letter-spacing:-.01em;white-space:nowrap}
 nav{display:flex;gap:32px;font-size:16px;font-weight:500}
 .pull{display:none}
@@ -274,7 +277,7 @@ header::after{
 .mark.peeking rect{pointer-events:none}
 @media(min-width:701px){
   header{position:sticky;top:0;z-index:3;padding-block:23px 19px;transition:transform .28s cubic-bezier(.4,0,.2,1);
-    --p:0;--l0:0px;--l1:0px;--r0:0px;--r1:0px;--t1:0px;--b1:0px;--name:0px;--links:0px;--ase:0px;--tuck:0px;--q:0px;--small:1;--shut:min(1,1.8 * var(--p));pointer-events:none}
+    --p:0;--l0:0px;--l1:0px;--r0:0px;--r1:0px;--t1:0px;--b1:0px;--name:0px;--links:0px;--tuck:0px;--shut:min(1,1.8 * var(--p));pointer-events:none}
   header::before{
     content:"";position:absolute;z-index:-1;pointer-events:none;background:var(--paper) var(--grain);
     left:calc(var(--l0) + (var(--l1) - var(--l0)) * var(--p));right:calc(var(--r0) + (var(--r1) - var(--r0)) * var(--p));
@@ -284,14 +287,13 @@ header::after{
   header.folded::before{pointer-events:auto}
   header::after{left:calc(var(--edge) + (var(--l1) - var(--edge)) * var(--p));right:calc(var(--edge) + (var(--r1) - var(--edge)) * var(--p));opacity:calc(.8 - 6 * var(--p));transition:none}      /* gone before the label is drawn, so there are never two lines */
   .logo,header nav{pointer-events:auto}
-  .logo{transform-origin:0 73.3%;transform:translateX(calc(var(--name) * var(--p))) scale(calc(1 - (1 - var(--small)) * var(--p)))}      /* it shrinks onto its baseline, which the links share */
+  .logo{transform:translateX(calc(var(--name) * var(--p)))}
   header nav{transform:translateX(calc(var(--links) * var(--p)))}
   header nav a{translate:calc(-1 * var(--i,0) * var(--tuck) * var(--p))}
   .logo .fold{opacity:calc(1 - 1.6 * var(--shut));clip-path:inset(-20% calc(100% * var(--shut)) -20% 0)}
-  .logo .fold ~ *{transform:translateX(calc(-1 * var(--ase) * var(--shut)))}      /* the rest closes up on the B */
-  .folded .logo{pointer-events:none}                    /* folded, only the letters left are the link: the hidden ones still take up room */
+  .folded .logo{pointer-events:none}                    /* folded, only the BQ is the link: the hidden name still takes up room */
   .folded .logo .keep:first-child{pointer-events:auto;position:relative}
-  .folded .logo .keep:first-child::after{content:"";position:absolute;inset:-6px calc(-1 * var(--q) - 14px) -6px -14px;border-radius:12px}
+  .folded .logo .keep:first-child::after{content:"";position:absolute;inset:-6px -12px -6px -14px;border-radius:12px}
   .folded .logo:focus-visible{outline:0}
   .folded .logo:focus-visible .keep:first-child::after{outline:3px solid var(--green);outline-offset:-5px}
   header.up{transform:translateY(-105%);pointer-events:none}
