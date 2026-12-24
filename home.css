@@ -122,6 +122,11 @@
   .hero-info{top:0;margin:0 0 4px}
 }
 
+/* On a phone the small name in the bar stays away while the big one is on the screen. */
+@media(max-width:700px){
+  .logo .fold{transition:opacity .18s}
+  header:not(.past) .logo .fold{opacity:0}
+}
 /* Featured work and writing */
 .selection{max-width:calc(1120px * var(--k));margin-top:var(--gap);scroll-margin-top:112px}
 .hero + .selection{margin-top:calc(var(--gap) - var(--hero-slack))}
@@ -132,9 +137,8 @@
 .divider.closing{position:relative;display:block;margin-top:var(--gap)}
 .divider svg{position:absolute;inset:-4px 0 auto;width:100%;height:8px;overflow:visible}
 .divider path{fill:none;stroke:currentColor;stroke-width:2px;stroke-linecap:round;opacity:.8}
-/* A small dot in a gap in the middle marks a new section. The lines between the rows of a list don't have one. */
-.divider{--dot:calc(7px * var(--k))}
-.divider svg{mask:linear-gradient(90deg,#000 calc(50% - 1.43 * var(--dot)),#0000 0 calc(50% + 1.43 * var(--dot)),#000 0)}
+/* A small dot in a gap in the middle marks a new section. The lines between the rows of a list don't have one. Its size, and what takes its place on a holiday, are in site.css. */
+.divider svg{mask:linear-gradient(90deg,#000 calc(50% - var(--dot-gap)),#0000 0 calc(50% + var(--dot-gap)),#000 0)}
 .divider::after{content:"";position:absolute;left:calc(50% - var(--dot) / 2);top:calc(-1px - var(--dot) / 2);width:var(--dot);height:var(--dot);border-radius:50%;background:currentColor}
 .section-title h2{font:400 clamp(38px,3.6vw,44px)/1.1 "BaseQ Serif",Georgia,serif;letter-spacing:-.025em;color:var(--print)}
 .section-title h2 span{white-space:nowrap}

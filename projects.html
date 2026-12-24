@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="site.css?v=clean-1">
+<link rel="stylesheet" href="site.css?v=header-1">
 <link rel="stylesheet" href="cards.css">
 <link rel="stylesheet" href="work.css?v=soon-2">
 <script>
@@ -1530,6 +1530,10 @@ addEventListener('scroll', () => {
   trail = d > 0 === trail > 0 ? trail + d : d;
   if (y < 40 && d < 0) bar.classList.remove('up'); else if (trail > 14 && y > 40 && !held) rollUp(); else if (trail < -10) bar.classList.remove('up');
 }, { passive: true });
+/* On a phone the line under the bar waits until the page has moved, and on the homepage the small name waits until the big one has gone (home.css). */
+const title = document.querySelector('main h1');
+function edge() { bar.classList.toggle('moved', scrollY > 8); bar.classList.toggle('past', !title || title.getBoundingClientRect().bottom < 70); }
+addEventListener('scroll', edge, { passive: true }); addEventListener('resize', edge); addEventListener('pageshow', edge); edge();
 bar.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) bar.classList.remove('up'); });
 calmly.addEventListener?.('change', settle);
 
