@@ -1,0 +1,204 @@
+/* --gap: the space from the end of a section to the next drawn line, the same everywhere. --section: from the last line to the footer.
+   --hero-slack is the empty space already under the hero's last line. */
+:root{--section:clamp(112px,10vw,144px);--gap:calc(.875 * var(--section));--row:23px;--hero-slack:27px}
+@media(max-width:700px){:root{--hero-slack:45px;--row:20px}}
+.end{margin-top:var(--section)}      /* from the closing line to the footer; the line sits a little closer to the contact form */
+@media(min-width:701px){.sun{top:calc(47px - var(--section));width:calc(1.25 * var(--section) - 6px)}}      /* always the same distance under that line */
+
+/* Homepage poster */
+.hero{
+  max-width:1040px;
+  padding-block:14px 32px;
+}
+/* The robot keeps his own size (--unit), pinned to his seat on the Q. */
+.hero .mark{
+  inset:calc(15.24% - 146 * var(--unit)) auto auto calc(85.695% - 629 * var(--unit));
+  width:calc(734 * var(--unit));height:auto;
+}
+.hero .art{
+  width:55%;aspect-ratio:1;left:51%;bottom:-1%;
+  background-image:var(--art-home);
+}
+/* The everyday Q's tail is trimmed square, shorter than in the artwork. */
+:is([data-season=normal],[data-season=aprilfools]) .hero .art{clip-path:polygon(0 0,100% 0,100% 60%,60% 100%,0 100%)}
+:is([data-season=normal],[data-season=aprilfools]) .hero #ink image{display:inline;opacity:.65}
+[data-season=normal] .salutation{display:none}
+[data-season=aprilfools] .hero .art{rotate:180deg;transform-origin:42.7% 40%}      /* turned about the middle of the ring, so only the tail gives it away */
+.salutation{
+  position:absolute;display:flex;align-items:center;gap:14px;
+}
+.hero .greet{margin:0;font-size:clamp(21px,2.3vw,25px);transform:rotate(-3deg)}
+.hero-info{
+  margin-top:28px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;
+}
+.hero-actions{display:flex;align-items:center}
+/* Text links in the poster's own serif. The first keeps its pen stroke; the second draws it on hover. */
+.hero-actions{gap:4px 28px;font:400 21px/1.2 "BaseQ Serif",Georgia,serif;letter-spacing:-.015em;color:var(--print)}
+.hero-actions a{display:inline-flex;align-items:center;gap:.3em;min-height:44px;white-space:nowrap}
+.hero-actions span{position:relative}
+.hero-actions span::after{
+  content:"";position:absolute;inset:auto 0 -5px;height:6px;background:var(--pink);
+  mask:var(--pen-stroke) center/100% 100% no-repeat;transform-origin:left;
+}
+.hero-actions a:not(:first-child, :hover, :focus-visible) span::after{transform:scaleX(0)}
+.hero-actions b{font:400 .9em/1 system-ui}
+.hero-actions a:is(:hover,:focus-visible) b{transform:translate(3px,-3px)}
+@media(prefers-reduced-motion:no-preference){
+  .hero-actions span::after{transition:transform .3s}
+  .hero-actions b{transition:transform .22s}
+}
+@media(min-width:701px){
+  /* Reserve space for the header, the controls and a blank strip below them. */
+  .hero{
+    --available:calc(100vh - 225px);
+    --wide:min(100vw - 2 * var(--edge),456px + 50vw,1056px);      /* on a wide screen the lettering may run past the text column */
+    --title:min(var(--wide),max(340px,var(--available)) * 1468 / 958);
+    /* The same space above the letters as below the links: from the 73px header to the B, and from the pen stroke to the bottom of the screen.
+       The letters start 14.2% down their box (hence 1.142) and the pen stroke ends 57px under it. */
+    --tall:min(max(340px,var(--available)),var(--wide) * 958 / 1468);
+    --drop:max(0px,calc((100vh - 130px - 1.142 * var(--tall)) / 2));
+    padding-block:var(--drop) 14px;
+  }
+  .hero h1{width:var(--title)}
+  .hero .mark{--unit:clamp(.42px,calc(var(--available) / 958),.66px)}
+  .hero-info{margin-top:18px}
+  .hero .salutation{top:calc(var(--drop) - 12px + clamp(20px,calc(var(--available) * .14 - 30px),48px));left:var(--edge)}
+}
+/* On an upright tablet About is already on the first screen, so the space above matches the gap between sections instead. */
+@media(min-width:701px) and (orientation:portrait){
+  .hero{--drop:calc(var(--gap) - .142 * var(--tall))}
+}
+@media(min-width:701px) and (max-width:900px){
+  .hero .mark{--unit:clamp(.36px,calc(var(--available) / 958),.5px)}
+}
+@media(max-width:700px){
+  .hero{--title:calc(100vw - 2 * var(--edge));padding-block-start:70px}
+  .salutation{top:calc(.0926 * var(--title) + 28px);gap:10px}
+  .hero .dash{width:32px}
+  .hero-info{gap:10px 18px;margin-top:32px}
+  .hero-actions{font-size:clamp(17px,4.8vw,20px);gap:0 18px;flex-wrap:wrap}
+}
+
+@media(max-width:700px) and (max-height:760px){
+  .hero{padding-block-start:42px}
+  .salutation{top:calc(.0926 * var(--title))}
+  .hero-info{row-gap:8px;margin-top:18px}
+}
+@media(max-width:700px) and (max-height:620px){
+  .hero{padding-block-start:32px}
+  .hero-info{row-gap:4px;margin-top:10px}
+}
+
+/* On a phone held upright the wordmark is turned on its side, reading from the bottom up, in two columns. --s is the size of one drawing unit; the lettering is 814 x 1456 of them.
+   It fills the width, unless that would push the links off the first screen. */
+.dot-seat{display:none}
+@media(max-width:480px) and (orientation:portrait){
+  .hero{--s:min((100vw - 44px) / 814,max(.33px,(100svh - 206px) / 1456));padding-block-start:18px}
+  .hero h1{width:calc(814 * var(--s));height:calc(1456 * var(--s))}
+  .hero .print{position:absolute;left:0;top:0;width:calc(1468 * var(--s));height:calc(958 * var(--s));transform-origin:0 0;transform:translate(calc(-136 * var(--s)),calc(1459 * var(--s))) rotate(-90deg)}
+  .hero .art{left:10%;bottom:auto;top:37%;width:110%}
+  .dot-seat{display:block;position:absolute;left:calc(737 * var(--s));top:calc(222 * var(--s));width:calc(74 * var(--s));height:4px}
+  .hero .mark{inset:calc(222 * var(--s) - 146 * var(--unit)) auto auto calc(774 * var(--s) - 629 * var(--unit))}
+  .hero-info{margin-top:14px;row-gap:2px}
+  .salutation{top:12px}
+}
+
+/* Featured work and writing */
+.selection{max-width:1040px;margin-top:var(--gap);scroll-margin-top:112px}
+.hero + .selection{margin-top:calc(var(--gap) - var(--hero-slack))}
+.selection:has(.notes) + .selection{margin-top:calc(var(--gap) - var(--row))}      /* a list already ends with a row's padding */
+/* Every section opens with one full-width drawn line, and its title sits under it. */
+.section-title{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:40px;padding-top:36px}
+.divider{position:absolute;inset:0 0 auto;height:1px;color:var(--green);pointer-events:none}
+.divider.closing{position:relative;display:block;margin-top:var(--gap)}
+.divider svg{position:absolute;inset:-4px 0 auto;width:100%;height:8px;overflow:visible}
+.divider path{fill:none;stroke:currentColor;stroke-width:2px;stroke-linecap:round;opacity:.8}
+.section-title h2{font:400 clamp(38px,3.6vw,44px)/1.1 "BaseQ Serif",Georgia,serif;letter-spacing:-.025em;color:var(--print)}
+.section-title h2 span{white-space:nowrap}
+.section-title a{font-size:17px;color:var(--green);font-weight:550;white-space:nowrap;padding-block:12px;margin-block:-12px}
+.selection b{display:inline-block;font:400 1.25em/1 system-ui;transition:transform .22s}
+.selection a:is(:hover,:focus-visible) b{transform:translate(3px,-3px)}
+.selection .jobs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:calc(var(--section) / 2)}
+.cap{flex-wrap:wrap}
+.cap h3{font-size:22px}
+.jobs p{max-width:42ch;font-size:16px}
+.notes{list-style:none;padding:0}
+.notes::after{display:none}      /* the next section's line closes the list */
+.rule{position:relative;display:block;height:1px;opacity:.65}
+.notes a{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:24px;padding-block:var(--row)}
+.notes span{justify-self:start;position:relative;font:400 clamp(21px,1.9vw,24px)/1.22 "BaseQ Serif",Georgia,serif;letter-spacing:-.015em}
+.notes span::after{content:"";position:absolute;inset:auto 0 -7px;height:8px;background:var(--pink);mask:var(--pen-stroke) center/100% 100% no-repeat;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.notes time,.notes b,.notes a:is(:hover,:focus-visible){color:var(--green)}
+.notes a:is(:hover,:focus-visible) span::after{transform:scaleX(1)}
+.notes time{font-size:16px;font-weight:500}
+.notes b{font-size:26px}
+@media(max-width:700px){
+  .section-title{align-items:center;gap:12px;padding-top:28px}
+  .section-title h2{font-size:clamp(32px,8vw,44px)}
+  .section-title a{font-size:15px}
+  .selection .jobs{grid-template-columns:minmax(0,1fr)}
+  .notes a{grid-template-columns:1fr auto;gap:8px 22px}
+  .notes time{grid-column:1;font-size:14px}
+  .notes b{grid-area:1/2/3/3}
+  .notes span{font-size:20px;text-wrap:balance;max-width:78%}
+}
+@media(max-width:540px){.section-title h2 span{display:block;width:max-content}}
+
+/* About */
+:is(#about,#contact):focus{outline:none}
+.bio{max-width:32em;font-size:21px;line-height:1.45;letter-spacing:-.01em;text-wrap:pretty}
+.bio p+p{margin-top:1em}
+.bio a:hover{color:var(--green)}
+@media(max-width:700px){
+  .bio{font-size:20px;line-height:1.42}
+}
+
+/* Compact desktop project preview. Keep the full captions on smaller screens. */
+.featured-work .short-caption{display:none}
+@media(min-width:1001px){
+  .featured-work .jobs{column-gap:36px}
+  .featured-work .full-caption{display:none}
+  .featured-work .short-caption{display:inline}
+  .featured-work img[src="assets/buckshot.jpg"]{padding:3%;object-fit:contain;background:black}
+  .featured-work a:is(:hover,:focus-visible) .pic::before{transform:translate(6px,6px)}
+}
+@media(min-width:1001px) and (prefers-reduced-motion:no-preference){
+  .featured-work .pic>img{transition:translate .18s ease-out}
+  .featured-work a:is(:hover,:focus-visible) .pic>img{translate:-2px -3px}
+}
+@media(min-width:1001px) and (prefers-reduced-motion:reduce){
+  .featured-work .pic::before{transition:none}
+}
+@media(max-width:360px){
+  .section-title{gap:8px}
+  .section-title h2{font-size:28px}
+  .section-title a{font-size:14px}
+}
+
+/* Research and correspondence */
+.papers-preview li:not(:has(a)){font-size:19px;text-wrap:pretty;padding-bottom:23px}
+.contact-grid{display:grid;grid-template-columns: minmax(0,2fr) minmax(0,3fr);gap:clamp(32px,6vw,84px);margin-top:56px}
+.details h3{font:400 28px/1.18 "BaseQ Serif",Georgia,serif;margin-bottom:12px}
+.details a{font-size:18px;overflow-wrap:anywhere}
+.details a:hover{color:var(--green)}
+.details p{max-width:32ch;margin-top:28px;color:var(--soft);text-wrap:pretty}
+.message{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 32px}
+.message .wide{grid-column:1/-1}
+.message label{position:relative;display:block;color:var(--green);font-size:15px;font-weight:550}
+.message label::after{content:"";position:absolute;inset:auto 0 -3px;height:8px;background:var(--green);mask:var(--pen-rule) center/100% 100% no-repeat;opacity:.65;pointer-events:none}
+.message label:focus-within::after{background:var(--pink);opacity:1;transform:scaleY(1.5)}
+.message :is(input,textarea){display:block;width:100%;min-height:48px;border:none;border-radius:0;padding:11px 0;background:transparent;color:var(--ink);font:400 17px/1.35 "Google Sans",system-ui,sans-serif}
+.message :is(input,textarea):focus-visible{outline:2px solid transparent}      /* the pen line under it turns pink instead */
+.message textarea{resize:vertical}
+.compose{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.compose button{background:var(--green) var(--specks) center/360px;color:var(--on-ground);padding:10px 18px;min-height:44px;font-size:16px;font-weight:550}
+.compose small{font-size:14px;color:var(--soft)}
+@media(max-width:700px){
+  .contact-grid{grid-template-columns:minmax(0,1fr);gap:44px;margin-top:44px}
+  .details p{margin-top:20px;max-width:42ch}
+  .message{gap:28px 20px}
+  .compose{margin-top:6px}
+  .papers-preview li:not(:has(a)){font-size:17px}
+}
+@media(max-width:480px){.message{grid-template-columns:minmax(0,1fr)}}

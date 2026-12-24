@@ -1,0 +1,23 @@
+/* ---------- Projects ---------- */
+.hero{--size:clamp(52px,17.5vw,148px);display:grid;grid-template-columns:max-content calc((100% - 64px) / 3);justify-content:space-between;align-items:start;padding-block:calc(var(--clear) - .166 * var(--size)) 0}      /* the title stands on the same line as Research's and Thoughts', and the words start above the third picture */
+.hero>div{margin:16px 0 -80px}      /* level with the top of the capital; a holiday greeting never moves the pictures */
+/* The title is drawn at exactly the size entries.css gives Research's. The robot keeps his own size (--unit), pinned to his seat on the o. */
+.hero h1{font-size:var(--size);width:3.829em;height:1em}
+.hero .mark{inset:calc(0.3799em - 108 * var(--unit)) auto auto calc(1.2977em - 291 * var(--unit));width:calc(734 * var(--unit));height:auto}
+.art{left:.84em;top:-.257em;width:2.32em;height:1.6em;background-image:var(--art-work)}
+.hero p.about{font-size:20px;line-height:1.45;padding-bottom:4px}
+.hero .bot-toggle{margin-top:10px}
+.jobs{grid-template-columns:repeat(3,minmax(0,1fr));padding-top:calc(var(--clear) + 22px)}      /* measured from the tail of the j */
+#robot-actions{scroll-margin-top:100px}
+@media (max-width:1120px) and (min-width:1001px){.cap{display:block;line-height:1.3}.cap h2{display:inline;font-size:19px}.cap time{margin-left:7px;white-space:nowrap}}      /* a tablet on its side: long names stay on one line */
+@media (max-width:1000px) and (min-width:701px){.hero{grid-template-columns:max-content minmax(0,1fr);gap:36px;--size:clamp(104px,14.4vw,140px)}.hero h1{margin-bottom:calc(.15em + 13px)}.hero>div{margin:10px 0 0}.jobs{grid-template-columns:repeat(2,minmax(0,1fr));gap:72px 22px;padding-top:calc(var(--clear) - 13px)}.cap{display:block;line-height:1.3}.cap h2{display:inline;font-size:19px}.cap time{margin-left:7px;white-space:nowrap}}
+@media (max-width:700px){
+.hero{display:block}
+.hero>div{margin:0}
+.hero p.about{margin-top:calc(6vw + 10px);font-size:18px}
+.jobs{grid-template-columns:minmax(0,1fr);gap:72px 16px;padding-top:43px}
+.cap{display:block;margin-top:12px;line-height:1.25}
+.cap h2{display:inline;font-size:17px}
+.cap time{font-size:14px;margin-left:5px;white-space:nowrap}
+.jobs p{font-size:15px;line-height:1.4;margin-top:3px}
+}

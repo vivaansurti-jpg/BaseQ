@@ -1,0 +1,13 @@
+/* ---------- About: one block of text, nothing else ---------- */
+.about{position:relative;padding-top:128px}
+.about .mark{inset:128px auto auto var(--edge);width:calc(734 * var(--unit));height:auto}
+.about p{max-width:27em;font-size:clamp(28px,2.7vw,36px);font-weight:500;line-height:1.28;letter-spacing:-.022em;text-wrap:pretty}
+.about p+p{margin-top:1.28em}
+.about b{font-weight:700}
+.about u{text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:.09em;text-underline-offset:.16em}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:700px){
+.about{padding-top:104px}
+.about .mark{top:104px}
+.about p{font-size:24px;line-height:1.3}
+}
