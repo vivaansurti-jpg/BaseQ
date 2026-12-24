@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Thoughts – BaseQ Labs</title>
   <meta name="description" content="Short notes on building software, drawing a robot and designing a game at BaseQ Labs.">
-  <link rel="stylesheet" href="site.css?v=menu-1">
-  <link rel="stylesheet" href="entries.css?v=entries-18">
+  <link rel="stylesheet" href="site.css?v=bauble-1">
+  <link rel="stylesheet" href="entries.css?v=adapt-2">
 <script>
 /* Which holiday is it? Runs before anything is drawn. Change the dates here (month * 100 + day), in every page. */
 {
@@ -33,6 +33,21 @@ function seasonOf(d) {
 const known = ['normal', 'christmas', 'newyear', 'valentine', 'easter', 'halloween', 'diwali', 'midsummer', 'aprilfools', 'birthday'], ask = new URLSearchParams(location.search).get('season');
 let tried; try { tried = sessionStorage.getItem('baseq-season'); } catch {}
 document.documentElement.dataset.season = [ask, tried, seasonOf(new Date())].find(s => known.includes(s)) || 'normal';
+/* The Christmas ornament on the phone menu: a refresh gives it a new colour, never the same one twice running. It keeps its colour from page to page. The white lines sit on it, so keep these dark. */
+const BAUBLES = ['#c7332b', '#1f6b4a', '#1f6399', '#74357f', '#c2377f', '#b5541c'];
+let bauble; try { bauble = sessionStorage.getItem('baseq-bauble'); } catch {}
+if (!BAUBLES.includes(bauble) || performance.getEntriesByType?.('navigation')[0]?.type === 'reload') {
+  const others = BAUBLES.filter(c => c !== bauble);
+  bauble = others[Math.floor(Math.random() * others.length)];
+  try { sessionStorage.setItem('baseq-bauble', bauble); } catch {}
+}
+document.documentElement.style.setProperty('--bauble', bauble);
+/* The name on a plain page for a moment, only when the page is refreshed. How it looks is in site.css, under "the refresh screen". */
+const root = document.documentElement;
+if (performance.getEntriesByType?.('navigation')[0]?.type === 'reload' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  root.classList.add('refreshed');
+  root.addEventListener('animationend', e => { if (e.animationName === 'cover-out') root.classList.remove('refreshed'); });
+}
 }
 </script>
 </head>
@@ -55,7 +70,7 @@ document.documentElement.dataset.season = [ask, tried, seasonOf(new Date())].fin
 </svg></div>
 <main class="wrap">
   <div class="opening">
-    <h1 aria-label="Thoughts."><span aria-hidden="true">Tho<span class="ledge" data-perch=".5"><span>u</span></span>ghts.</span></h1>
+    <h1 aria-label="Thoughts." style="--sun-at:2.72em;--behind:var(--art-thoughts)"><span aria-hidden="true">Tho<span class="ledge" data-perch=".5"><span>u</span></span>ghts.</span></h1>
     <div class="under">
       <p>Short notes on the things I make, newest first.</p>
       <button class="bot-toggle" type="button" role="switch" aria-checked="true" aria-label="Milo, the animated robot"><i aria-hidden="true"></i><span aria-hidden="true">Milo <b>on</b></span></button>
@@ -387,14 +402,19 @@ for (const b of letters) {                                         // the true o
   // The homepage scales its outlines inside the moving letter groups.
   const outline = b.e.firstElementChild || b.e;
   const matrix = outline.transform.baseVal.consolidate()?.matrix;
-  const n = Math.ceil(b.x1 - b.x0) / 2 | 0, len = outline.getTotalLength(); b.edge = new Array(n + 1).fill(1e4);
-  for (let i = 0; i < len; i += 1.2) {
-    const point = outline.getPointAtLength(i);
-    const p = matrix ? point.matrixTransform(matrix) : point;
-    const k = clamp(Math.round((p.x - b.x0) / 2), 0, n);
-    b.edge[k] = Math.min(b.edge[k], p.y);
+  const n = Math.ceil(b.x1 - b.x0) / 2 | 0, saved = b.e.dataset.edge?.split(',').map(Number);
+  // Tracing takes over a second on the homepage, so the answer is kept in data-edge on each letter. If you redraw a letter, delete its data-edge and it is traced again.
+  if (saved?.length === n + 1) b.edge = saved;
+  else {
+    const len = outline.getTotalLength(); b.edge = new Array(n + 1).fill(1e4);
+    for (let i = 0; i < len; i += 1.2) {
+      const point = outline.getPointAtLength(i);
+      const p = matrix ? point.matrixTransform(matrix) : point;
+      const k = clamp(Math.round((p.x - b.x0) / 2), 0, n);
+      b.edge[k] = Math.min(b.edge[k], p.y);
+    }
+    for (let k = 1; k <= n; k++) if (b.edge[k] > 9e3) b.edge[k] = b.edge[k - 1];
   }
-  for (let k = 1; k <= n; k++) if (b.edge[k] > 9e3) b.edge[k] = b.edge[k - 1];
   const top = Math.min(...b.edge); let lo = b.edge.indexOf(top), hi = lo; while (lo > 0 && b.edge[lo - 1] < top + 10) lo--; while (hi < n && b.edge[hi + 1] < top + 10) hi++;
   b.zone = [b.x0 + lo * 2 + 6, b.x0 + hi * 2 - 6];
 }
@@ -1436,7 +1456,14 @@ try { const c = JSON.parse(sessionStorage.getItem('baseq-carry')); sessionStorag
 for (const a of $$('a.logo')) a.addEventListener('click', () => { if (a.getAttribute('href')[0] !== '#') carry(); });
 addEventListener('pageshow', e => { if (!e.persisted) return; links.forEach((a, j) => j === here ? a.setAttribute('aria-current', current) : a.removeAttribute('aria-current')); newest = null; if (off) wake(); else startup(); });        // came back with the Back button
 addEventListener('load', () => { if (perches.length) { layout(); follow(); } });
+if ('ResizeObserver' in window) {                                    // a paper opens or closes on Research: the lines under it slide, and he rides along on his
+  const slid = new ResizeObserver(() => { layout(); if (off) return drawPage(); if (R.mode === 'sit') [R.x, R.y] = seat(); draw(); });
+  for (const d of $$('.entries details')) slid.observe(d);
+}
 const seen = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { for (const n of e.target.querySelectorAll('.pen, .sig')) n.classList.add('in'); seen.unobserve(e.target); } }), { threshold: .4 }) : null; for (const e of $$('.pen, .sig')) seen ? seen.observe(e.parentElement) : e.classList.add('in');       // pen notes write themselves (an unwritten one has no size, so its parent is watched)
+for (const e of $$('figure img')) if (!e.complete) {                 // the big pictures on a project page fade in over their pink print; one that is already here just shows
+  e.classList.add('arriving'); for (const t of ['load', 'error']) e.addEventListener(t, () => e.classList.remove('arriving'), { once: true });
+}
 if (off) shutdown(); else startup(() => life(true));
 }
 </script>

@@ -1,13 +1,13 @@
 /* --gap: the space from the end of a section to the next drawn line, the same everywhere. --section: from the last line to the footer.
    --hero-slack is the empty space already under the hero's last line. */
-:root{--section:clamp(112px,10vw,144px);--gap:calc(.875 * var(--section));--row:23px;--hero-slack:27px}
+:root{--section:clamp(112px,10vw,144px * var(--k));--gap:calc(.875 * var(--section));--row:23px;--hero-slack:27px}
 @media(max-width:700px){:root{--hero-slack:45px;--row:20px}}
 .end{margin-top:var(--section)}      /* from the closing line to the footer; the line sits a little closer to the contact form */
 @media(min-width:701px){.sun{top:calc(47px - var(--section));width:calc(1.25 * var(--section) - 6px)}}      /* always the same distance under that line */
 
 /* Homepage poster */
 .hero{
-  max-width:1040px;
+  max-width:calc(1120px * var(--k));      /* the same edges as the header, so everything lines up under the logo */
   padding-block:14px 32px;
 }
 /* The robot keeps his own size (--unit), pinned to his seat on the Q. */
@@ -52,7 +52,7 @@
   /* Reserve space for the header, the controls and a blank strip below them. */
   .hero{
     --available:calc(100vh - 225px);
-    --wide:min(100vw - 2 * var(--edge),456px + 50vw,1056px);      /* on a wide screen the lettering may run past the text column */
+    --wide:min(100vw - 2 * var(--edge),456px + 50vw,1056px * var(--k));      /* on a wide screen the lettering may run past the text column */
     --title:min(var(--wide),max(340px,var(--available)) * 1468 / 958);
     /* The same space above the letters as below the links: from the 73px header to the B, and from the pen stroke to the bottom of the screen.
        The letters start 14.2% down their box (hence 1.142) and the pen stroke ends 57px under it. */
@@ -61,7 +61,7 @@
     padding-block:var(--drop) 14px;
   }
   .hero h1{width:var(--title)}
-  .hero .mark{--unit:clamp(.42px,calc(var(--available) / 958),.66px)}
+  .hero .mark{--unit:clamp(.42px,calc(var(--available) / 958),.66px * var(--k))}
   .hero-info{margin-top:18px}
   .hero .salutation{top:calc(var(--drop) - 12px + clamp(20px,calc(var(--available) * .14 - 30px),48px));left:var(--edge)}
 }
@@ -90,22 +90,39 @@
   .hero-info{row-gap:4px;margin-top:10px}
 }
 
+/* Too narrow for one row: the links stack, and the switch sits across from the first one, ending where the title ends. */
+@media(max-width:540px){
+  .hero-info{flex-wrap:nowrap;align-items:flex-start}
+  .hero-actions{flex-direction:column;align-items:flex-start}
+  .hero .bot-toggle{flex:none;margin-right:-4px}
+}
+
 /* On a phone held upright the wordmark is turned on its side, reading from the bottom up, in two columns. --s is the size of one drawing unit; the lettering is 814 x 1456 of them.
-   It fills the width, unless that would push the links off the first screen. */
+   It always fills the width, from edge to edge. On a short screen that puts the links under it a little way down the page. */
 .dot-seat{display:none}
 @media(max-width:480px) and (orientation:portrait){
-  .hero{--s:min((100vw - 44px) / 814,max(.33px,(100svh - 206px) / 1456));padding-block-start:18px}
+  .hero{--s:calc((100vw - 2 * var(--edge)) / 814);padding-block-start:18px}
   .hero h1{width:calc(814 * var(--s));height:calc(1456 * var(--s))}
   .hero .print{position:absolute;left:0;top:0;width:calc(1468 * var(--s));height:calc(958 * var(--s));transform-origin:0 0;transform:translate(calc(-136 * var(--s)),calc(1459 * var(--s))) rotate(-90deg)}
   .hero .art{left:10%;bottom:auto;top:37%;width:110%}
   .dot-seat{display:block;position:absolute;left:calc(737 * var(--s));top:calc(222 * var(--s));width:calc(74 * var(--s));height:4px}
   .hero .mark{inset:calc(222 * var(--s) - 146 * var(--unit)) auto auto calc(774 * var(--s) - 629 * var(--unit))}
-  .hero-info{margin-top:14px;row-gap:2px}
+  /* The words start as far under the title as the round of the Q does under the header's line. */
+  .hero-info{margin-top:calc(12 * var(--s) + 2.5px)}
   .salutation{top:12px}
 }
 
+/* A phone on its side: the whole title fits on the screen, with the links beside it instead of under it. */
+@media(orientation:landscape) and (max-height:500px){
+  .hero{--tall:min(max(200px,100svh - 88px),(100vw - 2 * var(--edge) - 232px) * 958 / 1468);--title:calc(var(--tall) * 1468 / 958);--drop:0px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;column-gap:clamp(20px,5vw,56px);padding-block:0 14px}
+  .hero h1{width:var(--title)}
+  .hero .mark{--unit:calc(var(--tall) * .00108)}
+  .hero-info,.hero-actions{flex-direction:column;align-items:flex-start;gap:2px}
+  .hero-info{margin:0 0 4px}
+}
+
 /* Featured work and writing */
-.selection{max-width:1040px;margin-top:var(--gap);scroll-margin-top:112px}
+.selection{max-width:calc(1120px * var(--k));margin-top:var(--gap);scroll-margin-top:112px}
 .hero + .selection{margin-top:calc(var(--gap) - var(--hero-slack))}
 .selection:has(.notes) + .selection{margin-top:calc(var(--gap) - var(--row))}      /* a list already ends with a row's padding */
 /* Every section opens with one full-width drawn line, and its title sits under it. */
@@ -202,3 +219,24 @@
   .papers-preview li:not(:has(a)){font-size:17px}
 }
 @media(max-width:480px){.message{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- large monitors (--k is in site.css) ---------- */
+@media(min-width:1600px) and (min-height:760px){
+  .hero-actions{font-size:calc(21px * var(--k))}
+  .section-title h2{font-size:calc(44px * var(--k))}
+  .section-title a{font-size:calc(17px * var(--k))}
+  .cap h3{font-size:calc(22px * var(--k))}
+  .cap time{font-size:calc(15px * var(--k))}
+  .jobs p{font-size:calc(16px * var(--k))}
+  .notes span{font-size:calc(24px * var(--k))}
+  .notes time{font-size:calc(16px * var(--k))}
+  .notes b{font-size:calc(26px * var(--k))}
+  .bio{font-size:calc(21px * var(--k))}
+  .details h3{font-size:calc(28px * var(--k))}
+  .details a{font-size:calc(18px * var(--k))}
+  .papers-preview li:not(:has(a)){font-size:calc(19px * var(--k))}
+  .message label{font-size:calc(15px * var(--k))}
+  .message :is(input,textarea){font-size:calc(17px * var(--k))}
+  .compose button{font-size:calc(16px * var(--k))}
+  .compose small{font-size:calc(14px * var(--k))}
+}

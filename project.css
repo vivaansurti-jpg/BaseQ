@@ -1,6 +1,6 @@
 /* One layout for every project and every thought: a single column in the middle of the page. The words share a left edge and the pictures sit centred.
    Title, subtitle, date, pictures and words in turn, then a row for the next one and a button back to them all. --column is the text, --picture the pictures. */
-main{--column:640px;--picture:480px}
+main{--column:calc(640px * var(--k));--picture:calc(480px * var(--k))}
 article,main>.rule,.next,.page-links{max-width:var(--column);margin-inline:auto}
 article{display:flow-root;margin-bottom:72px}
 .meta{color:var(--green);font-weight:550}
@@ -14,11 +14,17 @@ h1{margin-top:calc(var(--clear) - .2em);font-size:clamp(36px,3.6vw,48px);line-he
 figure{position:relative;max-width:min(var(--picture),100% - 8px);margin:72px auto 0}
 figure::before{content:"";position:absolute;inset:0;transform:translate(8px,8px);background:var(--specks),var(--pink);background-size:300px,auto;z-index:-1}
 figure>img{display:block;width:100%;height:auto}
+/* A picture that is still loading fades in when it arrives. The script in index.html adds and removes .arriving. */
+@media screen and (prefers-reduced-motion:no-preference){
+  figure img{transition:opacity .2s ease-out}
+  figure img.arriving{opacity:0;transition:none}
+}
 section{margin-top:36px;font-size:18px;line-height:1.62}
 section p{text-wrap:pretty}
 section p + p{margin-top:1em}
 section strong{font-weight:600}
 section a{color:var(--green);font-weight:550;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+section a:is(:hover,:focus-visible){text-decoration-thickness:2px}      /* its one line gets a little bolder */
 h2{font-size:26px;line-height:1.25;letter-spacing:-.015em;margin-bottom:10px}
 main .pen{display:inline-block;font-size:22px;color:var(--green)}
 /* The next one, as a row like the ones on Thoughts. */
@@ -41,5 +47,20 @@ small{display:block;color:var(--soft);font-weight:400}
   figure,article .rule{margin-top:64px}
   section{margin-top:30px}
 }
+/* On a project the line comes before the first picture. Milo sits on that picture, so there is room for all of him under the line. */
+@media(min-width:701px){.rule + figure{margin-top:calc(141 * var(--unit) + 20px)}}
 @media(max-width:532px){figure{margin-inline:0 8px}}      /* a full-width picture starts where the words do */
 @media(hover:none),(prefers-reduced-motion:reduce){main .pen{display:none}}
+/* ---------- large monitors (--k is in site.css) ---------- */
+@media(min-width:1600px) and (min-height:760px){
+  h1{font-size:calc(48px * var(--k))}
+  .subtitle{font-size:calc(19px * var(--k))}
+  .meta,small{font-size:calc(15px * var(--k))}
+  figure{margin-top:calc(72px * var(--k))}
+  section{font-size:calc(18px * var(--k))}
+  h2{font-size:calc(26px * var(--k))}
+  main .pen{font-size:calc(22px * var(--k))}
+  .next span{font-size:calc(31px * var(--k))}
+  .next b{font-size:calc(28px * var(--k))}
+  .page-links .try{font-size:calc(17px * var(--k))}
+}
