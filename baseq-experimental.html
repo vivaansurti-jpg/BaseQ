@@ -11,6 +11,13 @@
   <link rel="stylesheet" href="site.css?v=clean-1">
   <link rel="stylesheet" href="cards.css">
   <link rel="stylesheet" href="project.css?v=dot-1">
+  <style>
+    @media(min-width:701px){section + figure{margin-top:calc(141 * var(--unit) + 20px)}}
+    figure a,figure img{display:block;width:100%;height:auto}
+    .watch{margin-top:44px;text-align:center}
+    .watch .try{display:inline-block;padding:12px 20px;min-height:48px;background:var(--green) var(--specks) center/360px;color:var(--on-ground);font-size:17px;font-weight:550}
+    .watch .try::after{display:none}
+  </style>
 <script>
 /* Which holiday is it? Runs before anything is drawn. Change the dates here (month * 100 + day), in every page. */
 {
@@ -77,9 +84,6 @@ if (performance.getEntriesByType?.('navigation')[0]?.type === 'reload' && !match
       <p class="subtitle">A 3D opening for BaseQ Labs that starts inside the letters of its own logo.</p>
       <p class="meta">Experiment &nbsp; / &nbsp; <time>2026</time></p>
       <i class="rule" aria-hidden="true"></i>
-      <figure data-perch="0.72">
-        <img src="assets/baseq-experimental.jpg" width="900" height="600" alt="BASEQ LABS in brushed silver, with a deep red Q, on black">
-      </figure>
       <section>
         <h2>Inside the Q</h2>
         <p>It plays like a short film, but it isn’t a video. Your browser draws it live. Comic pages fall onto a pile, projects sweep past, and the picture stretches into streaks of light. Then the camera backs away, and the glowing walls around you turn out to be the inside of the letter Q.</p>
@@ -88,6 +92,10 @@ if (performance.getEntriesByType?.('navigation')[0]?.type === 'reload' && !match
         <h2>Stop and look around</h2>
         <p>Because it’s all drawn as you watch, you can pause at any moment and look around for yourself. It’s a fan project styled after the Marvel Studios intro, with none of its artwork, and isn’t affiliated with Marvel.</p>
       </section>
+      <figure data-perch="0.72">
+        <a href="film/index.html" aria-label="Watch the film"><img src="assets/baseq-experimental.jpg" width="900" height="600" alt="BASEQ LABS in brushed silver, with a deep red Q, on black"></a>
+      </figure>
+      <div class="watch"><a class="try" href="film/index.html">Watch the film <span aria-hidden="true">→</span></a></div>
     </article>
     <i class="rule" data-perch=".73" aria-hidden="true"></i>
     <a class="next" href="chapters-and-co.html"><small>Next project</small><span>Chapters &amp; Co.</span><b aria-hidden="true">→</b></a>

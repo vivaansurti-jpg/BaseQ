@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>BaseQ Experimental – BaseQ Labs</title>
+    <meta name="description" content="A 3D opening for BaseQ Labs that starts inside the letters of its own logo.">
+    <style>@font-face{font-family:Inter Tight;src:url(./assets/inter-tight-normal.woff2)format("woff2");font-weight:100 900}html,body{height:100%;margin:0;overflow:hidden}#back{left:max(20px, env(safe-area-inset-left));top:max(20px, env(safe-area-inset-top));min-height:44px;color:var(--text);background:color-mix(in srgb, var(--behind) 62%, transparent);border-radius:22px;align-items:center;gap:6px;padding:0 16px;font:500 14px/1 Inter Tight,sans-serif;text-decoration:none;transition:background .2s;display:flex;position:fixed}#back:hover{background:color-mix(in srgb, var(--behind) 88%, transparent)}#back:focus-visible{outline:2px solid var(--text);outline-offset:2px}:fullscreen #back{display:none}</style>
+    <script type="module" crossorigin src="./assets/film.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index.css">
+  </head>
+  <body>
+    <main>
+      <h1 id="wordmark">BASE<span>Q</span> LABS</h1>
+      <div id="intro" role="img" aria-label="An animated journey out of the letters of BaseQ Labs"></div>
+      <p id="hint" role="status"></p>
+      <section id="before" aria-label="Before the film" hidden>
+        <div id="start">
+          <button type="button" id="watch">Watch in full screen</button>
+          <button type="button" id="here">Watch here</button>
+        </div>
+        <div id="notice">
+          <h2>Disclaimer</h2>
+          <div id="warning">
+            <p>This is a fan project, inspired by the Marvel Studios intro. Credit for the original goes to Marvel. This project is not affiliated with or endorsed by Marvel.</p>
+            <p>All rights, including copyright, in the content of this video are owned or controlled by their respective copyright holders.</p>
+          </div>
+          <button type="button" id="continue" aria-describedby="warning">Continue</button>
+        </div>
+      </section>
+      <div id="controls">
+        <button type="button" id="sound" aria-pressed="false" aria-label="Sound">Sound off</button>
+        <button type="button" id="full" aria-pressed="false" aria-label="Full screen" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 6V1h5M10 1h5v5M15 10v5h-5M6 15H1v-5"/></svg><span>Full screen</span></button>
+        <button type="button" id="play" hidden>Play</button>
+        <button type="button" id="skip">Skip intro</button>
+        <button type="button" id="replay" hidden>Replay</button>
+      </div>
+    <a id="back" href="../baseq-experimental.html"><span aria-hidden="true">←</span> BaseQ Labs</a>
+    </main>
+  </body>
+</html>
