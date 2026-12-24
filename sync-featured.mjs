@@ -31,8 +31,8 @@ const notes = entries('thoughts').filter(e => e.marks.includes('data-featured'))
   <i class="rule" data-perch=".73" aria-hidden="true"></i>
   <a href="thought-${e.id}.html"><span>${e.title}</span>${e.date}<b aria-hidden="true">↗</b></a>
 </li>`);
-// The first three published papers appear in the homepage preview. Samples (class="to-come") never do.
-const papers = entries('research').filter(e => !e.marks.includes('to-come')).slice(0, 3).map(e => `<li><i class="rule" data-perch=".73" aria-hidden="true"></i>
+// The first three published papers appear in the homepage preview.
+const papers = entries('research').slice(0, 3).map(e => `<li><i class="rule" data-perch=".73" aria-hidden="true"></i>
   <a href="${e.page}#${e.id}"><span>${e.title}</span>${e.date}<b aria-hidden="true">↗</b></a></li>`);
 if (!papers.length) papers.push('<li>My research papers will appear here as I publish them.</li>');
 let html = read('index.html');

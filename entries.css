@@ -39,7 +39,7 @@ details[open] summary b::after{transform:rotate(0)}
 .entry p + p{margin-top:1em}
 .entry a{text-decoration:none}      /* the one line under it is drawn on hover, by site.css */
 .entry strong{font-weight:600}
-.entry :is(a,.pdf){display:inline-block;margin-top:18px;padding-block:10px;font-size:17px;font-weight:550;color:var(--green)}
+.entry a{display:inline-block;margin-top:18px;padding-block:10px;font-size:17px;font-weight:550;color:var(--green)}
 @keyframes settle{from{opacity:0;transform:translateY(-8px)}}
 /* A paper slides open and shut. Browsers that can't do this yet open it at once, with the short settle above.
    The space around the words is made of blocks, not padding, because padding can't shrink to nothing. */
@@ -109,7 +109,7 @@ main:not(.archive) .entries:not(:has(article)) ~ .page-links .try{display:none} 
   :is(summary,.row) time{font-size:calc(16px * var(--k))}
   .entry{max-width:calc(660px * var(--k))}
   .entry p{font-size:calc(19px * var(--k))}
-  .entry :is(a,.pdf),.page-links a{font-size:calc(17px * var(--k))}
+  .entry a,.page-links a{font-size:calc(17px * var(--k))}
   .archive :is(summary,.row){grid-template-columns:calc(104px * var(--k)) 1fr auto 22px}
   .archive :is(summary,.row) h3{font-size:calc(25px * var(--k))}
   .archive :is(summary,.row) p{font-size:calc(16px * var(--k))}

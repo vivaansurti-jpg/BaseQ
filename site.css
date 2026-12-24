@@ -26,8 +26,7 @@ nav{display:flex;gap:32px;font-size:16px;font-weight:500}
 .pull{display:none}
 .menu{display:contents}
 nav a{user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;padding-block:10px;margin-block:-10px}
-.w,.pw{display:inline-block;position:relative;will-change:transform}
-.pw{transform-origin:50% 90%}
+.w{display:inline-block;position:relative;will-change:transform}
 .ul{position:absolute;left:-4%;width:108%;top:1.4em;height:.36em;overflow:visible;clip-path:inset(-6px 104% -6px -4px);transition:clip-path .34s cubic-bezier(.3,.8,.4,1)}
 .ul path{fill:none;stroke:var(--green);stroke-width:2.2px;stroke-linecap:round;vector-effect:non-scaling-stroke}
 a[aria-current] .ul{clip-path:inset(-6px -4px -6px -4px)}
@@ -56,9 +55,6 @@ h1{position:relative}
 /* ---------- pen notes ---------- */
 .pen{font-family:"BaseQ Pen","Bradley Hand",cursive;font-size:18px;line-height:1.25;white-space:nowrap;clip-path:inset(-20% 105% -60% -10%);transition:clip-path .9s cubic-bezier(.4,.2,.5,1)}
 .pen.in{clip-path:inset(-60% -60% -90% -60%)}
-.pen svg{position:absolute;overflow:visible}
-.pen path{fill:none;stroke:currentColor;stroke-width:2px;stroke-linecap:round;stroke-linejoin:round}
-.soon{position:absolute;right:0;top:1.9em;font-size:17px}
 /* ---------- robot switch ---------- */
 .bot-toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:500}
 .bot-toggle b{display:inline-block;min-width:1.6em;text-align:left;font-weight:500}
@@ -67,25 +63,24 @@ h1{position:relative}
 .bot-toggle[aria-checked=true] i{background:var(--green);border-color:var(--green)}
 .bot-toggle[aria-checked=true] i::after{background:var(--paper);transform:translateX(12px)}
 /* Match the featured project lift and springy ink offset. */
-:is(main button:not(.bot-toggle), main .try, main .bot-toggle i, .tryon button){
+:is(main button:not(.bot-toggle), main .try, main .bot-toggle i){
   --lift:-2px -3px;
   --offset:8px 9px;
   --shadow-ink:var(--pink);
   transition:translate .18s ease-out,box-shadow .16s cubic-bezier(.3,1.6,.5,1);
 }
-main .bot-toggle i,body .tryon button,main a.try{
+main .bot-toggle i,main a.try{
   --lift:-1px -1px;
   --offset:4px 4px;
 }
-:is(main button:not(.bot-toggle), main .try, .tryon button):is(:hover,:focus-visible),
+:is(main button:not(.bot-toggle), main .try):is(:hover,:focus-visible),
 main .bot-toggle:is(:hover,:focus-visible) i{
   box-shadow:var(--offset) var(--shadow-ink);
 }
 @media(prefers-reduced-motion:no-preference){
-  :is(main button:not(.bot-toggle), main .try, .tryon button):is(:hover,:focus-visible),
+  :is(main button:not(.bot-toggle), main .try):is(:hover,:focus-visible),
   main .bot-toggle:is(:hover,:focus-visible) i{translate:var(--lift)}
 }
-.tryon button:is(:hover,:focus-visible){background:var(--paper);color:var(--ink)}
 
 /* ---------- the end of the page ---------- */
 .end{position:relative;margin-top:124px;padding-top:96px;color:var(--on-ground)}
@@ -139,7 +134,6 @@ nav{position:absolute;inset:39px 0 auto;display:block;height:0;pointer-events:no
 nav.open{height:380px;visibility:visible;transition-delay:0s}
 header{transition:transform .32s cubic-bezier(.4,0,.2,1),z-index 0s .42s}
 header:has(nav.open){z-index:3;transition-delay:0s}      /* stays in front of the robot until the menu is back up */
-header:not(:has(.pull)){position:relative}
 header.up{transform:translateY(calc(-100% - 48px));pointer-events:none}
 .cord{position:absolute;right:calc(var(--edge) - 8px);top:0;width:52px;height:60px;overflow:visible;pointer-events:none}
 nav a{position:absolute;right:calc(var(--edge) + 9px);top:29px;display:block;isolation:isolate;height:48px;margin:0;padding:0 26px 0 32px;font:400 28px/45px "BaseQ Serif",Georgia,serif;letter-spacing:-.012em;transform-origin:calc(100% - 9px) 50%;pointer-events:auto}
@@ -163,11 +157,9 @@ nav a:nth-child(6){top:309px}
 nav a::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--soil),var(--ground);background-size:480px,auto;clip-path:polygon(0 3%,100% 0,99% 100%,1% 97%,15px 51%)}
 nav a:nth-child(even)::before{background-position:-190px -120px,0 0;clip-path:polygon(1% 0,99% 2%,100% 98%,0 100%,14px 48%)}
 nav a::after{content:"";position:absolute;right:6px;top:21px;width:6px;height:6px;border-radius:50%;background:var(--on-ground)}
-nav .soon{right:calc(100% + 42px);left:auto;color:var(--ink)}
 nav .ul{top:1.24em;height:.26em}
 nav .ul path{stroke:var(--pink);stroke-width:3px}
 nav :focus-visible{outline-color:var(--on-ground);outline-offset:0}
-.soon{left:calc(100% + 16px);right:auto;top:.62em;font-size:20px}
 .end{margin-top:92px;padding-top:86px}
 .end .wrap{grid-template-columns:minmax(0,1fr);gap:16px}
 .sun{width:136px;top:-65px;right:8%}
@@ -205,7 +197,7 @@ nav :focus-visible{outline-color:var(--on-ground);outline-offset:0}
 --art-home:url(assets/birthday-q.png);--art-work:url(assets/birthday-w.png);--sun:url(assets/birthday-sun.png);--art-research:url(assets/birthday-research.png);--art-thoughts:url(assets/birthday-thoughts.png);
 --hill:polygon(0 100%,0.00% 62.0px,0.65% 64.2px,1.30% 65.9px,1.95% 66.9px,2.60% 66.9px,3.25% 65.9px,3.58% 63.8px,3.58% 33.8px,3.90% 33.8px,3.90% 30.8px,3.55% 25.8px,3.70% 20.8px,4.05% 13.8px,4.40% 20.8px,4.45% 25.8px,4.10% 30.8px,4.10% 33.8px,4.42% 33.8px,4.42% 63.8px,4.52% 62.1px,5.17% 64.1px,5.82% 65.9px,6.47% 66.9px,7.12% 66.9px,7.77% 66.0px,8.42% 64.2px,9.07% 62.1px,9.72% 64.1px,10.37% 65.9px,11.02% 66.9px,11.67% 66.9px,12.32% 65.9px,12.78% 63.5px,12.78% 41.5px,13.10% 41.5px,13.10% 38.5px,12.75% 33.5px,12.90% 28.5px,13.25% 21.5px,13.60% 28.5px,13.65% 33.5px,13.30% 38.5px,13.30% 41.5px,13.62% 41.5px,13.62% 63.5px,13.72% 62.3px,14.37% 64.4px,15.02% 66.1px,15.67% 66.9px,16.32% 66.8px,16.97% 65.7px,17.62% 63.9px,18.27% 62.3px,18.92% 64.4px,19.57% 66.1px,20.22% 66.9px,20.87% 66.8px,21.52% 65.7px,21.98% 63.1px,21.98% 36.1px,22.30% 36.1px,22.30% 33.1px,21.95% 28.1px,22.10% 23.1px,22.45% 16.1px,22.80% 23.1px,22.85% 28.1px,22.50% 33.1px,22.50% 36.1px,22.82% 36.1px,22.82% 63.1px,22.92% 62.7px,23.57% 64.8px,24.22% 66.3px,24.87% 67.0px,25.52% 66.7px,26.17% 65.5px,26.82% 63.5px,27.47% 62.7px,28.12% 64.8px,28.77% 66.3px,29.42% 67.0px,30.07% 66.7px,30.72% 65.4px,31.18% 62.8px,31.18% 32.8px,31.50% 32.8px,31.50% 29.8px,31.15% 24.8px,31.30% 19.8px,31.65% 12.8px,32.00% 19.8px,32.05% 24.8px,31.70% 29.8px,31.70% 32.8px,32.02% 32.8px,32.02% 62.8px,32.12% 63.0px,32.77% 65.1px,33.42% 66.5px,34.07% 67.0px,34.72% 66.5px,35.37% 65.2px,36.02% 63.2px,36.67% 63.1px,37.32% 65.1px,37.97% 66.5px,38.62% 67.0px,39.27% 66.5px,39.92% 65.2px,40.38% 62.4px,40.38% 40.4px,40.70% 40.4px,40.70% 37.4px,40.35% 32.4px,40.50% 27.4px,40.85% 20.4px,41.20% 27.4px,41.25% 32.4px,40.90% 37.4px,40.90% 40.4px,41.22% 40.4px,41.22% 62.4px,41.32% 63.4px,41.97% 65.3px,42.62% 66.6px,43.27% 67.0px,43.92% 66.4px,44.57% 64.9px,45.22% 62.8px,45.87% 63.4px,46.52% 65.4px,47.17% 66.6px,47.82% 67.0px,48.47% 66.4px,49.12% 64.9px,49.58% 62.0px,49.58% 35.0px,49.90% 35.0px,49.90% 32.0px,49.55% 27.0px,49.70% 22.0px,50.05% 15.0px,50.40% 22.0px,50.45% 27.0px,50.10% 32.0px,50.10% 35.0px,50.42% 35.0px,50.42% 62.0px,50.52% 63.8px,51.17% 65.6px,51.82% 66.8px,52.47% 67.0px,53.12% 66.2px,53.77% 64.6px,54.42% 62.4px,55.07% 63.8px,55.72% 65.6px,56.37% 66.8px,57.02% 67.0px,57.67% 66.2px,58.32% 64.5px,58.78% 62.4px,58.78% 32.4px,59.10% 32.4px,59.10% 29.4px,58.75% 24.4px,58.90% 19.4px,59.25% 12.4px,59.60% 19.4px,59.65% 24.4px,59.30% 29.4px,59.30% 32.4px,59.62% 32.4px,59.62% 62.4px,59.72% 64.1px,60.37% 65.9px,61.02% 66.9px,61.67% 66.9px,62.32% 65.9px,62.97% 64.2px,63.62% 62.1px,64.27% 64.1px,64.92% 65.9px,65.57% 66.9px,66.22% 66.9px,66.87% 65.9px,67.52% 64.2px,67.98% 62.8px,67.98% 40.8px,68.30% 40.8px,68.30% 37.8px,67.95% 32.8px,68.10% 27.8px,68.45% 20.8px,68.80% 27.8px,68.85% 32.8px,68.50% 37.8px,68.50% 40.8px,68.82% 40.8px,68.82% 62.8px,68.92% 64.4px,69.57% 66.1px,70.22% 66.9px,70.87% 66.8px,71.52% 65.7px,72.17% 63.9px,72.82% 62.3px,73.47% 64.5px,74.12% 66.1px,74.77% 66.9px,75.42% 66.8px,76.07% 65.7px,76.72% 63.9px,77.18% 63.1px,77.18% 36.1px,77.50% 36.1px,77.50% 33.1px,77.15% 28.1px,77.30% 23.1px,77.65% 16.1px,78.00% 23.1px,78.05% 28.1px,77.70% 33.1px,77.70% 36.1px,78.02% 36.1px,78.02% 63.1px,78.12% 64.8px,78.77% 66.3px,79.42% 67.0px,80.07% 66.7px,80.72% 65.4px,81.37% 63.5px,82.02% 62.7px,82.67% 64.8px,83.32% 66.3px,83.97% 67.0px,84.62% 66.7px,85.27% 65.4px,85.92% 63.5px,86.38% 63.5px,86.38% 33.5px,86.70% 33.5px,86.70% 30.5px,86.35% 25.5px,86.50% 20.5px,86.85% 13.5px,87.20% 20.5px,87.25% 25.5px,86.90% 30.5px,86.90% 33.5px,87.22% 33.5px,87.22% 63.5px,87.32% 65.1px,87.97% 66.5px,88.62% 67.0px,89.27% 66.5px,89.92% 65.2px,90.57% 63.2px,91.22% 63.1px,91.87% 65.1px,92.52% 66.5px,93.17% 67.0px,93.82% 66.5px,94.47% 65.1px,95.12% 63.1px,95.58% 63.8px,95.58% 41.8px,95.90% 41.8px,95.90% 38.8px,95.55% 33.8px,95.70% 28.8px,96.05% 21.8px,96.40% 28.8px,96.45% 33.8px,96.10% 38.8px,96.10% 41.8px,96.42% 41.8px,96.42% 63.8px,96.52% 65.4px,97.17% 66.6px,97.82% 67.0px,98.47% 66.4px,99.12% 64.9px,99.77% 62.8px,100.00% 62.0px,100% 100%)}
 @media(max-width:700px){:root[data-season=diwali]{--hill:polygon(0 100%,0.00% 57.7px,0.00% 57.7px,2.00% 57.1px,4.00% 56.6px,6.00% 56.1px,8.00% 55.7px,10.27% 55.4px,11.99% 50.3px,8.55% 46.3px,6.40% 35.3px,10.70% 38.3px,18.01% 38.3px,20.85% 36.3px,20.33% 30.3px,19.82% 25.3px,21.88% 10.3px,23.60% 25.3px,23.17% 30.3px,22.40% 34.3px,24.89% 31.3px,21.88% 45.3px,18.01% 50.3px,19.73% 55.7px,33.00% 60.0px,35.00% 60.9px,37.00% 61.9px,39.00% 62.8px,41.00% 63.8px,43.27% 64.9px,44.99% 62.1px,41.55% 58.1px,39.40% 47.1px,43.70% 50.1px,51.01% 50.1px,53.85% 48.1px,53.33% 42.1px,52.82% 37.1px,54.88% 22.1px,56.60% 37.1px,56.17% 42.1px,55.40% 46.1px,57.89% 43.1px,54.88% 57.1px,51.01% 62.1px,52.73% 68.9px,66.00% 71.1px,68.00% 71.0px,70.00% 70.8px,72.00% 70.5px,74.00% 70.1px,76.27% 69.5px,77.99% 63.2px,74.55% 59.2px,72.40% 48.2px,76.70% 51.2px,84.01% 51.2px,86.85% 49.2px,86.33% 43.2px,85.82% 38.2px,87.88% 23.2px,89.60% 38.2px,89.17% 43.2px,88.40% 47.2px,90.89% 44.2px,87.88% 58.2px,84.01% 63.2px,85.73% 66.6px,100.00% 62.9px,100% 100%)}}      /* fewer, wider lamps on a phone */
-[data-season=aprilfools] .art,[data-season=aprilfools] .sun,[data-season=aprilfools] .log h1::before,[data-season=aprilfools] h1::after{rotate:180deg}
+[data-season=aprilfools] .art,[data-season=aprilfools] .sun,[data-season=aprilfools] h1::after{rotate:180deg}
 .greet{display:block;color:var(--pink);font-size:25px;margin-top:20px}
 [data-season=normal] .greet{display:none}
 :is([data-season=valentine],[data-season=midsummer],[data-season=birthday]) .greet{color:var(--green)}
@@ -223,25 +215,6 @@ nav :focus-visible{outline-color:var(--on-ground);outline-offset:0}
 [data-season=halloween] .pull .deco{fill:var(--green)}
 [data-season=halloween] .pull .bar{stroke:var(--ink)}
 /* ---------- the holiday switcher: only there while the site is on your own computer ---------- */
-.tryon{position:fixed;z-index:5;left:50%;bottom:12px;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 16px);padding:4px;border-radius:12px;background:#0c1016;color:#f4f0ea;white-space:nowrap}
-.tryon button{min-height:38px;padding:0 13px;border-radius:8px;font-size:14px;font-weight:500}
-.tryon button[aria-pressed=true]{background:#f4f0ea;color:#0c1016}
-.tryon :focus-visible,.tryon button:focus-visible{outline:2px solid #f4f0ea;outline-offset:1px}
-.trying .foot{padding-bottom:72px}
-@media (max-width:700px){.tryon button{padding:0 12px;font-size:13px}.trying .foot{padding-bottom:124px}}
-/* Local season preview */
-.season-picker{
-  position:fixed;left:12px;top:50%;transform:translateY(-50%);z-index:5;
-  max-height:90vh;overflow:auto;background:#0c1016;color:#f4f0ea;
-  border-radius:10px;padding:4px;font-size:14px;
-}
-.season-picker summary{cursor:pointer;padding:8px 10px}
-.season-picker summary:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
-.season-picker .tryon{position:static;transform:none;flex-direction:column;width:auto;padding:0}
-@media(max-width:1100px){
-  .season-picker{left:2px}
-  .season-picker:not([open]) summary{writing-mode:vertical-rl;padding:8px 2px}
-}
 @media (hover:none){.typed{display:none}}
 @media (hover:hover){.asks .touch{display:none}}
 /* ---------- the refresh screen: about a second, and clicks pass straight through it ---------- */
@@ -312,14 +285,14 @@ header::after{
   --pen-rule:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 8' preserveAspectRatio='none'%3E%3Cpath d='M0 4Q44 2.2 145 3.5T328 3.3C422 1.7 534 5.4 640 3.6S837 2.6 918 3.4Q978 4 1000 3.3Q996 5 929 5.1C837 4.8 787 3.3 647 5S420 3.6 326 4.8Q239 6 144 5T0 4Z'/%3E%3C/svg%3E");
   --pen-stroke:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M1 4.6Q34 .2 78 2.1T119 3.5Q121 5.8 115 5.6C72 5 48 3.1 3 7Q-1 7 1 4.6Z'/%3E%3C/svg%3E");
 }
-:is(.page-links,.foot,.notes,main article:has(>time)){position:relative}
-.page-links::before,.foot::before,.rule::before,.notes::after,main article:has(>time)::before{
+:is(.page-links,.foot,.notes){position:relative}
+.page-links::before,.foot::before,.rule::before,.notes::after{
   content:"";position:absolute;inset:-4px 0 auto;height:8px;pointer-events:none;
   mask:var(--pen-rule) center/100% 100% no-repeat;background:var(--green);
 }
 .foot::before{background:var(--on-ground);opacity:.44}
 .notes::after{inset:auto 0 -4px}
-.notes li:nth-child(even) .rule::before,main article:nth-of-type(even)::before{transform:scale(-1)}
+.notes li:nth-child(even) .rule::before{transform:scale(-1)}
 .notes li:nth-child(3n) .rule::before{transform:scaleX(-1)}
 /* Clone the pen mark on each line of a wrapping text link. */
 :is(.bio,.log,.details) a{

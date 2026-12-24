@@ -1,16 +1,16 @@
 /* The title, the line under it and the switch come from entries.css, so they match Research and Thoughts.
-   Each day is a row: the date starts under the title, and the words run to the right edge of the page. */
+   Each day is its date, a line, and the words under it, all from the left edge. */
 .log h1{font-size:clamp(48px,16.8vw,148px * var(--k))}
-.day{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:36px;padding-block:34px 52px}
-.log time{padding-top:.5em;font-size:16px;font-weight:500;color:var(--green)}
+.log time{display:block;padding-bottom:14px;font-size:16px;font-weight:500;color:var(--green)}
+.day{max-width:calc(680px * var(--k));padding-block:32px 72px}
 .log h2{font:400 clamp(24px,2.3vw,31px)/1.2 "BaseQ Serif",Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
 .day p{margin-top:12px;font-size:18px;line-height:1.6;text-wrap:pretty}
 .day p + h2{margin-top:40px}
 .day a:hover{color:var(--green)}
 @media(max-width:1000px) and (min-width:701px){.log h1{font-size:clamp(104px,14.4vw,140px)}}
 @media(max-width:700px){
-  .day{grid-template-columns:minmax(0,1fr);row-gap:10px;padding-block:24px 40px}
-  .log time{padding:0;font-size:15px}
+  .log time{padding-bottom:12px;font-size:15px}
+  .day{padding-block:24px 52px}
   .day p{margin-top:10px;font-size:17px}
   .day p + h2{margin-top:32px}
 }

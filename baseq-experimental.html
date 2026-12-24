@@ -8,7 +8,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <title>BaseQ Experimental – BaseQ Labs</title>
   <meta name="description" content="A 3D opening for BaseQ Labs that starts inside the letters of its own logo.">
-  <link rel="stylesheet" href="site.css?v=logo-3">
+  <link rel="stylesheet" href="site.css?v=clean-1">
   <link rel="stylesheet" href="cards.css">
   <link rel="stylesheet" href="project.css?v=dot-1">
 <script>
@@ -35,8 +35,7 @@ function seasonOf(d) {
   return '';
 }
 const known = ['normal', 'christmas', 'newyear', 'valentine', 'easter', 'halloween', 'diwali', 'midsummer', 'aprilfools', 'birthday'], ask = new URLSearchParams(location.search).get('season');
-let tried; try { tried = sessionStorage.getItem('baseq-season'); } catch {}
-document.documentElement.dataset.season = [ask, tried, seasonOf(new Date())].find(s => known.includes(s)) || 'normal';
+document.documentElement.dataset.season = [ask, seasonOf(new Date())].find(s => known.includes(s)) || 'normal';
 /* The Christmas ornament on the phone menu: a refresh gives it a new colour, never the same one twice running. It keeps its colour from page to page. The white lines sit on it, so keep these dark. */
 const BAUBLES = ['#c7332b', '#1f6b4a', '#1f6399', '#74357f', '#c2377f', '#b5541c'];
 let bauble; try { bauble = sessionStorage.getItem('baseq-bauble'); } catch {}
@@ -105,7 +104,6 @@ if (performance.getEntriesByType?.('navigation')[0]?.type === 'reload' && !match
 </div>
 </footer>
 </div>
-<template id="not-yet"><span class="pen soon">not built yet</span></template>
 <script>
 /* The robot. The same block is in every page, so the pages also work in previews that block separate script files. */
 {
@@ -144,7 +142,6 @@ const perches = $$('[data-perch]').map(e => body({ e, html: 1, perch: 1, tilt: +
 const UPRIGHT = Object.assign(letters.length ? letters[+(svg.dataset.home || 4)] : perches[0], { spare: 0 }), DOT = perches.find(b => b.e.classList.contains('dot-seat')), ROW = letters.filter(b => b.row === 0);
 let TITLE = UPRIGHT;               // on a phone the homepage wordmark is turned on its side, and he sits on its full stop instead
 let Q = TITLE;                     // whatever he calls home just now
-const words = $$('.pw').map(e => body({ e, html: 1 }));
 const links = $$('nav a'), navs = links.map(a => body({ a, e: a.querySelector('.w'), html: 1 }));
 let U = 1, bounds = [0, 0];        // px per unit, screen edges in units
 
@@ -167,7 +164,7 @@ function layout() {
     Object.assign(b, { x0: ux(r.left), x1: ux(r.right), cx: ux(cx), top: uy(r.top + (cx - mid) * t), H: 24, none: !r.width || (b.e.classList.contains('divider') && r.width < 128 * U) }); b.base = b.top + b.H;
   }
   SEAT = Q.perch ? [Q.cx, Q.top + 3] : HOME_SEAT;
-  for (const b of [...words, ...navs]) {
+  for (const b of navs) {
     b.e.style.transform = 'none';
     const r = (b.a || b.e).getBoundingClientRect(), f = parseFloat(getComputedStyle(b.e).fontSize), c = (r.top + r.bottom) / 2;
     Object.assign(b, { x0: ux(r.left), x1: ux(r.right), cx: ux((r.left + r.right) / 2), top: uy(c - f * .38), base: uy(c + f * .36), H: f * .74 / U });
@@ -192,7 +189,6 @@ function stepBodies(dt) {
     if (pen > 0) { const f = pen * 620 * dt; a.vy -= f; b.vy += f * .8; b.vs += f * .006; }
   }
   for (const b of perches) { spring(b, 'y', b.ty + b.load * .35, 420, 11, dt); spring(b, 'x', b.tx, 420, 11, dt); spring(b, 'r', clamp(b.tx * .03, -5, 5), 260, 8, dt); }
-  for (const b of words) { spring(b, 'y', b.load * .4, 520, 9, dt); spring(b, 'r', 0, 420, 8, dt); spring(b, 's', b.load * .012, 800, 11, dt); }
   for (const b of navs) { spring(b, 'y', 0, 560, 10, dt); spring(b, 'x', 0, 560, 12, dt); spring(b, 'r', 0, 460, 8.5, dt); spring(b, 's', 0, 800, 12, dt); }
 }
 
@@ -201,7 +197,7 @@ let waves = [];
 function impact(b, power, at) {
   if (b.perch) { b.vy += power * .8; b.vr += clamp((at - (b.x0 + b.x1) / 2) / (b.x1 - b.x0), -.6, .6) * power * .16; return; }
   b.vy += power; b.vs += power * (b.html ? .03 : .012); b.vr += clamp((at - b.cx) / Math.max(20, b.x1 - b.x0), -.6, .6) * power * (b.html ? .5 : .16);
-  for (const o of b.html ? words : letters) if (o !== b) {
+  if (!b.html) for (const o of letters) if (o !== b) {
     const dy = (o.base - b.base) * 1.2, d = Math.hypot(o.cx - b.cx, dy);
     waves.push({ o, t: d / 2100, p: power * .6 * Math.exp(-d / 230), dir: Math.sign(o.cx - b.cx) || 1 });
   }
@@ -243,7 +239,7 @@ function clickMarks(b, tipX, tipY, dir) {
 /* ---------- robot puppet ----------
    One jointed drawing does everything, sitting included. Physics runs smoothly underneath, but he is only
    redrawn CALM times a second (QUICK when he is on the move), and each drawing is held, like real cel animation.
-   To try things out, add these to the address: ?do=book  ?do=pant  ?go=lasso  ?season=easter   (or type elvis, mj, hello or thanks) */
+   To try things out, add these to the address: ?do=book  ?do=pant  ?season=easter   (or type elvis, mj, hello or thanks) */
 const CALM = 12, QUICK = 24, STEP = 1 / 240;
 const RED = '#b5473a', GREEN = 'var(--print)', WHITE = '#fbf9f6', TAU = Math.PI * 2;
 const ask = new URLSearchParams(location.search);
@@ -328,8 +324,7 @@ const CUSHION = g => { const bag = el(g, 'g', {}); P_(bag, 'M-28-3L-46-10V8L-28 
 prop('cushion', 'frontP', CUSHION); prop('trap', 'back', CUSHION);          // the same cushion, in his hands and then under him
 prop('cake', 'frontP', g => { const fire = flame(g); P_(g, 'M0-14V-26', { stroke: INK, 'stroke-width': 9 }); P_(g, 'M0-14V-25', { stroke: GREEN, 'stroke-width': 4 }); P_(g, 'M-27-6V14Q0 22 27 14V-6Z', { ...S5, fill: 'var(--pink)' }); P_(g, 'M-29-10Q0-19 29-10V-1Q23 8 16 1Q9 9 2 2Q-6 9-12 1Q-20 8-29-1Z', { ...S5, fill: WHITE }); return { fire, lit: 1, blow: 0 }; });
 prop('pack', 'back', g => { for (const x of [-25, 26]) { P_(g, `M${x - 11}-38Q${x}-54 ${x + 11}-38V-4H${x - 11}Z`, { ...S5, fill: RED }); P_(g, `M${x - 7}-3L${x - 10} 6H${x + 10}L${x + 7}-3Z`, { ...S5, fill: PAPER }); } const fire = [-25, 26].map(() => [P_(g, '', { ...S3, fill: '#d98a3d' }), P_(g, '', { fill: WHITE })]); return { fire }; });
-prop('balloon', 'back', g => { P_(g, 'M0 0Q-5-18 2-34', { stroke: INK, 'stroke-width': 2.4, fill: 'none' }); const b = el(g, 'g', { transform: 'translate(2 -34)' }); const in_ = el(b, 'g', {}); P_(in_, 'M0 0C-34-14-36-62 0-64C36-62 34-14 0 0Z', { ...S5, fill: GREEN }); P_(in_, 'M-6 3L0-2L6 3Z', { ...S3, fill: GREEN }); P_(in_, 'M-15-46Q-13-54-6-56', { stroke: WHITE, 'stroke-width': 3.6, fill: 'none' }); return { skin: in_ }; });
-const rope = el(sky, 'path', { fill: 'none', 'stroke-width': 3, visibility: 'hidden' }), hook = el(sky, 'path', { d: 'M0 14V0M-8-4Q-7 6 0 4Q7 6 8-4', fill: 'none', 'stroke-width': 4, visibility: 'hidden' });
+const rope = el(sky, 'path', { fill: 'none', 'stroke-width': 3, visibility: 'hidden' });
 const loop = el(sky, 'path', { fill: 'none', 'stroke-width': 3, visibility: 'hidden' });
 const glider = el(sky, 'path', { d: 'M-22-4L26-7L-12 9ZM26-7L-14 1', fill: WHITE, 'stroke-width': 3.2, visibility: 'hidden' });
 
@@ -370,7 +365,6 @@ const shout = el(fx, 'text', { fill: GREEN, stroke: PAPER, 'stroke-width': 7, 's
 const pockets = el(L.top, 'g', { visibility: 'hidden' }); for (const m of [-1, 1]) P_(pockets, `M${2.5 * m}-15L${19 * m}-16L${18 * m}-1Q${10 * m} 2 ${3.5 * m}-1Z`, { ...S3, fill: PAPER });
 prop('coil', 'front', g => { for (const [x, r] of [[-2, 12], [2, 10]]) el(g, 'ellipse', { cx: x, cy: 9, rx: r, ry: 14, ...S3 }); return {}; });
 prop('umbrella', 'back', g => { P_(g, 'M0 6V-62', { stroke: INK, 'stroke-width': 4 }); P_(g, 'M-52-52C-46-96 46-96 52-52Q43-60 34-52Q26-60 17-52Q9-60 0-52Q-9-60-17-52Q-26-60-34-52Q-43-60-52-52Z', { ...S5, fill: GREEN }); P_(g, 'M0-84V-91M-17-52Q-14-74 0-84Q14-74 17-52', S3); return {}; });
-prop('flyer', 'frontP', g => { const w = el(g, 'g', {}); P_(w, 'M-56 40L70 32L-34 58Z', { ...S5, fill: WHITE }); P_(w, 'M70 32L-40 47L-34 58', S3); return { wing: w }; });
 
 /* weather: snow at Christmas, confetti at New Year, hearts on Valentine's Day, blossom at Easter, leaves and passing bats at Halloween, dandelion seeds at Midsummer, streamers on Milo's birthday, marigold petals at Diwali. April Fools' has none */
 const WEATHER = {
@@ -436,12 +430,12 @@ const surf = (b, x) => {
   return b.base + b.y - (b.base - y) * (1 - b.s) + (x - b.cx) * b.r * Math.PI / 180;
 };
 const span = b => { if (b.html) return zone(b); const e = b.edge, top = Math.min(...e); let lo = e.indexOf(top), hi = lo; while (lo > 0 && e[lo - 1] < top + 26) lo--; while (hi < e.length - 1 && e[hi + 1] < top + 26) hi++; return [b.x0 + lo * 2 + 8, b.x0 + hi * 2 - 8]; };      // a wider stretch he can slide along, down the shoulders of a round letter
-const path = () => { if (Q.perch) return [Q]; const w = words.filter(o => o.top < words[0].top + 8), end = ROW[ROW.length - 1]; return [...ROW, ...(w.length && w[0].x0 > end.x1 - 20 ? w : [])]; };
+const path = () => Q.perch ? [Q] : ROW;
 
 /* ---------- state ---------- */
 const P = { lx: -40, ly: 3, rx: 39, ry: 3, ax: -16, ay: 36, bx: 15, by: 36 }, V = Object.fromEntries(Object.keys(P).map(k => [k, 0])), T = { ...P };
 const R = { turn: 1, slide: 0, toes: 0, kick: 0, tilted: 0, heela: 0, heelb: 0, mode: 'sit', x: SEAT[0], y: SEAT[1], vx: 0, vy: 0, rot: 0, lean: 0, shift: 0, sh: 0, q: 0, vq: 0, dip: 0, vdip: 0, crouch: 0, hr: 0, vhr: 0, hy: 0, vhy: 0, an: 0, van: 0, ex: 0, ey: 0, shut: 0, blink: 2, dir: 1, face: 1, sway: 0, point: 0, sp: 1, on: Q, k: 300, lock: 0, w: 0, gait: 0, swing: 1, ph: 0, cross: 0, eb: null, bob: 0, tl: 0, ll: 'mid', rl: 'mid' };
-const I = { watch: null, typed: 0, words: 0, away: 0, hover: -1, poked: 0, pokes: 0, calm: 0, doze: 0, woke: 0, cross: 0, gt: 0, gx: 0, gy: 0, tilt: 0, trip: '', ph: 0, hr: null, hy: 0, gaze: null, fast: 0, king: 0, act: 'elvis', shout: null, brim: 0, dressing: 0, peek: 0, tired: 0, huff: 0, breath: 0, rest: 0, gasped: 0, say: null, mouth: 0, face: '', hum: 0, react: '', spin: 0, pet: 0, rush: [] };
+const I = { watch: null, typed: 0, words: 0, away: 0, hover: -1, poked: 0, pokes: 0, calm: 0, doze: 0, woke: 0, cross: 0, gt: 0, gx: 0, gy: 0, tilt: 0, ph: 0, hr: null, hy: 0, gaze: null, fast: 0, king: 0, act: 'elvis', shout: null, brim: 0, dressing: 0, peek: 0, tired: 0, huff: 0, breath: 0, rest: 0, gasped: 0, say: null, mouth: 0, face: '', hum: 0, react: '', spin: 0, pet: 0, rush: [] };
 const effort = n => { I.tired = clamp(I.tired + n * 1.7, 0, 1); }, hour = new Date().getHours(), late = hour >= 22 || hour < 6;       // everything he does takes it out of him
 let queue = [], look = [0, 0], view = [0, 1000], boil = .9, lite = false, script = null, off = false;
 
@@ -692,7 +686,6 @@ function seasonal() {                                              // hat, weath
   everything = { ...HOBBIES, ...special, ...Object.fromEntries(BITS.map(b => [b.name, b])), ...REACT, *pant() { I.tired = .95; yield* breather(); } };
 }
 seasonal();
-document.addEventListener('season', () => { seasonal(); lite = false; slow = 0; if (off) { shutdown(); return; } startup(); const own = Object.keys(special); if (own.length && !still.matches) I.react = pick(own); });      // someone changed the holiday: he shows off what he has for it
 const recent = {};
 function fresh(kind, list) {                                       // leaves out the last few; there is always something left to pick
   const old = recent[kind] ||= [], k = pick(list.filter(x => !old.includes(x)).length ? list.filter(x => !old.includes(x)) : list);
@@ -785,18 +778,12 @@ function* fall() {                                                 // drops onto
 
 /* ---------- trips to the menu ---------- */
 let newest = null;
-const isHash = i => links[i].getAttribute('href')[0] === '#', here = links.findIndex(a => a.hasAttribute('aria-current')), current = links[here]?.getAttribute('aria-current');        // the menu word for the page we're on
+const here = links.findIndex(a => a.hasAttribute('aria-current')), current = links[here]?.getAttribute('aria-current');        // the menu word for the page we're on
 const carry = () => { try { sessionStorage.setItem('baseq-carry', JSON.stringify({ king: I.king, act: I.act, tired: +I.tired.toFixed(2) })); } catch {} };      // he arrives on the next page as he left this one
-function notYet(i) {                                               // a page that isn't there yet: a small note, a shrug, and the underline goes back where it belongs
-  const w = navs[i].e, t = $('#not-yet'); if (t && !w.querySelector('.pen')) { const c = t.content.firstElementChild.cloneNode(true); w.append(c); c.getBoundingClientRect(); c.classList.add('in'); setTimeout(() => c.remove(), 3200); }
-  I.react = 'shrug'; setTimeout(() => { if (links[i].getAttribute('aria-current')) links.forEach((a, j) => j === here ? a.setAttribute('aria-current', current) : a.removeAttribute('aria-current')); }, 1500);
-}
 function activate(i) {
   links.forEach((a, j) => j === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-  if (i !== here && isHash(i)) setTimeout(() => notYet(i), 700);
   const href = links[i].getAttribute('href');
-  if (href[0] === '#') { const t = document.getElementById(href.slice(1)); if (t) t.scrollIntoView({ behavior: still.matches || off ? 'auto' : 'smooth' }); }
-  else setTimeout(() => { carry(); location.href = href; }, still.matches || off ? 0 : 300);
+  setTimeout(() => { carry(); location.href = href; }, still.matches || off ? 0 : 300);
 }
 const fire = q => { if (!q.done) { q.done = 1; if (q === newest) activate(q.i); } };
 function request(i) {
@@ -806,7 +793,7 @@ function request(i) {
   I.rush = [...I.rush.filter(t => t > I.ph - 5), I.ph]; if (I.rush.length > 3) notice('hurry', 40, 1);
   if (newest && !newest.done && newest.i === i) return;
   const q = newest = { i, done: 0 }; queue = queue.slice(-1); queue.push(q);
-  setTimeout(() => fire(q), links[i].getAttribute('href')[0] === '#' ? 2200 : 1200);   // he may dawdle; the visitor never has to wait for him
+  setTimeout(() => fire(q), 1200);   // he may dawdle; the visitor never has to wait for him
 }
 function approach(i) {                                             // where his hip must be for a fingertip to reach the word
   const n = navs[i], tx = n.cx, ty = n.base + 6; let d = Math.sign(tx - R.x) || 1; const room = s => { const x = tx - s * REACH[0]; return x > bounds[0] + 46 && x < bounds[1] - 46; };
@@ -828,40 +815,11 @@ const TRIPS = {
     const h = Math.max(12, R.y - e.y), t = Math.max(1.07 * Math.sqrt(2 * h / G), .34 + Math.abs(e.x - R.x) / 1700);
     yield* arc(e.x, e.y, 0, t, left => { eyesOn(e.n); if (left < .2) reach(e.n, e.d, left < .05 ? 1800 : 500); }); effort(.26); tapped(q, e.d); yield* wait(.1); R.point = 0; reset_(); R.vx *= .2; yield* fall();
   },
-  *jet(q) {                                                        // straps on the pack; thrust pushes back on the Q
-    if (R.mode === 'sit') yield* rise(); R.lock = 1; const e = approach(q.i), p = props.pack; eyesOn(e.n); hands({ lx: -24, ly: -30, rx: 25, ry: -30, eb: 1 }, 500); show('pack', { s: .2 }); p.thrust = 0; yield* wait(.16, (t, u) => { p.s = Math.max(.2, outBack(u)); });
-    R.crouch = 13; const b0 = R.on; yield* wait(.2, (t, u) => { p.thrust = u * .6; R.lean = Math.sin(t * 90) * 1.4; b0.load = 14 * u; }); R.crouch = 0; push(60); R.mode = 'free'; R.fk = 160; R.vx = 0; R.vy = -160;
-    const fly = function* (tx, ty, max, near, fn) { for (let t = 0; t < max; t += STEP) { const x = tx(), y = ty(), ax = clamp((x - R.x) * 40 - R.vx * 10.5, -2600, 2600), ay = clamp((y - R.y) * 40 - R.vy * 10.5, -2600, 1500); R.vx += ax * STEP; R.vy += ay * STEP; R.x += R.vx * STEP; R.y += R.vy * STEP; p.thrust = clamp(.45 - ay / 2600, .15, 1.2); R.lean = clamp(ax * .008 + R.vx * .012, -20, 20); Object.assign(T, { ax: -13 - R.vx * .03, ay: 38, bx: 12 - R.vx * .035, by: 35 }); if (fn) fn(t); if (Math.hypot(x - R.x, y - R.y) < near && Math.hypot(R.vx, R.vy) < 260) return; yield; } };
-    hands({ lx: -36, ly: -10, rx: 37, ry: -10 }, 300); yield* fly(() => e.x, () => e.y, 1.25, 12, t => { eyesOn(e.n); if (Math.hypot(e.x - R.x, e.y - R.y) < 90) reach(e.n, e.d, 420); });
-    yield* wait(.07, () => { reach(e.n, e.d, 2200); }); effort(.08); tapped(q, e.d, .8); yield* wait(.16); R.point = 0; R.ll = R.rl = 'mid'; hands({ lx: -36, ly: -10, rx: 37, ry: -10 }, 260);
-    if (!queue.length) { yield* fly(() => SEAT[0], () => surf(Q, SEAT[0]) - STAND - 34, 1.6, 9, () => { attend(0, 2, [0, 5]); }); yield* wait(.34, (t, u) => { p.thrust = .6 - .3 * u; R.vx = 0; R.x = lerp(R.x, SEAT[0], .03); R.y = lerp(R.y, surf(Q, SEAT[0]) - STAND, ease(u) * .12); R.lean = 0; }); R.x = SEAT[0]; touch(Q, 170); }
-    else { drop('pack'); yield* fall(); return; }
-    p.thrust = 0; yield* wait(.25); for (const s of [-1, 1]) cloud(R.x + s * 25, R.y - 8, 9, s * 40, -30); yield* wait(.12, (t, u) => { p.s = 1 - u * .9; }); drop('pack'); R.lock = 0;
-  },
-  *plane(q) {                                                      // unfolds a paper plane, surfs it over there in a swoop, and surfs it home
-    if (R.mode === 'sit') yield* rise(); R.lock = 1; const e = approach(q.i), f = props.flyer; eyesOn(e.n); f.dir = Math.sign(e.x - R.x) || 1; hands({ lx: -18, ly: 2, rx: 18, ry: 2, eb: 1 }, 460); R.crouch = 14; show('flyer', { s: .1 }); yield* wait(.2, (t, u) => { f.s = Math.max(.1, outBack(u)); }); f.s = 1;
-    const swoop = function* (tx, ty, dur, dip, fn) {               // down to gather speed, then up into it
-      const x = R.x, y = R.y, dx = tx - x; f.dir = Math.sign(dx) || 1; let px = x, py = y;
-      yield* wait(dur, (t, u) => { u = u * u * (3 - 2 * u) * .35 + u * .65; const v = 1 - u, b = [v * v * v, 3 * v * v * u, 3 * v * u * u, u * u * u]; R.x = b[0] * x + b[1] * (x + dx * .4) + b[2] * (tx - dx * .08) + b[3] * tx; R.y = b[0] * y + b[1] * (y + dip) + b[2] * (ty + dip) + b[3] * ty; R.vx = (R.x - px) / STEP; R.vy = (R.y - py) / STEP; px = R.x; py = R.y; R.lean = clamp(Math.atan2(R.vy, Math.abs(R.vx) + 160) * 57.3 * .6, -30, 30) * f.dir; Object.assign(T, { ax: -21, ay: 31, bx: 21, by: 31 }); const w = Math.sin(t * 11) * 7; aim({ lx: -50, ly: -42 + w, rx: 50, ry: -42 - w }, 300); if (Math.random() < .03) stroke(R.x - f.dir * 60, R.y + rand(20, 50), f.dir > 0 ? 180 : 0, 6, rand(16, 34), 2.8, .26); fn(t, dur - t); });
-    };
-    R.crouch = 0; push(80); R.mode = 'free'; R.fk = 420; const far = Math.hypot(e.x - R.x, e.y - R.y);
-    yield* swoop(e.x, e.y, clamp(.6 + far / 1300, .75, 1.05), 90, (t, left) => { eyesOn(e.n); if (left < .22) reach(e.n, e.d, left < .05 ? 2200 : 500); }); effort(.12); tapped(q, e.d, .9); yield* wait(.1); R.point = 0; R.ll = R.rl = 'mid';
-    if (queue.length) { I.glide = { x: R.x, y: R.y + 40, vx: f.dir * 330, vy: -40, t: 0 }; drop('flyer'); yield* fall(); return; }
-    yield* swoop(SEAT[0], surf(Q, SEAT[0]) - STAND - 46, clamp(.65 + far / 1000, .8, 1.25), 70, () => { attend(f.dir * 4, 2, [f.dir * 4, 5]); });
-    I.glide = { x: R.x, y: R.y + 44, vx: f.dir * 330, vy: -60, t: 0 }; drop('flyer'); R.lean = 0; yield* arc(SEAT[0], surf(Q, SEAT[0]) - STAND, 16); touch(Q, R.vy); hands({ lx: -42, ly: -36, rx: 43, ry: -36 }, 340); attend(-f.dir * 5, 0, [-f.dir * 6, -1]); yield* wait(.5); R.lock = 0;                                            // off it goes without him
-  },
-  *balloon(q) {                                                    // drifts up, taps, and then the balloon has other ideas
-    if (R.mode === 'sit') yield* rise(); R.lock = 1; const e = approach(q.i), b = props.balloon, s = -e.d, up = s > 0 ? { rx: 34, ry: -84, rl: 'front' } : { lx: -34, ly: -84, ll: 'front' }; eyesOn(e.n); b.fill = .1; show('balloon', { at: s > 0 ? 'r' : 'l' }); hands({ lx: -26, ly: -10, rx: 27, ry: -10, ...up }, 420);
-    yield* wait(.3, (t, u) => { b.fill = Math.max(.1, outBack(u)); attend(s * 5, -3, [s * 5, -5]); }); push(30); R.mode = 'free'; R.fk = 90; R.vx = 0; R.vy = -40;
-    for (let t = 0; t < 1.9; t += STEP) { R.vx += clamp((e.x - R.x) * 16 - R.vx * 6.5, -900, 900) * STEP; R.vy += clamp((e.y - R.y) * 16 - R.vy * 7, -1000, 600) * STEP; R.x += R.vx * STEP; R.y += R.vy * STEP; R.lean = clamp(-R.vx * .03, -13, 13) + Math.sin(t * 5) * 3; b.r = clamp(-R.vx * .05, -20, 20) - R.rot; Object.assign(T, { ax: -13 - R.vx * .04, ay: 38 + Math.sin(t * 9) * 3, bx: 12 - R.vx * .04, by: 36 - Math.sin(t * 9) * 3 }); eyesOn(e.n); const far = Math.hypot(e.x - R.x, e.y - R.y); if (far < 60) reach(e.n, e.d, 360); if (far < 9) break; yield; }
-    yield* wait(.06, () => { reach(e.n, e.d, 2200); }); effort(.07); tapped(q, e.d, .8); yield* wait(.2, t => { R.y += Math.sin(t * 15) * .1; }); R.point = 0; aim(e.d > 0 ? { rx: 30, ry: -14 } : { lx: -30, ly: -14 }, 200); attend(s * 6, -3, [s * 5, -6]); yield* wait(.22, (t, u) => { b.fill = 1 + u * .16; });
-    const [hx, hb] = world(s > 0 ? 'r' : 'l'), hy = hb - 66; for (let a = 0; a < 360; a += 45) stroke(hx, hy, a + 10, 14, 22, 4.6, .34); drop('balloon'); I.due = 1; attend(0, -3, null); yield* wait(.13); reset_(); R.vx = 0; yield* fall();   // pop
-  },
   *lasso(q) {                                                      // why get up? he ropes the word from where he is, and gives it a tug
     const n = navs[q.i], d = Math.sign(n.cx - R.x) || 1, h = d > 0 ? 'r' : 'l', o = d > 0 ? 'l' : 'r', sitting = R.mode === 'sit', c = props.coil, W = (n.x1 - n.x0) / 2 + 13, H = n.H * .5 + 14;
     const hand = (x, y, k) => aim({ [h + 'x']: d * x, [h + 'y']: y }, k), other = sitting ? [-39, 6] : [-28, -8], N = () => [n.cx + n.x, (n.top + n.base) / 2 + n.y], far = Math.hypot(n.cx - R.x, n.base - R.y);
     R.lock = 1; R.swing = .5; R[h + 'l'] = 'front'; R[o + 'l'] = 'mid'; aim({ [o + 'x']: d * other[0], [o + 'y']: other[1] }, 300); hand(27, -12, 520); eyesOn(n); yield* wait(.1); show('coil', { at: h, s: .3 }); yield* wait(.08, (t, u) => { c.s = lerp(.3, 1, u); }); c.s = 1;
-    const p = I.rope = { from: () => world(h), lasso: 1, x: 0, y: 0, rx: 6, ry: 3, tilt: 0, spin: 0, sag: 0, wob: 0 };
+    const p = I.rope = { from: () => world(h), x: 0, y: 0, rx: 6, ry: 3, tilt: 0, spin: 0, sag: 0, wob: 0 };
     yield* wait(.4, (t, u) => { const a = t * 17, k = ease(u * 2.4); hand(52 + Math.cos(a) * 5, lerp(-50, -86, k) + Math.sin(a) * 4, 900); const [x, y] = world(h); p.spin = a * d; p.rx = 8 + 36 * k; p.ry = 4 + 9 * k; p.x = x + Math.cos(a) * 8; p.y = y - 6 - 24 * k; p.tilt = -d * 7 + Math.sin(a) * 6; R.lean = Math.sin(a) * 2 - d * 2; c.s = 1 - .35 * u; eyesOn(n); });   // round and round
     hand(26, -96, 900); R.lean = -d * 9; const [x0, y0] = [p.x, p.y]; yield* wait(.09, (t, u) => { p.x = x0 - d * 24 * u; p.y = y0 + 4 * u; p.spin += d * .07; });       // back...
     R.lean = d * 11; if (sitting) R.vq += 1.4; const x1 = p.x, y1 = p.y, r0 = p.rx, r1 = p.ry, tl = p.tilt, up = 24 + far * .07;
@@ -875,26 +833,12 @@ const TRIPS = {
     I.rope = null; if (queue.length) return; show('coil', { at: h }); attend(d * 3, 3, null); hands(sitting ? { ...POSE.rest, [h + 'x']: d * 27, [h + 'y']: -10, [h + 'l']: 'front' } : { lx: -27, ly: -10, rx: 27, ry: -10, [h + 'l']: 'front' }, 300); yield* wait(.22, (t, u) => { c.s = 1 - .85 * ease(u * 1.2 - .2); }); drop('coil');
     attend(d * 5, 4, null); yield* wait(.12); attend(d * 5, -2, null); hands(sitting ? 'rest' : { lx: -26, ly: -8, rx: 27, ry: -8 }, 240); yield* wait(.3);                                                        // a small nod. Easy
   },
-  *rope(q) {                                                       // hooks the word, reels himself in on a swing, lets go
-    if (R.mode === 'sit') yield* rise(); R.lock = 1; const e = approach(q.i), n = e.n, d = e.d; R.dir = d; eyesOn(n); const hand = d > 0 ? 'r' : 'l', H = () => { const [x, y] = world(hand); return [x, y - 6]; };
-    hands(d > 0 ? { lx: -30, ly: -6, rx: -8, ry: -66, rl: 'front' } : { rx: 30, ry: -6, lx: 8, ly: -66, ll: 'front' }, 460); R.lean = -d * 8; yield* wait(.2); R.lean = d * 8; hands(d > 0 ? { lx: -30, ly: -6, rx: 40, ry: -76, rl: 'front' } : { rx: 30, ry: -6, lx: -40, ly: -76, ll: 'front' }, 900);
-    const A = () => [n.cx + n.x, n.base + n.y + 12]; I.rope = { u: 0, from: H, to: A }; yield* wait(.17, (t, u) => { I.rope.u = u; }); I.rope.u = 1; n.vy += 130; n.vs += 1.4; stroke(n.cx - 8, n.base + 10, 150, 6, 12, 4, .3); stroke(n.cx + 8, n.base + 10, 30, 6, 12, 4, .3); yield* wait(.08); push(70);
-    R.mode = 'free'; R.fk = 160; R.vx = 0; R.vy = -120; let [ax, ay] = A(), l = Math.hypot(R.x - ax, R.y - ay); const l0 = l, dur = clamp(.42 + l / 1500, .5, .85);
-    for (let t = 0; t < dur; t += STEP) { [ax, ay] = A(); l = lerp(l0, 122, ease(t / dur)); R.vy += G * .8 * STEP; R.vx *= .996; R.vy *= .998; R.x += R.vx * STEP; R.y += R.vy * STEP; const dx = R.x - ax, dy = R.y - ay, r = Math.hypot(dx, dy) || 1; if (r > l) { const nx = ax + dx / r * l, ny = ay + dy / r * l; R.vx += (nx - R.x) / STEP * .5; R.vy += (ny - R.y) / STEP * .5; const cap = Math.hypot(R.vx, R.vy); if (cap > 1100) { R.vx *= 1100 / cap; R.vy *= 1100 / cap; } R.x = nx; R.y = ny; }
-      const end = ease((t / dur - .6) / .4) * .05; R.x += (ax - d * 12 - R.x) * end; R.y += (ay + 116 - R.y) * end; R.lean = clamp(Math.atan2(ax - R.x, R.y - ay) * 57.3 * .6, -34, 34);      // the last of the swing settles under the word
-      const g = loc(ax, ay), sx = d * 21, m = Math.min(1, 54 / Math.hypot(g[0] - sx, g[1] + 43)), hx = sx + (g[0] - sx) * m, hy = -43 + (g[1] + 43) * m; aim(d > 0 ? { rx: hx, ry: hy, lx: -32, ly: -4 } : { lx: hx, ly: hy, rx: 32, ry: -4 }, 1600); Object.assign(T, { ax: -13 - R.vx * .02, ay: 38, bx: 12 - R.vx * .025, by: 35 }); eyesOn(n); yield; }
-    I.rope = null; effort(.24); n.vy += 60; tapped(q, d, .9); yield* wait(.09); R.point = 0; reset_(); R.vx = clamp(R.vx, -160, 160); yield* fall();
-  },
 };
 const nearest = () => { const far = navs.map(o => o.a.getClientRects().length ? Math.hypot(o.cx - SEAT[0], o.base - SEAT[1]) : Infinity); return far.indexOf(Math.min(...far)); };
 function* travel(q) {
-  reset_(); I.fast = 1; let k = ask.get('go');
-  if (!isHash(q.i)) k = nearest() === q.i && I.tired < .75 ? 'jump' : 'lasso';                                                                // leaving the page: only the ways that get there in time
-  if (!TRIPS[k]) {                                                 // he only jumps to the word nearest his seat (and not when he's worn out); the rest he ropes from his seat, or makes a proper journey of
-    const near = nearest();
-    k = q.i === near && I.tired < .75 ? 'jump' : I.tired > .6 || Math.random() < (I.trip === 'lasso' ? .2 : .5) ? 'lasso' : queue.length ? 'jet' : pick(Object.keys(TRIPS).filter(o => o !== 'jump' && o !== 'lasso' && o !== I.trip)); if (k !== 'jump') I.trip = k;
-  }
-  try { yield* TRIPS[k](q); } finally { fire(q); R.lock = 0; R.point = 0; I.rope = null; drop('pack', 'balloon', 'flyer', 'coil'); }
+  reset_(); I.fast = 1;
+  try { yield* TRIPS[nearest() === q.i && I.tired < .75 ? 'jump' : 'lasso'](q); }      // he only jumps to the word nearest his seat, and not when he's worn out; the rest he ropes
+  finally { fire(q); R.lock = 0; R.point = 0; I.rope = null; drop('coil'); }
 }
 
 /* ---------- being bothered ---------- */
@@ -1303,7 +1247,7 @@ function see(e, on) { if (e._v !== on) { e._v = on; e.setAttribute('visibility',
 const xf = b => `translate(${n2(b.x / K + b.drawn[0])} ${n2(b.y / Ky + b.drawn[1])})rotate(${n2(b.r)})scale(${n2(1 + b.s * .5)} ${(1 - b.s).toFixed(4)})translate(${-b.drawn[0]} ${-b.drawn[1]})`;
 function drawPage() {                                              // the lettering, the pictures, smoke, pen strokes and weather
   for (const b of letters) put(b.e, xf(b));
-  for (const b of [...words, ...navs]) {
+  for (const b of navs) {
     const v = Math.abs(b.y) + Math.abs(b.r) + Math.abs(b.x) + Math.abs(b.s) * 20 < .03 ? 'none' : `translate(${n2(b.x * U)}px,${n2(b.y * U)}px) rotate(${n2(b.r)}deg) scale(${(1 + b.s * .16).toFixed(3)},${(1 - b.s * .7).toFixed(3)})`;
     if (b._t !== v) { b._t = v; b.e.style.transform = v; }
   }
@@ -1338,8 +1282,6 @@ function draw() {
   for (const [p, x, y] of [[props.diya, 0, -7], [props.cake, 0, -27]]) if (p.on) { see(p.fire, p.lit > .04 ? 1 : 0); put(p.fire, `translate(${x} ${y})rotate(${n2(Math.sin(I.ph * 9) * 4 + (p.blow || 0) * 48)})scale(${n2(p.lit * (.82 + .06 * Math.sin(I.ph * 17)))} ${n2(p.lit * (.82 + .1 * Math.sin(I.ph * 13)))})`); }
   if (props.lolly.on) { const { ice, drip, melt, fall } = props.lolly; see(ice, melt < .97 ? 1 : 0); put(ice, `translate(0 -8)scale(${n2(1 - .25 * melt)} ${n2(Math.max(.02, 1 - .9 * melt))})`); see(drip, fall > 0 ? 1 : 0); put(drip, `translate(9 ${n2(-4 + 60 * fall * fall)})scale(${n2(Math.min(1, fall * 5))})`); }
   if (props.trap.on) put(props.trap.bag, `translate(0 ${n2(10 * props.trap.squash)})scale(${n2(1 + .12 * props.trap.squash)} ${n2(1 - .68 * props.trap.squash)})`);
-  if (props.flyer.on) put(props.flyer.wing, `scale(${props.flyer.dir || 1} 1)`);
-  if (props.balloon.on) put(props.balloon.skin, `scale(${n2(props.balloon.fill)})`);
   if (props.pack.on) props.pack.fire.forEach(([a, b], i) => { const x = i ? 26 : -25, l = (props.pack.thrust || 0) * rand(30, 46); a.setAttribute('d', l > 3 ? `M${x - 8} 8Q${x - 9} ${n2(8 + l * .5)} ${x + n(3)} ${n2(8 + l)}Q${x + 9} ${n2(8 + l * .5)} ${x + 8} 8Z` : ''); b.setAttribute('d', l > 3 ? `M${x - 3} 9L${x} ${n2(8 + l * .5)}L${x + 3} 9Z` : ''); });
   if (!peekMotion) put(head, `${root}translate(0 ${n2(R.hy + 46 * (1 - sy) + Math.sin(I.breath) * lerp(.8, 3.4, I.huff))})rotate(${n2(R.hr)} -2 -46)translate(${-ART[0]} ${-ART[1]})`);
   put(ant, `rotate(${n2(R.an)} 687 166)`); put(shades, `translate(${n2(692 - I.peek * .1)} ${n2(190.6 + I.peek)})rotate(-8)`); put(fedora, `translate(${n2(698 - I.brim * .1)} ${n2(171 + I.brim)})rotate(${n2(-7 - I.brim * .5)})`);
@@ -1357,13 +1299,13 @@ function draw() {
 
   zeds.forEach((z, i) => { const k = (I.ph * .3 + i / 3) % 1, on = I.doze >= 1; see(z, on); if (on) { put(z, `translate(${n2(758 + 34 * k + Math.sin(k * 7) * 4)} ${n2(168 - 62 * k)})rotate(${n2(Math.sin(k * 6) * 10)})scale(${n2(.55 + .6 * k)})`); z.setAttribute('opacity', n2(Math.min(1, k * 6, (1 - k) * 4))); } });
   notes.forEach((z, i) => { const k = (I.ph * .5 + i / 2) % 1; see(z, !!I.hum); if (I.hum) { put(z, `translate(${n2(R.x + 62 + 22 * k + Math.sin(k * 9) * 5)} ${n2(R.y - 84 - 52 * k)})rotate(${n2(Math.sin(k * 9) * 12)})scale(${n2(Math.min(1, k * 6, (1 - k) * 5))})`); } });
-  const las = I.rope?.lasso; see(rope, !!I.rope); see(hook, !!I.rope && !las); see(loop, !!las);
-  if (las) {                                                       // the loop, and the line running to its nearest side
+  see(rope, !!I.rope); see(loop, !!I.rope);
+  if (I.rope) {                                                       // the loop, and the line running to its nearest side
     const p = I.rope, [x, y] = p.from(), a = p.tilt * Math.PI / 180, rim = t => { const u = Math.cos(t) * p.rx, v = Math.sin(t) * p.ry; return [p.x + u * Math.cos(a) - v * Math.sin(a), p.y + u * Math.sin(a) + v * Math.cos(a)]; };
     const away = Math.hypot(p.x - x, p.y - y) > p.rx + 14, [ex, ey] = rim(away ? Math.atan2((y - p.y) * p.rx, (x - p.x) * p.ry) : p.spin), nx = p.wob ? n(p.wob) : 0;
     rope.setAttribute('d', `M${n2(x)} ${n2(y)}C${n2(lerp(x, ex, .3) + nx)} ${n2(lerp(y, ey, .3) + p.sag)} ${n2(lerp(x, ex, .7) - nx)} ${n2(lerp(y, ey, .7) + p.sag)} ${n2(ex)} ${n2(ey)}`);
     let D = ''; for (let i = 0; i <= 16; i++) { const [u, v] = rim(p.spin + i / 16 * TAU); D += `${i ? 'L' : 'M'}${n2(u + (i % 16 ? n(.5) : 0))} ${n2(v)}`; } loop.setAttribute('d', D);
-  } else if (I.rope) { const [x, y] = I.rope.from(), [X, Y] = I.rope.to(), u = I.rope.u, ex = lerp(x, X, u), ey = lerp(y, Y, u), sag = u < 1 ? 26 : 0; rope.setAttribute('d', `M${n2(x)} ${n2(y)}Q${n2((x + ex) / 2)} ${n2((y + ey) / 2 + sag)} ${n2(ex)} ${n2(ey)}`); put(hook, `translate(${n2(ex)} ${n2(ey - 8)})rotate(${n2(Math.atan2(ex - x, y - ey) * 57.3)})`); }
+  }
   see(glider, !!I.glide); if (I.glide) put(glider, `translate(${n2(I.glide.x)} ${n2(I.glide.y)})rotate(${n2(Math.atan2(I.glide.vy, I.glide.vx) * 57.3)})`);
 }
 const n = v => +rand(-v, v).toFixed(1);
@@ -1379,12 +1321,12 @@ function frame(now) {
 }
 function reset(begin) {
   finishPeek();
-  layout(); queue = []; waves = []; for (const b of [...letters, ...words, ...navs, ...perches]) Object.assign(b, { x: 0, y: 0, r: 0, s: 0, vx: 0, vy: 0, vr: 0, vs: 0, load: 0 });
+  layout(); queue = []; waves = []; for (const b of [...letters, ...navs, ...perches]) Object.assign(b, { x: 0, y: 0, r: 0, s: 0, vx: 0, vy: 0, vr: 0, vs: 0, load: 0 });
   if (newest) fire(newest); reset_(); Object.assign(I, { rope: null, glide: null, poked: 0, disco: 0, hover: -1, fast: 0, react: '', gasped: 0, spin: 0, pet: 0 }); for (const s of smoke) s.on = 0; for (const p of pen) p.on = 0;
   Object.assign(R, { mode: 'sit', vx: 0, vy: 0, rot: 0, q: 0, vq: 0, on: Q, point: 0, lock: 0, w: 0, walking: 0, gone: 0 }); hands('rest'); for (const k in P) { P[k] = T[k]; V[k] = 0; } [R.x, R.y] = seat(); script = (begin || life)();
 }
 /* Switched off, he's gone, but the page isn't: the weather keeps drifting without him. With nothing left to move, nothing runs. */
-const things = [...letters, ...words, ...navs, ...perches], KEEP = ['x', 'y', 'r', 's', 'vx', 'vy', 'vr', 'vs'];
+const things = [...letters, ...navs, ...perches], KEEP = ['x', 'y', 'r', 's', 'vx', 'vy', 'vr', 'vs'];
 const moving = b => b.from || Math.abs(b.x) + Math.abs(b.y) + Math.abs(b.r) + Math.abs(b.s) * 20 + (Math.abs(b.vx) + Math.abs(b.vy) + Math.abs(b.vr)) * .02 + Math.abs(b.vs) * .4 > .08;
 const lively = () => flakes.length || waves.length || smoke.some(s => s.on) || pen.some(p => p.on) || things.some(moving);
 function wake() { if (raf || still.matches) return; last = performance.now(); since = 1; raf = requestAnimationFrame(frame); }
@@ -1579,7 +1521,7 @@ function pull(open) {
 }
 tag.addEventListener('click', () => { if (performance.now() < swallow) { swallow = 0; return; } pull(!isOpen()); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { pull(false); tag.focus(); } });
-document.addEventListener('click', e => { if (isOpen() && (e.target === nav || !e.target.closest('header, .season-picker'))) pull(false); });
+document.addEventListener('click', e => { if (isOpen() && (e.target === nav || !e.target.closest('header'))) pull(false); });
 flags.forEach((a, i) => {
   const on = () => { over = i; if (isOpen()) wake(); }, away = () => { if (over === i) { over = -1; if (isOpen()) wake(); } };
   a.addEventListener('pointerenter', on); a.addEventListener('pointerleave', away);
@@ -1591,22 +1533,6 @@ flags.forEach((a, i) => {
 phone.addEventListener?.('change', () => { pull(false); bar.classList.remove('up'); settle(); });
 addEventListener('pageshow', e => { if (e.persisted) pull(false); });       // came back with the Back button
 
-/* Try every holiday on. This strip only exists while the page is on your own computer; visitors to the real site never get it. */
-if (!/^https?:$/.test(location.protocol) || /^(localhost|127\..*|\[::1\])$/.test(location.hostname)) {
-  const strip = document.createElement('div'); strip.className = 'tryon'; strip.setAttribute('role', 'group'); strip.setAttribute('aria-label', 'Try a holiday');
-  const mark = () => { for (const b of strip.children) b.setAttribute('aria-pressed', String(b.value === root.dataset.season)); };
-  for (const [key, name] of [['normal', 'Normal'], ['newyear', 'New Year'], ['valentine', 'Valentine’s'], ['aprilfools', 'April Fools’'], ['easter', 'Easter'], ['midsummer', 'Midsummer'], ['birthday', 'Milo’s birthday'], ['diwali', 'Diwali'], ['halloween', 'Halloween'], ['christmas', 'Christmas']]) {
-    const b = document.createElement('button'); b.type = 'button'; b.value = key; b.textContent = name; strip.append(b);
-    b.addEventListener('click', () => { root.dataset.season = key; try { sessionStorage.setItem('baseq-season', key); } catch {} mark(); swing(); document.dispatchEvent(new Event('season')); });
-  }
-  const picker = document.createElement('details');
-  picker.className = 'season-picker';
-  picker.open = innerWidth > 1100;
-  const label = document.createElement('summary');
-  label.textContent = 'Seasons';
-  picker.append(label, strip);
-  mark(); document.body.append(picker);
-}
 settle(); setTimeout(swing, 500, 45);                             // it has only just been hung up
 }
 </script>
