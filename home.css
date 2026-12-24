@@ -171,7 +171,8 @@
 :is(#about,#contact):focus{outline:none}
 .bio{max-width:32em;font-size:21px;line-height:1.45;letter-spacing:-.01em;text-wrap:pretty}
 .bio p+p{margin-top:1em}
-.bio .sig{display:block;height:calc(52px * var(--k));margin:0}      /* signed like the footer; it writes itself when it comes into view */
+.signed{display:flex;align-items:center;gap:.8em}
+.bio .sig{height:calc(52px * var(--k));margin:-12px 0}      /* signed like the footer, beside the last words; it writes itself when it comes into view */
 .bio a:hover{color:var(--green)}
 @media(max-width:700px){
   .bio{font-size:20px;line-height:1.42}
