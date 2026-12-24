@@ -1,15 +1,11 @@
 /* One layout for every project and every thought: a single column in the middle of the page. The words share a left edge and the pictures sit centred.
-   Title, subtitle, date, pictures and words in turn, then a row for the next one. The way back to them all is at the top right. --column is the text, --picture the pictures. */
-main{position:relative;--title:clamp(36px,3.6vw,48px);--column:calc(640px * var(--k));--picture:calc(480px * var(--k))}
-article,main>.rule,.next{max-width:var(--column);margin-inline:auto}
+   Title, subtitle, date, pictures and words in turn, then a row for the next one and a button back to them all. --column is the text, --picture the pictures. */
+main{--column:calc(640px * var(--k));--picture:calc(480px * var(--k))}
+article,main>.rule,.next,.page-links{max-width:var(--column);margin-inline:auto}
 article{display:flow-root;margin-bottom:72px}
 .meta{color:var(--green);font-weight:550}
 h1,h2{font-family:"BaseQ Serif",Georgia,serif;font-weight:400;text-wrap:balance}
-h1{margin-top:calc(var(--clear) - .2em);font-size:var(--title);line-height:1.1;letter-spacing:-.03em;color:var(--print)}
-/* Back to all projects or thoughts: a word at the page's right edge, on the same line as the title. Where the title needs that room, it goes just above. */
-.back{position:absolute;right:var(--edge);top:calc(var(--clear) + .7 * var(--title) - 29px);padding-block:12px;font-size:17px;line-height:24px;font-weight:550;color:var(--green);white-space:nowrap}
-.back:is(:hover,:focus-visible)::after{content:"";position:absolute;inset:auto 0 5px;height:6px;background:currentColor;mask:var(--pen-stroke) center/100% 100% no-repeat;pointer-events:none}
-@media(max-width:1000px){.back{top:calc(var(--clear) - 48px)}}
+h1{margin-top:calc(var(--clear) - .2em);font-size:clamp(36px,3.6vw,48px);line-height:1.1;letter-spacing:-.03em;color:var(--print)}
 .subtitle{text-wrap:pretty;margin-top:14px;font-size:19px;line-height:1.5}
 .meta{margin-top:10px}
 .meta,small{font-size:15px}
@@ -40,6 +36,11 @@ main>.rule{margin-top:0}      /* its dot is in site.css */
 .next b{font:400 28px/1 system-ui;color:var(--green);transition:transform .22s}
 .next:is(:hover,:focus-visible) span::after{transform:scaleX(1)}
 .next:is(:hover,:focus-visible) b{transform:translateX(5px)}
+.page-links{padding-top:32px}
+.page-links::before{opacity:.65}      /* as light as the line above the row */
+/* The same green button as on Thoughts and Research. */
+.page-links .try{display:inline-block;padding:12px 20px;min-height:48px;background:var(--green) var(--specks) center/360px;color:var(--on-ground);font-size:17px;font-weight:550}
+.page-links .try::after{display:none}
 small{display:block;color:var(--soft);font-weight:400}
 @media(max-width:700px){
   article{margin-bottom:56px}
@@ -52,7 +53,7 @@ small{display:block;color:var(--soft);font-weight:400}
 @media(hover:none),(prefers-reduced-motion:reduce){main .pen{display:none}}
 /* ---------- large monitors (--k is in site.css) ---------- */
 @media(min-width:1600px) and (min-height:760px){
-  main{--title:calc(48px * var(--k))}
+  h1{font-size:calc(48px * var(--k))}
   .subtitle{font-size:calc(19px * var(--k))}
   .meta,small{font-size:calc(15px * var(--k))}
   figure{margin-top:calc(72px * var(--k))}
@@ -61,5 +62,5 @@ small{display:block;color:var(--soft);font-weight:400}
   main .pen{font-size:calc(22px * var(--k))}
   .next span{font-size:calc(31px * var(--k))}
   .next b{font-size:calc(28px * var(--k))}
-  .back{font-size:calc(17px * var(--k))}
+  .page-links .try{font-size:calc(17px * var(--k))}
 }
