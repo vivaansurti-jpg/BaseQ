@@ -8,7 +8,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <title>Milo – BaseQ Labs</title>
   <meta name="description" content="Milo, a hand-drawn robot that follows your scroll and reacts to your pointer.">
-  <link rel="stylesheet" href="site.css?v=all-1">
+  <link rel="stylesheet" href="site.css?v=trip-1">
   <link rel="stylesheet" href="cards.css">
   <link rel="stylesheet" href="project.css?v=all-1">
 <script>
@@ -854,9 +854,9 @@ const TRIPS = {
 };
 const nearest = () => { const far = navs.map(o => o.a.getClientRects().length ? Math.hypot(o.cx - SEAT[0], o.base - SEAT[1]) : Infinity); return far.indexOf(Math.min(...far)); };
 function* travel(q) {
-  reset_(); I.fast = 1;
+  reset_(); I.fast = I.trip = 1;                                     // on a trip he, his rope and the marks he makes are drawn in front of the menu (site.css)
   try { yield* TRIPS[nearest() === q.i && I.tired < .75 ? 'jump' : 'lasso'](q); }      // he only jumps to the word nearest his seat, and not when he's worn out; the rest he ropes
-  finally { fire(q); R.lock = 0; R.point = 0; I.rope = null; drop('coil'); }
+  finally { fire(q); R.lock = 0; R.point = 0; I.rope = null; I.trip = 0; drop('coil'); }
 }
 
 /* ---------- being bothered ---------- */
@@ -1073,7 +1073,7 @@ function follow(to) {
   script = turnUp(down);
 }
 function* turnUp(down) {
-  bot.style.display = ''; reset_(); I.fast = 1; I.rope = I.glide = null; R.lock = 1; R.mode = 'free'; R.on = Q; R.walking = 0; R.fk = 120; R.vx = R.vy = 0; const ty = surf(Q, SEAT[0]) - STAND;
+  bot.style.display = ''; reset_(); I.fast = 1; I.rope = I.glide = null; I.trip = 0; R.lock = 1; R.mode = 'free'; R.on = Q; R.walking = 0; R.fk = 120; R.vx = R.vy = 0; const ty = surf(Q, SEAT[0]) - STAND;
   if (down) {                                                      // reading on: he floats down under his umbrella
     const y0 = Math.max(view[0] - 170, ty - 900), d = side(), len = clamp((ty - y0) / 330, .8, 1.7); R.x = SEAT[0]; R.y = y0; show('umbrella', { at: 'r' }); hands({ lx: -34, ly: -20, rx: 24, ry: -92, rl: 'front' }, 300);
     yield* wait(len, (t, u) => { const k = 1 - u, a = Math.sin(t * 3.6 + 1) * d; R.x = SEAT[0] + a * 34 * k; R.y = lerp(y0, ty, u * (1.25 - .25 * u)); R.lean = -a * 9 * k; R.vy = 200; props.umbrella.r = a * 5 * k; Object.assign(T, { ax: -13 - a * 8, ay: 37 + Math.sin(t * 6) * 3, bx: 12 - a * 8, by: 36 - Math.sin(t * 6) * 3 }); attend(a * 4, 3, [a * 4, 5]); });
@@ -1317,7 +1317,7 @@ function draw() {
 
   zeds.forEach((z, i) => { const k = (I.ph * .3 + i / 3) % 1, on = I.doze >= 1; see(z, on); if (on) { put(z, `translate(${n2(758 + 34 * k + Math.sin(k * 7) * 4)} ${n2(168 - 62 * k)})rotate(${n2(Math.sin(k * 6) * 10)})scale(${n2(.55 + .6 * k)})`); z.setAttribute('opacity', n2(Math.min(1, k * 6, (1 - k) * 4))); } });
   notes.forEach((z, i) => { const k = (I.ph * .5 + i / 2) % 1; see(z, !!I.hum); if (I.hum) { put(z, `translate(${n2(R.x + 62 + 22 * k + Math.sin(k * 9) * 5)} ${n2(R.y - 84 - 52 * k)})rotate(${n2(Math.sin(k * 9) * 12)})scale(${n2(Math.min(1, k * 6, (1 - k) * 5))})`); } });
-  see(rope, !!I.rope); see(loop, !!I.rope);
+  svg.classList.toggle('trip', !!I.trip); see(rope, !!I.rope); see(loop, !!I.rope);
   if (I.rope) {                                                       // the loop, and the line running to its nearest side
     const p = I.rope, [x, y] = p.from(), a = p.tilt * Math.PI / 180, rim = t => { const u = Math.cos(t) * p.rx, v = Math.sin(t) * p.ry; return [p.x + u * Math.cos(a) - v * Math.sin(a), p.y + u * Math.sin(a) + v * Math.cos(a)]; };
     const away = Math.hypot(p.x - x, p.y - y) > p.rx + 14, [ex, ey] = rim(away ? Math.atan2((y - p.y) * p.rx, (x - p.x) * p.ry) : p.spin), nx = p.wob ? n(p.wob) : 0;
@@ -1340,7 +1340,7 @@ function frame(now) {
 function reset(begin) {
   finishPeek();
   layout(); queue = []; waves = []; for (const b of [...letters, ...navs, ...perches]) Object.assign(b, { x: 0, y: 0, r: 0, s: 0, vx: 0, vy: 0, vr: 0, vs: 0, load: 0 });
-  if (newest) fire(newest); reset_(); Object.assign(I, { rope: null, glide: null, poked: 0, disco: 0, hover: -1, fast: 0, react: '', gasped: 0, spin: 0, pet: 0 }); for (const s of smoke) s.on = 0; for (const p of pen) p.on = 0;
+  if (newest) fire(newest); reset_(); Object.assign(I, { rope: null, trip: 0, glide: null, poked: 0, disco: 0, hover: -1, fast: 0, react: '', gasped: 0, spin: 0, pet: 0 }); for (const s of smoke) s.on = 0; for (const p of pen) p.on = 0;
   Object.assign(R, { mode: 'sit', vx: 0, vy: 0, rot: 0, q: 0, vq: 0, on: Q, point: 0, lock: 0, w: 0, walking: 0, gone: 0 }); hands('rest'); for (const k in P) { P[k] = T[k]; V[k] = 0; } [R.x, R.y] = seat(); script = (begin || life)();
 }
 /* Switched off, he's gone, but the page isn't: the weather keeps drifting without him. With nothing left to move, nothing runs. */

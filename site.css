@@ -268,7 +268,8 @@ header::after{
 .robot-layer{position:absolute;inset:0 auto auto 0;width:calc(734 * var(--unit));pointer-events:none}
 .robot-layer .mark{height:auto}
 .mark.peeking :is(#bot,#fx){opacity:0}
-.mark.peeking rect{pointer-events:none}
+.mark.trip{z-index:4}                                       /* in front of the bar while he ropes a word or jumps to it: folded, the bar is solid and would hide him */
+.mark:is(.peeking,.trip) rect{pointer-events:none}
 @media(min-width:701px){
   header{position:sticky;top:0;z-index:3;padding-block:23px 19px;transition:transform .28s cubic-bezier(.4,0,.2,1);
     --p:0;--l0:0px;--l1:0px;--r0:0px;--r1:0px;--t1:0px;--b1:0px;--name:0px;--links:0px;--tuck:0px;--shut:min(1,1.8 * var(--p));pointer-events:none}
