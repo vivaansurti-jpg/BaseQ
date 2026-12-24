@@ -8,9 +8,12 @@
 .hero p.about{font-size:20px;line-height:1.45;padding-bottom:4px}
 .hero .bot-toggle{margin-top:10px}
 .jobs{grid-template-columns:repeat(3,minmax(0,1fr));padding-top:calc(var(--clear) + 22px)}      /* measured from the tail of the j */
+/* A project that isn't out yet: "Coming soon" where the year goes, and no page to open. */
+.cap span{font-size:15px;font-weight:500;color:var(--green)}
+.jobs li.coming-soon:hover .pic::before{transform:none}
 #robot-actions{scroll-margin-top:100px}
-@media (max-width:1120px) and (min-width:1001px){.cap{display:block;line-height:1.3}.cap h2{display:inline;font-size:19px}.cap time{margin-left:7px;white-space:nowrap}}      /* a tablet on its side: long names stay on one line */
-@media (max-width:1000px) and (min-width:701px){.hero{grid-template-columns:max-content minmax(0,1fr);gap:36px;--size:clamp(104px,14.4vw,140px)}.hero h1{margin-bottom:calc(.15em + 13px)}.hero>div{margin:10px 0 0}.jobs{grid-template-columns:repeat(2,minmax(0,1fr));gap:72px 22px;padding-top:calc(var(--clear) - 13px)}.cap{display:block;line-height:1.3}.cap h2{display:inline;font-size:19px}.cap time{margin-left:7px;white-space:nowrap}}
+@media (max-width:1120px) and (min-width:1001px){.cap{display:block;line-height:1.3}.cap h2{display:inline;font-size:19px}.cap :is(time,span){margin-left:7px;white-space:nowrap}}      /* a tablet on its side: long names stay on one line */
+@media (max-width:1000px) and (min-width:701px){.hero{grid-template-columns:max-content minmax(0,1fr);gap:36px;--size:clamp(104px,14.4vw,140px)}.hero h1{margin-bottom:calc(.15em + 13px)}.hero>div{margin:10px 0 0}.jobs{grid-template-columns:repeat(2,minmax(0,1fr));gap:72px 22px;padding-top:calc(var(--clear) - 13px)}.cap{display:block;line-height:1.3}.cap h2{display:inline;font-size:19px}.cap :is(time,span){margin-left:7px;white-space:nowrap}}
 @media (max-width:700px){
 .hero{display:block}
 .hero>div{margin:0}
@@ -18,7 +21,7 @@
 .jobs{grid-template-columns:minmax(0,1fr);gap:72px 16px;padding-top:43px}
 .cap{display:block;margin-top:12px;line-height:1.25}
 .cap h2{display:inline;font-size:17px}
-.cap time{font-size:14px;margin-left:5px;white-space:nowrap}
+.cap :is(time,span){font-size:14px;margin-left:5px;white-space:nowrap}
 .jobs p{font-size:15px;line-height:1.4;margin-top:3px}
 }
 /* On an upright tablet, a last project with nothing beside it takes the whole row: picture on the left, words on the right. */
@@ -32,6 +35,6 @@
 @media(min-width:1600px) and (min-height:760px){
   .hero p.about{font-size:calc(20px * var(--k))}
   .cap h2{font-size:calc(21px * var(--k))}
-  .cap time{font-size:calc(15px * var(--k))}
+  .cap :is(time,span){font-size:calc(15px * var(--k))}
   .jobs p{font-size:calc(16px * var(--k))}
 }

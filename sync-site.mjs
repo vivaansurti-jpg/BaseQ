@@ -15,7 +15,7 @@ const footer = home.slice(home.indexOf('<footer class="end">')).replace(
   '<a href="changelog.html">', '<a href="index.html">Home</a><a href="changelog.html">');
 const mark = between(read('projects'), '<svg class="mark"', '</h1>');
 const thoughts = readdirSync(new URL('.', import.meta.url)).filter(f => /^thought-.+\.html$/.test(f)).map(f => f.slice(0, -5));      // one page per thought
-for (const name of ['projects', 'research', 'all-research', 'thoughts', 'all-thoughts', 'buckshot', 'losers-bar', 'robot', 'changelog', ...thoughts]) {
+for (const name of ['projects', 'research', 'all-research', 'thoughts', 'all-thoughts', 'buckshot', 'losers-bar', 'robot', 'amora', 'alstroemeria', 'baseq-experimental', 'chapters-and-co', 'erodium', 'jobscroll', 'mochila', 'obby', 'personalos', 'prototype-1', 'psych', 'vector', 'changelog', ...thoughts]) {
   const page = read(name);
   const head = between(page, '<!','</head>').split('<script>')[0];
   const main = between(page, '<main ', '</main>') + '</main>';

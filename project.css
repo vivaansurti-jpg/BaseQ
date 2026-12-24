@@ -28,7 +28,10 @@ section a:is(:hover,:focus-visible){text-decoration-thickness:2px}      /* its o
 h2{font-size:26px;line-height:1.25;letter-spacing:-.015em;margin-bottom:10px}
 main .pen{display:inline-block;font-size:22px;color:var(--green)}
 /* The next one, as a row like the ones on Thoughts. */
-main>.rule{margin-top:0}
+main>.rule{margin-top:0;opacity:1;--dot:calc(7px * var(--k))}
+/* The dot from the homepage's section lines (home.css): the page's own story ends here. */
+main>.rule::before{opacity:.65;mask:linear-gradient(90deg,#000 calc(50% - 1.43 * var(--dot)),#0000 0 calc(50% + 1.43 * var(--dot)),#000 0),var(--pen-rule) center/100% 100% no-repeat;mask-composite:intersect}
+main>.rule::after{content:"";position:absolute;left:calc(50% - var(--dot) / 2);top:calc(-.5px - var(--dot) / 2);width:var(--dot);height:var(--dot);border-radius:50%;background:var(--green)}
 .next{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:24px;padding-block:26px 34px;-webkit-tap-highlight-color:transparent}
 .next small{grid-column:1/-1;margin-bottom:6px}
 .next span{justify-self:start;position:relative;font:400 clamp(26px,2.3vw,31px)/1.2 "BaseQ Serif",Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
