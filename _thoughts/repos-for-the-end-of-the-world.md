@@ -6,7 +6,9 @@ note: Pictures credited to REA and Heretic. Cropped to fit.
 featured: true
 hidden: false
 ---
-If the internet went away tomorrow, most of the tools I like would go with it. A repo is different. It’s a folder with all of a project’s code inside, so once there’s a copy on your own disk, nobody can take it down. I’ve started a folder of the ones I’d want to keep, and it has two in it so far. The numbers are only labels, not a ranking. The plan does assume I’ll still have electricity and a local model downloaded, which is representative of my current circumstances.
+If the internet went away tomorrow, most of the tools I like would go with it. A backed-up repo is different. It’s a folder with all a project’s code, so once you have a copy on your own disk, nobody can take it down. My collection is at two repos for now, but it'll keep growing as I identify repos I think might be useful to back up. 
+
+The numbers are only labels, not my personal rankings. Also, the scenario does assume I’ll still have electricity and a local model downloaded, which is representative of my current circumstances.
 
 ![Heretic starting up in a terminal: its name in big blue block letters, then the graphics card it found and the AI model it is loading](/assets/thoughts/heretic.png)
 
@@ -24,15 +26,17 @@ If the internet went away tomorrow, most of the tools I like would go with it. A
 6. **Use it carefully (or not!).** With other settings, the same idea can make a model flatter you less, or get to the point sooner. But some refusals are there for good reasons, so I don't think of it as a toy.
 7. Oh, and one more thing: it just takes a few terminal commands to install and run the repo; Heretic does ALL of this for you. The commands:
 
-python3 -m venv \~/heretic-env
+  python3 -m venv \~/heretic-env
 
-source \~/heretic-env/bin/activate
+  source \~/heretic-env/bin/activate
 
-pip install -U heretic-llm
+  pip install -U heretic-llm
 
-heretic (model name)
+  heretic (model name)
 
-And what intrigues me is that it takes a whole company to build one of these models, and then one person with a gaming PC can sit down and reshape it. Unfortunately, though, on 28 November 2026, its maker, Philipp Emanuel Weidmann, posted [a goodbye](https://github.com/p-e-w/heretic/issues/601) and archived the repo. You can still read it and copy the repo, but the original has stopped moving, so get to it!
+And what intrigues me is that it takes an entire company to build one of these models, and then one person with a gaming PC can sit down and reshape it according to their fancy. 
+
+Unfortunately, though, on 28 November 2026, its maker, Philipp Emanuel Weidmann, posted [a goodbye](https://github.com/p-e-w/heretic/issues/601) and archived the repo. You can still read it and copy the repo, but the original has stopped moving, so get to it!
 
 ![An AI agent is asked what a small Mac program does. REA opens it in a disassembler and answers: nothing, on purpose](/assets/thoughts/rea.jpg)
 
