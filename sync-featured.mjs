@@ -1,7 +1,7 @@
-// Mark cards in projects.html with data-featured, and turn on featured in a thought's own file in _thoughts,
+// Mark cards in projects.html with data-featured, and pin a thought with featured: true in its own file in _thoughts (PINS at most),
 // then run node sync-featured.mjs. The published site needs no build tools.
 // thoughts.html holds every thought, filled in by build-thoughts.mjs, so run that first. all-research.html holds every paper, and the newest few are copied to research.html.
-const LATEST = 5;
+const LATEST = 5, PINS = 3;
 import { readFileSync, writeFileSync } from 'node:fs';
 const read = name => readFileSync(new URL(name, import.meta.url), 'utf8');
 const desktopCaptions = new Map([
@@ -27,7 +27,10 @@ for (const [name, one, many] of [['research', 'paper', 'papers']]) {
   const rows = entries(name).slice(0, LATEST).map(e => '    ' + e.html.replace(/<img class="stamp"[^>]*>/, '').replace(/<(\/?)h3\b/g, '<$1h2') + '\n').join('');
   writeFileSync(new URL(name + '.html', import.meta.url), page.slice(0, from) + rows + page.slice(to));
 }
-const notes = entries('thoughts').filter(e => e.marks.includes('data-featured')).map(e => `<li>
+// Pinned thoughts go on the homepage, or the newest ones when none is pinned.
+const thoughts = entries('thoughts'), pinned = thoughts.filter(e => e.marks.includes('data-featured'));
+if (pinned.length > PINS) console.warn('::warning::' + pinned.length + ' thoughts are pinned, so only the newest ' + PINS + ' are on the homepage. Left out: ' + pinned.slice(PINS).map(e => e.title).join(', '));
+const notes = (pinned.length ? pinned : thoughts).slice(0, PINS).map(e => `<li>
   <i class="rule" data-perch=".73" aria-hidden="true"></i>
   <a href="thought-${e.id}.html"><span>${e.title}</span>${e.date}<b aria-hidden="true">↗</b></a>
 </li>`);

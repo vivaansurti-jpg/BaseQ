@@ -49,9 +49,10 @@ content:
         type: boolean
         default: false
       - name: featured
-        label: Show on the homepage
+        label: Pin to Featured thoughts
+        description: Shows it on the homepage. Three at most. If more are pinned, the newest three show, so turn one off to make room. With none pinned, the newest three show.
         type: boolean
-        default: true
+        default: false
       - name: hidden
         label: Hidden
         description: Turn on to keep it off the site while you write. The file can still be found on GitHub, because the repo is public.
