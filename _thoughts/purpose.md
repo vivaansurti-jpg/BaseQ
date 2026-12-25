@@ -32,11 +32,15 @@ What fascinates me is how interconnected these disciplines actually are, despite
 
 I don't necessarily want to become an expert in everything. I simply want to understand more about the world around me, how things function, why they function in that particular way, and whether they could function differently.
 
-I am someone who cannot tolerate uncertainty, it frightens me to my core when I’m uncertain about something, hence why I have so many systems in place.
-
-But by being curious, I begin to develop that pattern where: Curiosity —&gt; Idea —&gt; Creation. It is that pattern that I find calmness in the uncertainty around me. That pattern is what makes learning addictive.
-
 And on top of that, not everything I learn needs to contribute towards my career. Sometimes, knowing something I didn't know yesterday is rewarding enough.
+
+I'm someone who cannot tolerate uncertainty, and it frightens me to my core when I’m uncertain about something, hence why I have so many systems in place.
+
+But by being curious, I begin to develop that pattern where: 
+
+**Curiosity —&gt; Idea —&gt; Creation.** 
+
+It is that pattern that I find calmness in the uncertainty around me. That pattern is what makes learning addictive, and something I deeply enjoy.
 
 ## **Why does everything need to be productive?**
 
@@ -58,7 +62,7 @@ Things that would previously have taken months to build can now be prototyped wi
 
 But this raises another question. If our ability to create continues to increase, what actually differentiates the things we create?
 
-I think the ability to identify interesting problems, develop original ideas and question existing systems will become increasingly important (I mean there is a reason why AI labs are now [recruiting philosophers](https://www.economist.com/science-and-technology/2026/06/24/why-big-ai-labs-are-hiring-so-many-philosophers)). Being able to build something is one thing; understanding why it deserves to exist is another.
+I think the ability to identify interesting problems, develop original ideas and question existing systems will become increasingly important (I mean there is a reason why AI labs are now recruiting [philosophers](https://www.economist.com/science-and-technology/2026/06/24/why-big-ai-labs-are-hiring-so-many-philosophers)). Being able to build something is one thing; understanding why it deserves to exist is another.
 
 At the same time, I don't think this means everything we build needs to be revolutionary. Experimentation has its own significance, particularly because we don't always know where it might lead us.
 
