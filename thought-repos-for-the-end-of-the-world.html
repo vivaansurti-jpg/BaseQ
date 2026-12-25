@@ -93,8 +93,13 @@ if (performance.getEntriesByType?.('navigation')[0]?.type === 'reload' && !match
 <li><strong>Check the result.</strong> It measures two things: how often the model still refuses, and how far its ordinary answers have drifted from the original.</li>
 <li><strong>Repeat and pick the best balance.</strong> It does this many times with slightly different settings, looking for few refusals with little drift. The final model answers increasingly restricted requests that it would have turned down before.</li>
 <li><strong>Use it carefully (or not!).</strong> With other settings, the same idea can make a model flatter you less, or get to the point sooner. But some refusals are there for good reasons, so I don’t think of it as a toy.</li>
+<li>Oh, and one more thing: it just takes a few terminal commands to install and run the repo; Heretic does ALL of this for you. The commands:</li>
 </ol>
-        <p>And what intrigues me is that it takes a whole company to build one of these models, and then one person with a gaming PC can sit down and reshape it. Unfortunately, though, on 28 November 2026, its maker, Philipp Emanuel Weidmann, posted <a href="https://github.com/p-e-w/heretic/issues/601">a goodbye</a> and archived the repo. You can still read it and copy the repo, but the original has stopped moving; it has been archived, though, so get to it!</p>
+        <p>python3 -m venv ~/heretic-env</p>
+        <p>source ~/heretic-env/bin/activate</p>
+        <p>pip install -U heretic-llm</p>
+        <p>heretic (model name)</p>
+        <p>And what intrigues me is that it takes a whole company to build one of these models, and then one person with a gaming PC can sit down and reshape it. Unfortunately, though, on 28 November 2026, its maker, Philipp Emanuel Weidmann, posted <a href="https://github.com/p-e-w/heretic/issues/601">a goodbye</a> and archived the repo. You can still read it and copy the repo, but the original has stopped moving, so get to it!</p>
       </section>
       <figure data-perch=".4">
         <img src="assets/thoughts/rea.jpg" width="1000" height="595" alt="An AI agent is asked what a small Mac program does. REA opens it in a disassembler and answers: nothing, on purpose" loading="lazy">
