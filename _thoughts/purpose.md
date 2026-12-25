@@ -22,7 +22,7 @@ Some of the projects I've enjoyed building the most have had very little practic
 
 A key example is [BaseQ Experimental](baseq-experimental.html), it’s a recreation of the Marvel Intro sequence that I was inspired to recreate after watching Avengers: Doomsday. I made it because I wanted to. I was not required to at all.
 
-And you’ll know when you're making something for yourself. It’s that sort of idea where you need to wake-up at 2AM to jot down in your notepad, and you keep visualising iterations of it, again and again and again, and before long it’s morning, and you can’t wait to get to creating it.
+And you’ll know when you're making something for yourself. It’s that sort of idea where you need to wake up at 2 AM to jot down in your notepad, and you keep visualising iterations of it, again and again and again, and before long it’s morning, and you can’t wait to get to creating it.
 
 ## **Does curiosity need a purpose?**
 
@@ -66,16 +66,6 @@ I think the ability to identify interesting problems, develop original ideas and
 
 At the same time, I don't think this means everything we build needs to be revolutionary. Experimentation has its own significance, particularly because we don't always know where it might lead us.
 
-## **What is the purpose of BaseQ?**
-
-I don't want BaseQ to be confined to a particular discipline or even a particular objective.
-
-I want it to be somewhere I can experiment with ideas, document my thoughts, build things that interest me and occasionally explore things that make absolutely no sense.
-
-Some projects might eventually become something commercially viable. Others might remain experiments that very few people ever interact with. I'm equally comfortable with either outcome.
-
-More than anything, I want BaseQ to serve as a record of my curiosity and how it evolves over time.
-
 ## **Finding purpose**
 
 I'm 18. I don't think I've experienced enough of the world to definitively establish what my purpose is, nor do I think I necessarily need to.
@@ -85,5 +75,15 @@ Perhaps purpose isn't something we're supposed to establish before doing somethi
 For now, I want to learn, question, experiment and create.
 
 Where that eventually takes me is something I'd rather discover than predetermine.
+
+## **What is the purpose of BaseQ?**
+
+I don't want BaseQ to be confined to a particular discipline or even a particular objective.
+
+I want it to be somewhere I can experiment with ideas, document my thoughts, build things that interest me and occasionally explore things that make absolutely no sense.
+
+Some projects might eventually become something commercially viable. Others might remain experiments that very few people ever interact with. I'm equally comfortable with either outcome.
+
+More than anything, I want BaseQ to serve as a record of my curiosity and how it evolves over time.
 
 But here at BaseQ Labs, we can never end on a serious note, so here’s to curiosity, hard work, and always enjoying the process!
