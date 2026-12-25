@@ -76,9 +76,9 @@ For now, I want to learn, question, experiment and create.
 
 Where that eventually takes me is something I'd rather discover than predetermine.
 
-## **What is the purpose of BaseQ?**
+## **What is the purpose of BaseQ Labs?**
 
-I don't want BaseQ to be confined to a particular discipline or even a particular objective.
+I don't want BaseQ Labs to be confined to a particular discipline or even a particular objective.
 
 I want it to be somewhere I can experiment with ideas, document my thoughts, build things that interest me and occasionally explore things that make absolutely no sense.
 
