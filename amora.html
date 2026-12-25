@@ -8,7 +8,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <title>Amora – BaseQ Labs</title>
   <meta name="description" content="A glowing hologram you pick up, turn and resize with your hands, using only a webcam.">
-  <link rel="stylesheet" href="site.css?v=trip-1">
+  <link rel="stylesheet" href="site.css?v=pull-1">
   <link rel="stylesheet" href="cards.css">
   <link rel="stylesheet" href="project.css?v=all-1">
 <script>
@@ -25,7 +25,7 @@ function seasonOf(d) {
   const diwali = DIWALI[d.getFullYear()], until = diwali ? Math.round((new Date(d.getFullYear(), Math.floor(diwali / 100) - 1, diwali % 100) - today) / 864e5) : -1;
   if (n >= 1231 || n <= 102) return 'newyear';
   if (n === 401) return 'aprilfools';
-  if (n >= 620 && n <= 622) return 'midsummer';
+  if (n >= 614 && n <= 630) return 'midsummer';
   if (n === 929) return 'birthday';                                  // Milo's
   if (until === 0 || (until > 0 && until <= 2 && n !== 1031)) return 'diwali';      // the two days before it too, but Halloween keeps its own night
   if (n >= 1223 && n <= 1225) return 'christmas';
@@ -114,6 +114,7 @@ const NS = 'http://www.w3.org/2000/svg';
 const el = (parent, tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return parent.appendChild(e); };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t;
 const ease = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+const n2 = v => v.toFixed(2);
 const outBack = t => { t = clamp(t, 0, 1) - 1; return 1 + 2.7 * t * t * t + 1.7 * t * t; };
 const INK = 'var(--bot-ink)', PAPER = 'var(--bot-paper)', HAIR = 'var(--bot-hair)';      // colours live in site.css, with the rest of the palette
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -325,6 +326,9 @@ const CUSHION = g => { const bag = el(g, 'g', {}); P_(bag, 'M-28-3L-46-10V8L-28 
 prop('cushion', 'frontP', CUSHION); prop('trap', 'back', CUSHION);          // the same cushion, in his hands and then under him
 prop('cake', 'frontP', g => { const fire = flame(g); P_(g, 'M0-14V-26', { stroke: INK, 'stroke-width': 9 }); P_(g, 'M0-14V-25', { stroke: GREEN, 'stroke-width': 4 }); P_(g, 'M-27-6V14Q0 22 27 14V-6Z', { ...S5, fill: 'var(--pink)' }); P_(g, 'M-29-10Q0-19 29-10V-1Q23 8 16 1Q9 9 2 2Q-6 9-12 1Q-20 8-29-1Z', { ...S5, fill: WHITE }); return { fire, lit: 1, blow: 0 }; });
 prop('pack', 'back', g => { for (const x of [-25, 26]) { P_(g, `M${x - 11}-38Q${x}-54 ${x + 11}-38V-4H${x - 11}Z`, { ...S5, fill: RED }); P_(g, `M${x - 7}-3L${x - 10} 6H${x + 10}L${x + 7}-3Z`, { ...S5, fill: PAPER }); } const fire = [-25, 26].map(() => [P_(g, '', { ...S3, fill: '#d98a3d' }), P_(g, '', { fill: WHITE })]); return { fire }; });
+const LACES = 'M0-2L-8 12M0-2L9 14', BOOT = 'M-6-13H5L6 1Q7 6 3 6H-13Q-17 6-15 1Q-8-1-6-5Z', BLADE = 'M-11 7V12M2 7V12M-19 10Q-18 13-14 13H7';
+prop('skates', 'front', g => { P_(g, LACES, { ...S3, 'stroke-width': 2.4 }); for (const [x, y, r] of [[-8, 25, 8], [12, 27, -10]]) { const b = el(g, 'g', { transform: `translate(${x} ${y})rotate(${r})` }); P_(b, BOOT, { ...S3, fill: WHITE }); P_(b, BLADE, S3); } });
+prop('carrot', 'front', g => { P_(g, 'M5-7Q-9-4-20 1Q-8 5 5 5Q9-1 5-7Z', { ...S3, fill: '#e0812f' }); P_(g, 'M6-1L14-6M6-1L15 1', { stroke: GREEN, 'stroke-width': 3.4 }); });
 const rope = el(sky, 'path', { fill: 'none', 'stroke-width': 3, visibility: 'hidden' });
 const loop = el(sky, 'path', { fill: 'none', 'stroke-width': 3, visibility: 'hidden' });
 const glider = el(sky, 'path', { d: 'M-22-4L26-7L-12 9ZM26-7L-14 1', fill: WHITE, 'stroke-width': 3.2, visibility: 'hidden' });
@@ -358,6 +362,7 @@ const jacket = el(rig, 'g', { 'stroke-linecap': 'round', 'stroke-linejoin': 'rou
 P_(jacket, 'M-22-51L-20 2Q-12-1-5-1.500L-8-28L-2-51ZM23.500-52L21 2Q12-2 5-2L7-28L3-51Z', { fill: HAIR, stroke: INK, 'stroke-width': 4.6 }); P_(jacket, 'M-6-49L-13-39L-9-29M8-49L15-40L10-30M-16-10H-12M12-10H16', { stroke: '#7d8794', 'stroke-width': 2.6, fill: 'none' });
 const socks = [footL, footR].map(f => { const e = P_(f, 'M-6-15H6L5.500-1Q0 1-5.500-1Z', { ...S3, fill: WHITE, visibility: 'hidden' }); f.prepend(e); return e; });
 const GLOVE = 'M-11-7Q1-14 12-7L9-1Q1-6-8-1Z', cuff = P_(armR.g, GLOVE, { ...S3, fill: WHITE, visibility: 'hidden' }), glint = P_(armR.g, 'M0-10L2-2L10 0L2 2L0 10L-2 2L-10 0L-2-2Z', { fill: WHITE, stroke: INK, 'stroke-width': 2.2, visibility: 'hidden' });
+const blades = [footL, footR].map(f => { const g = el(f, 'g', { visibility: 'hidden' }); P_(g, 'M-6.500-14H6.500L6-1Q0 1-6-1Z', { ...S3, fill: WHITE }); P_(g, 'M-17 12V19M4 10V19M-28 15Q-27 19.500-22 19.500H11', { ...S3, 'stroke-width': 3.4 }); return g; });
 prop('jacket', 'front', g => { P_(g, 'M-27-15Q-14-23 0-18Q14-23 27-15L23 15Q0 9-23 15Z', { ...S5, fill: HAIR }); P_(g, 'M-8-18L-3-3L0-14L4-3L9-18', { ...S3, stroke: '#7d8794', 'stroke-width': 2.6 }); return {}; });
 prop('fedora', 'front', g => { const c = fedora.cloneNode(true); c.setAttribute('transform', 'rotate(-7)'); g.append(c); return {}; });
 prop('glove', 'front', g => { P_(g, 'M-8 11L-9-2C-12-12-6-14-5-5C-6-19 0-19 0-6C1-19 7-18 6-5C9-13 13-10 10 0L8 11Z', { ...S3, fill: WHITE }); return {}; });
@@ -366,6 +371,124 @@ const shout = el(fx, 'text', { fill: GREEN, stroke: PAPER, 'stroke-width': 7, 's
 const pockets = el(L.top, 'g', { visibility: 'hidden' }); for (const m of [-1, 1]) P_(pockets, `M${2.5 * m}-15L${19 * m}-16L${18 * m}-1Q${10 * m} 2 ${3.5 * m}-1Z`, { ...S3, fill: PAPER });
 prop('coil', 'front', g => { for (const [x, r] of [[-2, 12], [2, 10]]) el(g, 'ellipse', { cx: x, cy: 9, rx: r, ry: 14, ...S3 }); return {}; });
 prop('umbrella', 'back', g => { P_(g, 'M0 6V-62', { stroke: INK, 'stroke-width': 4 }); P_(g, 'M-52-52C-46-96 46-96 52-52Q43-60 34-52Q26-60 17-52Q9-60 0-52Q-9-60-17-52Q-26-60-34-52Q-43-60-52-52Z', { ...S5, fill: GREEN }); P_(g, 'M0-84V-91M-17-52Q-14-74 0-84Q14-74 17-52', S3); return {}; });
+
+/* ---------- scenery ----------
+   Things he makes stand on the page, not in his hands. One at a time: I.scene says which, where, and how far along it is.
+   Each is drawn around 0 0, the spot on the ledge it stands on; `ground` is how much lower the ledge is further along. `front` puts it before him instead of behind. */
+const SCENES = {}, SANDY = '#e8c581', ICY = '#d3e0e9', SKYBLUE = '#8fc3d8';
+function scene(kind, build) { const g = el(sky, 'g', { visibility: 'hidden', stroke: INK, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }); SCENES[kind] = { g, front: 0, draw: build(g) }; }
+function drawScenes() {
+  const m = I.scene;
+  for (const k in SCENES) {
+    const c = SCENES[k], on = m?.kind === k; see(c.g, on ? 1 : 0); if (!on) continue;
+    if (c.front !== (m.front ? 1 : 0)) { c.front = m.front ? 1 : 0; if (c.front) bot.after(c.g); else sky.append(c.g); }
+    const y = m.air ? 0 : surf(m.on, m.x); put(c.g, m.air ? '' : `translate(${n2(m.x)} ${n2(y)})${m.gone ? `scale(${n2(Math.max(.01, 1 - m.gone))})` : ''}`); c.draw(m, x => surf(m.on, m.x + x) - y);
+  }
+}
+const at_ = (x, y, r = 0, k = 1, ky = k) => `translate(${n2(x)} ${n2(y)})rotate(${n2(r)})scale(${n2(k)} ${n2(ky)})`;
+const blob = (rx, ry, a, seed) => {                                // a snowball is never quite round, and sits a little flat
+  const p = Array.from({ length: 14 }, (_, i) => { const t = i / 14 * TAU, w = 1 + .05 * Math.sin(3 * (t - a) + seed) + .035 * Math.sin(5 * (t - a) + seed * 2); return [Math.cos(t) * rx * w, Math.min(Math.sin(t) * ry * w, ry * .93)]; });
+  const mid = i => { const [a, b] = [p[i % 14], p[(i + 1) % 14]]; return `${n2((a[0] + b[0]) / 2)} ${n2((a[1] + b[1]) / 2)}`; }; return `M${mid(13)}${p.map((q, i) => `Q${n2(q[0])} ${n2(q[1])} ${mid(i)}`).join('')}Z`;
+};
+const SNOW = [27, 21, 17], stackUp = r => { const a = r[0] * .93, b = a + .76 * (r[0] + r[1]) * (r[1] > 1 ? 1 : 0); return [a, b, b + .77 * (r[1] + r[2])]; }, STACK = stackUp(SNOW);
+scene('snowman', g => {
+  const lying = P_(g, '', { ...S3, fill: WHITE }), puddle = el(g, 'ellipse', { ...S3, cx: 0, fill: '#e3edf3' }), twigs = [-1, 1].map(m => P_(g, `M${15 * m} 0L${43 * m}-15M${34 * m}-10L${36 * m}-22M${35 * m}-10L${46 * m}-7`, { fill: 'none', 'stroke-width': 3.6 }));
+  const balls = SNOW.map(() => ({ e: P_(g, '', { ...S5, fill: WHITE }), shade: P_(g, '', { fill: ICY, stroke: 'none' }), specks: P_(g, '', { fill: 'none', stroke: '#9db1bf', 'stroke-width': 2.6 }) }));
+  const bank = P_(g, 'M-40 2Q-35-7-25-6Q-16-12-6-6Q4-10 13-6Q25-11 31-4Q38-4 41 2Z', { ...S3, fill: WHITE }), buttons = P_(g, 'M0-6V-5.900M0 4V4.100', { 'stroke-width': 5 }), scarf = el(g, 'g', {}), face = el(g, 'g', {}), pebbles = [-6, 7].map(x => C_(face, x, -4, 2.5, { fill: INK, stroke: 'none' })), smile = P_(face, 'M-3 11.500Q3 14 9 9.500', { ...S3, 'stroke-width': 2.4 }), nose = P_(g, 'M2-4Q-10-3-21 1Q-9 5 2 4Z', { ...S3, 'stroke-width': 2.8, fill: '#e0812f' }), topper = el(g, 'g', {});
+  P_(scarf, 'M6 5L15 25L6 28L0 8Z', { ...S3, fill: RED }); P_(scarf, 'M-17-5Q0 4 17-5L18 4Q0 14-18 4Z', { ...S3, fill: RED });
+  const c = hat.cloneNode(true); c.setAttribute('transform', 'scale(.62)'); topper.append(c);
+  const tears = [0, 1, 2].map(() => P_(g, 'M0-6C3-1 4 1 3 3.500C2 6-2 6-3 3.500C-4 1-3-1 0-6Z', { fill: '#b9d3dc', 'stroke-width': 2 }));
+  return (m, ground) => {
+    const k = m.melt, r = m.built ? SNOW.map((q, i) => q * Math.sqrt(1 - clamp((k - [.34, .16, 0][i]) / [.66, .56, .5][i], 0, 1))) : m.balls.map(b => b.r), h = m.built ? stackUp(r) : m.balls.map(b => b.h), slump = ease(k * 2.6), off = m.built ? [0, m.d * 3 * slump, m.d * 11 * slump] : m.balls.map(b => b.x - m.x);
+    see(lying, m.snow > .05 ? 1 : 0); if (m.snow > .05) { let up = '', back = ''; for (let i = 0; i <= 12; i++) { const x = lerp(m.s0, m.s1, i / 12) - m.x, y = ground(x), end = i % 12 ? 1 : .1; up += `${i ? 'L' : 'M'}${n2(x)} ${n2(y - m.snow * end * (5.5 + 1.8 * Math.sin(i * 2.3)))}`; back = `L${n2(x)} ${n2(y + 1.5)}` + back; } lying.setAttribute('d', up + back + 'Z'); }
+    see(puddle, k > .04 ? 1 : 0); puddle.setAttribute('rx', n2(20 + 38 * ease(k * 1.2))); puddle.setAttribute('ry', n2(1.5 + 5 * ease(k * 1.6))); puddle.setAttribute('cy', -2);
+    balls.forEach(({ e, shade, specks }, i) => {
+      const on = r[i] > 2.4; for (const q of [e, shade, specks]) see(q, on ? 1 : 0); if (!on) return;
+      const b = m.balls[i], since = I.ph - b.hit, q = 1 - (since < 1.2 ? .16 * Math.exp(-since * 5) * Math.cos(since * 16) : 0) - .14 * slump * (i < 2 ? 1 : .5), rx = r[i] * (2 - q), ry = r[i] * q, at = at_(off[i], (m.built ? 0 : ground(off[i])) - h[i] + r[i] * (1 - q));
+      put(e, at); put(shade, at); put(specks, `${at}rotate(${n2(b.a * 57.3)})`); e.setAttribute('d', blob(rx, ry, b.a, i * 1.7)); const X = (a, f) => `${n2(Math.cos(a) * rx * f)} ${n2(Math.sin(a) * ry * f)}`, v = f => n2(r[i] * f);
+      shade.setAttribute('d', `M${X(-.15, .86)}A${n2(rx * .86)} ${n2(ry * .86)} 0 0 1 ${X(2.2, .86)}A${n2(rx * 1.25)} ${n2(ry * 1.25)} 0 0 0 ${X(-.15, .86)}Z`);            // the light stays put while the ball turns under it
+      specks.setAttribute('d', r[i] > 7 ? `M${v(-.55)} ${v(-.2)}l${v(.18)} ${v(-.2)}M${v(.2)} ${v(-.55)}l${v(.2)} ${v(.1)}M${v(-.1)} ${v(.5)}l${v(.22)} ${v(-.04)}M${v(.45)} ${v(.15)}l${v(.02)} ${v(.2)}` : '');
+    });
+    twigs.forEach((e, i) => { const s = i ? 1 : -1, up = s === m.d ? m.wave : 0, down = ease((k - .3) * 5); see(e, m.twigs > .02 ? 1 : 0); put(e, at_(off[1], lerp(-h[1] - 4, -4, down), s * (40 * ease(k * 3) * (1 - down) + 17 * down - 30 * up - (up ? Math.sin(I.ph * 13) * 16 * up : 0)), Math.max(.01, m.twigs))); });
+    see(bank, m.built && k < .5 ? 1 : 0); put(bank, at_(0, 1, 0, 1, Math.max(.05, 1 - k * 2)));
+    see(buttons, m.twigs > .5 && k < .34 ? 1 : 0); put(buttons, at_(off[1], -h[1])); see(scarf, m.scarf ? 1 : 0); put(scarf, at_(off[2] * .6, -Math.max(7, h[1] + r[1] * .74), m.d * 8 * slump, m.d * (1 + .35 * k), 1 - .72 * ease((k - .3) * 2)));
+    const f = r[2] / 17, lean = m.d * 16 * slump, fell = ease((k - .26) * 7), hy = -h[2]; put(face, at_(off[2], hy, lean, m.d * f, f)); pebbles.forEach((e, i) => see(e, i < m.eyes && f > .55 ? 1 : 0)); see(smile, m.nose && f > .75 ? 1 : 0);
+    see(nose, m.nose ? 1 : 0); put(nose, at_(lerp(off[2] - m.d * 1, -m.d * 30, fell), lerp(hy + 3, -6, fell * fell), lean * (1 - fell) - m.d * 20 * fell, m.d, 1)); see(topper, m.hat ? 1 : 0); put(topper, at_(off[2] + lean * .2, Math.min(-9, hy - r[2] * .72), m.d * 6 + lean));
+    tears.forEach((e, i) => { const u = (I.ph * 1.1 + i * .37) % 1, on = k > .03 && k < .8; see(e, on ? 1 : 0); if (on) put(e, at_([-19, 17, 6][i] * (1 - k * .5), lerp(-h[1] * .9, -3, u * u), 0, .9)); });
+  };
+});
+const TOWERS = [[-1, 21, 13, 34], [1, 21, 13, 34], [0, 0, 17, 52]];                                   // side, how far out, half its width, height
+scene('castle', g => {
+  const heap = P_(g, 'M-50 2Q-43-9-27-9Q-10-13 4-10Q28-12 38-6Q46-4 50 2Z', { ...S5, fill: SANDY }), flag = el(g, 'g', {}); P_(flag, 'M0 2V-26', { 'stroke-width': 3.4 }); P_(flag, 'M0-26L19-20L0-13Z', { ...S3, fill: 'var(--pink)' });
+  const towers = TOWERS.map(([, , w, h]) => { const t = el(g, 'g', {}), n = w / 3; P_(t, `M${-w - 2} 0L${-w} ${-h}V${-h - 7}H${-w + n}V${-h}H${-n / 2}V${-h - 7}H${n / 2}V${-h}H${w - n}V${-h - 7}H${w}V${-h}L${w + 2} 0Z`, { ...S5, 'stroke-width': 4, fill: SANDY }); P_(t, w > 14 ? 'M-6 0V-13Q0-21 6-13V0ZM0-34V-38' : 'M0-17V-22', { ...S3, fill: INK }); P_(t, `M${-w * .5} ${-h * .8}h3M${w * .35} ${-h * .62}h3M${-w * .55} ${-h * .3}h3`, { stroke: '#b98d45', 'stroke-width': 2.4 }); return t; });
+  g.append(flag); const wave = P_(g, '', { ...S5, fill: SKYBLUE }), foam = P_(g, '', { fill: 'none', stroke: WHITE, 'stroke-width': 3.4 });
+  return m => {
+    const left = 1 - m.wash; put(heap, at_(0, 0, 0, m.heap * (1 + .12 * m.wash), m.heap * (.45 + .55 * left)));
+    towers.forEach((e, i) => { const [s, x] = TOWERS[i], q = I.ph - m.hit[i], sq = 1 - (q < 1 ? .13 * Math.exp(-q * 5) * Math.cos(q * 16) : 0), l = clamp(1.25 * left - (i === 2 ? 0 : .25 * m.wash), .06, 1); see(e, m.up[i] ? 1 : 0); put(e, at_(s * x * m.d, -7 * (.4 + .6 * left), s * m.d * 16 * m.wash, (2 - sq) * (1 + .5 * m.wash), sq * l)); });
+    see(flag, m.flag ? 1 : 0); put(flag, at_(m.d * -20 * m.wash, lerp(-65, -8, ease(m.wash * 1.3)), -m.d * 58 * ease(m.wash * 1.3)));
+    see(wave, m.wave > .02 ? 1 : 0); see(foam, m.wave > .02 ? 1 : 0); if (m.wave > .02) { const e = m.d, l = 118 * m.wave, x0 = e * 60, X = f => n2(x0 - e * l * f), h = 34 * Math.min(1, m.wave * 1.6) * (1 - .55 * m.back), j = Math.sin(I.ph * 9) * 2; wave.setAttribute('d', `M${X(0)} 3L${X(0)} ${n2(-h * .3)}Q${X(.3)} ${n2(-h * .55 + j)} ${X(.62)} ${n2(-h)}Q${X(.9)} ${n2(-h * 1.25)} ${X(1.02)} ${n2(-h * .6)}Q${X(.9)} ${n2(-h * .7)} ${X(.88)} ${n2(-h * .3)}Q${X(.95)} 0 ${X(1.06)} 3Z`); foam.setAttribute('d', `M${X(.12)} ${n2(-h * .18)}Q${X(.3)} ${n2(-h * .36 - j)} ${X(.46)} ${n2(-h * .4)}M${X(.6)} ${n2(-h * .55)}Q${X(.74)} ${n2(-h * .85 + j)} ${X(.86)} ${n2(-h * .82)}`); }
+  };
+});
+prop('bucket', 'front', g => { const b = el(g, 'g', {}); P_(b, 'M-13-2C-13-25 13-25 13-2', { ...S3, 'stroke-width': 3 }); const load = P_(b, 'M-13-1Q0-15 13-1Z', { ...S3, fill: SANDY }); P_(b, 'M-15-2H15L10 24H-10Z', { ...S5, 'stroke-width': 4, fill: 'var(--pink)' }); P_(b, 'M-13 6H13', { stroke: WHITE, 'stroke-width': 3 }); return { load, full: 0 }; });
+scene('maypole', g => {
+  const POLE = 176, tails = [-1, 1, .35].map((_, i) => P_(g, '', { fill: 'none', stroke: ['var(--gold)', GREEN, 'var(--pink)'][i], 'stroke-width': 5 })); P_(g, 'M-13 2Q0-9 13 2Z', { ...S5, fill: GREEN }); P_(g, `M0 0V-${POLE}`, { 'stroke-width': 13 }); P_(g, `M0-3V-${POLE - 1}`, { stroke: WHITE, 'stroke-width': 5.6 });
+  const wraps = Array.from({ length: 13 }, (_, i) => P_(g, `M-4.500 ${-164 + i * 12}L4.500 ${-169 + i * 12}`, { stroke: ['var(--pink)', 'var(--gold)', GREEN][i % 3], 'stroke-width': 6 })), ribbon = [P_(g, '', { fill: 'none', 'stroke-width': 7 }), P_(g, '', { fill: 'none', stroke: 'var(--pink)', 'stroke-width': 3.4 })];
+  const wreath = el(g, 'g', {}); el(wreath, 'ellipse', { rx: 27, ry: 8, fill: 'none', stroke: INK, 'stroke-width': 10 }); el(wreath, 'ellipse', { rx: 27, ry: 8, fill: 'none', stroke: GREEN, 'stroke-width': 4.6 }); for (const [x, y, i] of [[-26, 1, 0], [-13, 7, 1], [2, 8, 2], [16, 6, 0], [27, 0, 1], [-1, -10, 1]]) C_(wreath, x, y, 5.6, { 'stroke-width': 2.8, fill: ['var(--pink)', 'var(--gold)', WHITE][i] });
+  const bound = [-88, -72, -57, -43].map((y, i) => [P_(g, `M-31 ${y + 5}Q0 ${y + 14} 31 ${y - 3}`, { fill: 'none', 'stroke-width': 9 }), P_(g, `M-31 ${y + 5}Q0 ${y + 14} 31 ${y - 3}`, { fill: 'none', stroke: i % 2 ? 'var(--gold)' : 'var(--pink)', 'stroke-width': 5 })]);
+  return (m, ground) => {
+    put(g, `${g._t}scale(1 ${n2(Math.max(.02, m.up))})`); wraps.forEach((e, i) => see(e, i / 13 < m.wrap ? 1 : 0)); put(wreath, at_(0, -POLE + 2, Math.sin(I.ph * 2) * 2.5));
+    tails.forEach((e, i) => { const x = [-46, 44, 20][i], j = Math.sin(I.ph * 2.4 + i * 2) * 6; e.setAttribute('d', `M${[-22, 22, 8][i]} ${-POLE + 4}Q${n2(x * .8 + j)} ${-POLE + 26} ${n2(x + j)} ${-POLE + [58, 50, 66][i]}`); });
+    const [hx, hy] = world('r'), top = -POLE + 10 + 90 * m.wrap; for (const e of ribbon) { see(e, m.held ? 1 : 0); if (m.held) e.setAttribute('d', `M0 ${n2(top)}Q${n2((hx - m.x) * .55)} ${n2((top + hy - surf(m.on, m.x)) / 2 + 16)} ${n2(hx - m.x)} ${n2(hy - surf(m.on, m.x))}`); }
+    bound.forEach((b, i) => b.forEach(e => { see(e, i < m.bound ? 1 : 0); put(e, at_(R.x - m.x, 0)); }));
+  };
+});
+/* a bed sheet. It hangs from his hat to his feet and follows his hands */
+prop('linen', 'front', g => { P_(g, 'M-19-9Q0-13 19-9V9Q0 13-19 9Z', { ...S5, fill: WHITE }); P_(g, 'M-19-2Q0-6 19-2M-19 4Q0 0 19 4', { ...S3, 'stroke-width': 2.4 }); });
+prop('boo', 'top', g => { const cloth = P_(g, '', { ...S5, fill: WHITE }), folds = P_(g, '', { ...S3, stroke: '#b7b3c2', 'stroke-width': 2.8 }), eyes_ = [0, 1].map(() => el(g, 'ellipse', { rx: 6.4, ry: 8.4, fill: INK, stroke: 'none' })), gob = el(g, 'ellipse', { rx: 5, ry: 6, fill: INK, stroke: 'none' }); return { cloth, folds, eyes_, gob, limp: 0 }; });
+prop('mirror', 'top', g => { P_(g, 'M0 12V36', { 'stroke-width': 10, stroke: INK }); P_(g, 'M0 14V34', { 'stroke-width': 3.4, stroke: 'var(--gold)' }); el(g, 'ellipse', { cy: -10, rx: 20, ry: 25, ...S5, 'stroke-width': 5, fill: 'var(--gold)' }); el(g, 'ellipse', { cy: -10, rx: 14.5, ry: 19, ...S3, 'stroke-width': 2.6, fill: '#cfe0e6' }); const boo_ = el(g, 'g', {}); P_(boo_, 'M-9 6Q-12-24 0-26Q12-24 9 6Q5 1 0 6Q-5 1-9 6Z', { ...S3, 'stroke-width': 2.4, fill: WHITE }); for (const x of [-3.500, 4]) C_(boo_, x, -14, 2.1, { fill: INK, stroke: 'none' }); return { boo_ }; });
+/* eggs behind the ledge: they are cut off along the top of whatever he is standing on, so they really seem to be behind it */
+const EGG = 'M0-19C11-19 16-3 16 4C16 13 9 18 0 18C-9 18-16 13-16 4C-16-3-11-19 0-19Z', EGGS = [['var(--pink)', 'M-14 2L-7-4L0 2L7-4L14 2'], ['var(--gold)', 'M-14-2H14M-15 6H15'], [WHITE, 'M-8-4H-7.900M6-7H6.100M0 3H.1M-8 10H-7.900M8 9H8.100']], egg_ = (g, i) => { P_(g, EGG, { ...S5, fill: EGGS[i][0] }); P_(g, EGGS[i][1], { fill: 'none', stroke: i === 1 ? WHITE : i ? 'var(--pink)' : WHITE, 'stroke-width': i === 2 ? 6 : 3.6 }); };
+scene('eggs', g => {
+  const edge = P_(el(g, 'clipPath', { id: 'ledge-edge' }), '', {}), nest = el(g, 'g', { 'clip-path': 'url(#ledge-edge)' }), eggs = EGGS.map((_, i) => { const e = el(nest, 'g', {}); egg_(e, i); return e; });
+  return (m, ground) => {
+    let d = ''; for (let i = 0; i <= 40; i++) { const x = lerp(m.lo - 40, m.hi + 40, i / 40) - m.x; d += `${i ? 'L' : 'M'}${n2(x)} ${n2(ground(x) + 1)}`; } edge.setAttribute('d', `${d}V-300H${n2(m.lo - 40 - m.x)}Z`);
+    eggs.forEach((e, i) => { const q = m.eggs[i], x = q.x - m.x; see(e, q.up > .01 ? 1 : 0); put(e, at_(x, ground(x) + 21 - 36 * q.up, Math.sin(I.ph * 9 + i) * 7 * (q.up < .9 ? 1 : 0))); });
+  };
+});
+prop('found', 'front', g => ({ eggs: EGGS.map((_, i) => { const e = el(g, 'g', {}); egg_(e, i); return e; }), which: 0 }));
+prop('basket', 'front', g => { P_(g, 'M-20 4C-20-34 20-34 20 4', { stroke: INK, 'stroke-width': 7, fill: 'none' }); P_(g, 'M-20 4C-20-34 20-34 20 4', { stroke: '#d2a05c', 'stroke-width': 2.6, fill: 'none' }); const eggs = [[-9, 0], [8, 1]].map(([x, y], i) => { const e = el(g, 'g', { transform: `translate(${x} ${y})rotate(${x})scale(.62)` }); egg_(e, i); return e; }); P_(g, 'M-24 3H24L18 26Q0 31-18 26Z', { ...S5, fill: '#d2a05c' }); P_(g, 'M-21 11Q0 16 21 11M-19 19Q0 24 19 19M-8 5L-6 27M8 5L6 27', { ...S3, 'stroke-width': 2.4 }); return { eggs, n: 0 }; });
+prop('chick', 'top', g => { const b = el(g, 'g', {}); P_(b, 'M-5 13V18M4 13V18', { ...S3, 'stroke-width': 2.6 }); P_(b, 'M-14 3C-15-12-6-17 1-17C10-17 15-9 14 2C13 11 8 14 0 14C-8 14-14 11-14 3Z', { ...S5, 'stroke-width': 4, fill: '#f4cf4e' }); P_(b, 'M-13 1Q-6 7-3-1', { ...S3, 'stroke-width': 2.6 }); P_(b, 'M13-6L21-3L13 0Z', { ...S3, 'stroke-width': 2.4, fill: '#e0812f' }); C_(b, 6, -6, 2, { fill: INK, stroke: 'none' }); P_(b, 'M0-17L-2-23M2-17L5-22', { ...S3, 'stroke-width': 2.6 }); return {}; });
+/* a rangoli: coloured powder on the ground, seen from the side, so it is drawn squashed */
+scene('rangoli', g => {
+  const flat = el(g, 'g', { transform: 'translate(0 15)scale(1 .42)' }), W = 2.6, bits = [], petal = (n, r0, r1, w, fill, off = 0) => { for (let i = 0; i < n; i++) bits.push(P_(flat, `M${r0} 0Q${(r0 + r1) / 2} ${-w} ${r1} 0Q${(r0 + r1) / 2} ${w} ${r0} 0Z`, { 'stroke-width': W, fill, transform: `rotate(${(i + off) * 360 / n})` })); };
+  const disc = C_(flat, 0, 0, 74, { 'stroke-width': W, fill: WHITE }); petal(12, 50, 72, 12, 'var(--gold)'); bits.push(C_(flat, 0, 0, 50, { 'stroke-width': W, fill: GREEN })); petal(8, 14, 47, 17, 'var(--pink)', .5); petal(8, 12, 32, 10, WHITE); bits.push(C_(flat, 0, 0, 12, { 'stroke-width': W, fill: 'var(--gold)' }));
+  const lamps = [-1, 1].map(m => { const l = el(g, 'g', {}), f = flame(l); P_(l, 'M-15-3C-15 5-8 9 0 9C8 9 15 5 15-3Q0-7-15-3Z', { ...S5, 'stroke-width': 3.6, fill: '#c8562b' }); return { l, f, m }; }), powder = [0, 1, 2, 3].map(i => C_(g, 0, 0, 2.6, { stroke: 'none', fill: ['var(--pink)', 'var(--gold)', 'var(--pink)', '#f6bf4a'][i] }));
+  return m => {
+    see(disc, m.n > 0 ? 1 : 0); put(disc, `scale(${n2(Math.max(.01, Math.min(1, m.n * 6)))})`); bits.forEach((e, i) => see(e, i < (m.n - .12) / .88 * bits.length ? 1 : 0));
+    lamps.forEach(({ l, f, m: s }, i) => { see(l, m.lit > i ? 1 : 0); put(l, at_(s * 92, 6)); put(f, at_(0, -4, Math.sin(I.ph * 9 + i) * 5, .7, .66 + .08 * Math.sin(I.ph * 14 + i * 2))); });
+    powder.forEach((e, i) => { const u = (I.ph * 2.2 + i / 4) % 1, [x, y] = world(m.hand); see(e, m.pour ? 1 : 0); put(e, at_(x - m.x + Math.sin(i * 5) * 4, lerp(y - surf(m.on, m.x) + 8, 13, u * u))); });
+  };
+});
+prop('pot', 'front', g => { P_(g, 'M-14-5Q0-17 14-5Z', { ...S3, fill: 'var(--pink)' }); P_(g, 'M-17-5H17Q17 12 7 14H-7Q-17 12-17-5Z', { ...S5, 'stroke-width': 4, fill: 'var(--gold)' }); });
+/* a love letter, and the hearts that come back with it */
+const HEART = 'M0 9C-15-1-10-12-4-10C-1-10 0-7 0-6C0-7 1-10 4-10C10-12 15-1 0 9Z';
+prop('letter', 'frontP', g => { P_(g, 'M-20-15L20-16L21 15L-19 16Z', { ...S3, fill: WHITE }); const one = P_(g, HEART, { fill: 'var(--pink)', stroke: INK, 'stroke-width': 2.4 }), two = P_(g, HEART, { fill: RED, stroke: INK, 'stroke-width': 2.4 }); return { one, two, big: 0, pair: 0 }; });
+prop('pencil', 'front', g => { P_(g, 'M-3 3L9-23L16-20L4 6L-4 11Z', { ...S3, 'stroke-width': 3, fill: 'var(--gold)' }); });
+prop('valentine', 'front', g => { P_(g, 'M-20-3L24-8L-10 9Z', { ...S3, fill: 'var(--pink)' }); P_(g, 'M24-8L-12 2L-10 9', S3); });
+scene('hearts', g => { const e = Array.from({ length: 9 }, (_, i) => P_(g, HEART, { fill: ['var(--pink)', RED, 'var(--gold)'][i % 3], 'stroke-width': 2.6 })); return m => e.forEach((q, i) => { const h = m.list[i], t = h ? I.ph - h.t : 9; see(q, t >= 0 && t < 1.5 ? 1 : 0); if (t >= 0 && t < 1.5) put(q, at_(h.x + Math.sin(t * 4 + i) * 9, h.y - t * 58, Math.sin(t * 5 + i) * 14, 1.15 * Math.min(1, t * 6, (1.5 - t) * 4))); }); });
+/* a firework big enough to ride */
+prop('rocket', 'back', g => { const b = el(g, 'g', {}); P_(b, 'M-44 3H-92', { 'stroke-width': 8 }); P_(b, 'M-44 3H-91', { stroke: '#d2a05c', 'stroke-width': 3 }); const fire_ = P_(b, '', { ...S3, fill: 'var(--gold)' }); P_(b, 'M-44-13H34V15H-44Z', { ...S5, fill: 'var(--pink)' }); P_(b, 'M-30-12L-18 14M-12-12L0 14M6-12L18 14', { stroke: WHITE, 'stroke-width': 6, 'stroke-linecap': 'butt' }); P_(b, 'M32-19L62 1L32 21Z', { ...S5, fill: 'var(--gold)' }); return { b, fire_, burn: 0, way: 1 }; });
+scene('burst', g => { const e = Array.from({ length: 27 }, (_, i) => ({ a: i % 9 * 40 + (i > 17 ? 0 : i > 8 ? 20 : 0), r: [150, 112, 66][Math.floor(i / 9)], p: P_(g, '', { fill: 'none', stroke: ['var(--pink)', 'var(--gold)', GREEN][Math.floor(i / 9)], 'stroke-width': 6 }) })); return m => e.forEach(({ a, r, p: q }) => { const t = (I.ph - m.t) / 1.5, on = t >= 0 && t < 1, c = Math.cos(a / 57.3), s_ = Math.sin(a / 57.3), out = r * (1 - (1 - Math.min(1, t * 2.2)) ** 2), in_ = r * ease(t * 1.1) * .97, fall_ = 34 * t * t; see(q, on ? 1 : 0); if (on) { q.setAttribute('d', `M${n2(m.x + c * in_)} ${n2(m.y + s_ * in_ + fall_)}L${n2(m.x + c * out)} ${n2(m.y + s_ * out + fall_)}`); q.setAttribute('stroke-width', n2(7 * (1 - .7 * t))); } }); });
+/* a star full of sweets on a string */
+prop('bat', 'front', g => { P_(g, 'M0 8L0-66', { stroke: INK, 'stroke-width': 11 }); P_(g, 'M0 7L0-65', { stroke: '#d2a05c', 'stroke-width': 4.6 }); P_(g, 'M-2-50L2-54M-2-36L2-40', { stroke: 'var(--pink)', 'stroke-width': 4 }); });
+scene('pinata', g => {
+  const line = P_(g, '', { fill: 'none', 'stroke-width': 3 }), star = el(g, 'g', {}); for (const a of [-90, -18, 54, 126, 198]) { const x = Math.cos(a / 57.3), y = Math.sin(a / 57.3); P_(star, `M${n2(x * 33)} ${n2(y * 33)}l${n2(x * 12 - y * 5)} ${n2(y * 12 + x * 5)}m${n2(-x * 12 + y * 5)} ${n2(-y * 12 - x * 5)}l${n2(x * 13)} ${n2(y * 13)}m${n2(-x * 13)} ${n2(-y * 13)}l${n2(x * 12 + y * 5)} ${n2(y * 12 - x * 5)}`, { fill: 'none', stroke: 'var(--gold)', 'stroke-width': 3.6 }); }
+  const pt = (k, r) => `${n2(Math.cos((-90 + k * 36) / 57.3) * r)} ${n2(Math.sin((-90 + k * 36) / 57.3) * r)}`, ring = (r, q) => `M${Array.from({ length: 10 }, (_, k) => pt(k, k % 2 ? q : r)).join('L')}Z`; P_(star, ring(35, 17), { ...S5, fill: 'var(--pink)' }); P_(star, ring(24, 11.5), { fill: 'var(--gold)', stroke: 'none' }); P_(star, ring(13, 6.5), { fill: GREEN, stroke: 'none' });
+  const sweets = Array.from({ length: 18 }, (_, i) => { const e = el(g, 'g', {}), c = ['var(--pink)', 'var(--gold)', GREEN][i % 3]; if (i % 2) P_(e, 'M-5 0L-11-4V4ZM5 0L11-4V4Z', { 'stroke-width': 2.2, fill: c }); C_(e, 0, 0, i % 2 ? 5 : 3.4, { 'stroke-width': 2.4, fill: c }); return e; });
+  return m => { const a = m.swing, L_ = m.top - 118, x = Math.sin(a) * L_, y = -m.top - (1 - m.drop) * 220 + Math.cos(a) * L_; see(star, m.sweets ? 0 : 1); put(star, at_(x, y, -a * 57.3 + (m.shake || 0))); line.setAttribute('d', `M0 ${n2(-m.top - (1 - m.drop) * 220)}L${n2(x * (m.sweets ? .72 : .8))} ${n2(m.sweets ? -m.top + (y + m.top) * .72 : y - 32)}`); sweets.forEach((e, i) => { const q = m.sweets?.[i]; see(e, q ? 1 : 0); if (q) put(e, at_(q.x, q.y, q.r)); }); };
+});
+const blind = el(head, 'g', { 'stroke-linecap': 'round', 'stroke-linejoin': 'round', visibility: 'hidden', transform: 'translate(692 190.600)rotate(-8)' }); P_(blind, 'M34-3L52-11L50 0L57 8L36 5Z', { ...S3, fill: RED }); P_(blind, 'M-43-11Q0-15 42-10V9Q0 13-43 9Z', { ...S5, 'stroke-width': 4, fill: RED }); P_(blind, 'M-32-2Q0-5 32-2', { ...S3, stroke: WHITE, 'stroke-width': 2.4 });
+
 
 /* weather: snow at Christmas, confetti at New Year, hearts on Valentine's Day, blossom at Easter, leaves and passing bats at Halloween, dandelion seeds at Midsummer, streamers on Milo's birthday, marigold petals at Diwali. April Fools' has none */
 const WEATHER = {
@@ -411,6 +534,7 @@ for (const b of letters) {                                         // the true o
   }
   const top = Math.min(...b.edge); let lo = b.edge.indexOf(top), hi = lo; while (lo > 0 && b.edge[lo - 1] < top + 10) lo--; while (hi < n && b.edge[hi + 1] < top + 10) hi++;
   b.zone = [b.x0 + lo * 2 + 6, b.x0 + hi * 2 - 6];
+  b.edge = b.edge.map((y, k, e) => { const m = Math.max(e[k - 1] ?? y, e[k + 1] ?? y); return k && k < n && y > m + 6 ? m : y; });      // the tracing leaves a few pinholes: fill them, or he falls in when he slides
 }
 for (const b of letters) b.full = { x0: b.x0, x1: b.x1, top: b.top, base: b.base, cx: b.cx, H: b.H, edge: b.edge, zone: b.zone };
 function sizeTitle(k, ky) {                                            // the title scales with the page and the robot does not, so tell him where the letters are now
@@ -435,8 +559,8 @@ const path = () => Q.perch ? [Q] : ROW;
 
 /* ---------- state ---------- */
 const P = { lx: -40, ly: 3, rx: 39, ry: 3, ax: -16, ay: 36, bx: 15, by: 36 }, V = Object.fromEntries(Object.keys(P).map(k => [k, 0])), T = { ...P };
-const R = { turn: 1, slide: 0, toes: 0, kick: 0, tilted: 0, heela: 0, heelb: 0, mode: 'sit', x: SEAT[0], y: SEAT[1], vx: 0, vy: 0, rot: 0, lean: 0, shift: 0, sh: 0, q: 0, vq: 0, dip: 0, vdip: 0, crouch: 0, hr: 0, vhr: 0, hy: 0, vhy: 0, an: 0, van: 0, ex: 0, ey: 0, shut: 0, blink: 2, dir: 1, face: 1, sway: 0, point: 0, sp: 1, on: Q, k: 300, lock: 0, w: 0, gait: 0, swing: 1, ph: 0, cross: 0, eb: null, bob: 0, tl: 0, ll: 'mid', rl: 'mid' };
-const I = { watch: null, typed: 0, words: 0, away: 0, hover: -1, poked: 0, pokes: 0, calm: 0, doze: 0, woke: 0, cross: 0, gt: 0, gx: 0, gy: 0, tilt: 0, ph: 0, hr: null, hy: 0, gaze: null, fast: 0, king: 0, act: 'elvis', shout: null, brim: 0, dressing: 0, peek: 0, tired: 0, huff: 0, breath: 0, rest: 0, gasped: 0, say: null, mouth: 0, face: '', hum: 0, react: '', spin: 0, pet: 0, rush: [] };
+const R = { turn: 1, slide: 0, toes: 0, kick: 0, tilted: 0, skate: 0, feet: { a: [-13, 0, 0], b: [13, 0, 0] }, heela: 0, heelb: 0, mode: 'sit', x: SEAT[0], y: SEAT[1], vx: 0, vy: 0, rot: 0, lean: 0, shift: 0, sh: 0, q: 0, vq: 0, dip: 0, vdip: 0, crouch: 0, hr: 0, vhr: 0, hy: 0, vhy: 0, an: 0, van: 0, ex: 0, ey: 0, shut: 0, blink: 2, dir: 1, face: 1, sway: 0, point: 0, sp: 1, on: Q, k: 300, lock: 0, w: 0, gait: 0, swing: 1, ph: 0, cross: 0, eb: null, bob: 0, tl: 0, ll: 'mid', rl: 'mid' };
+const I = { scene: null, blind: 0, watch: null, typed: 0, words: 0, away: 0, hover: -1, poked: 0, pokes: 0, calm: 0, doze: 0, woke: 0, cross: 0, gt: 0, gx: 0, gy: 0, tilt: 0, ph: 0, hr: null, hy: 0, gaze: null, fast: 0, king: 0, act: 'elvis', shout: null, brim: 0, dressing: 0, peek: 0, tired: 0, huff: 0, breath: 0, rest: 0, gasped: 0, say: null, mouth: 0, face: '', hum: 0, react: '', spin: 0, pet: 0, rush: [] };
 const effort = n => { I.tired = clamp(I.tired + n * 1.7, 0, 1); }, hour = new Date().getHours(), late = hour >= 22 || hour < 6;       // everything he does takes it out of him
 let queue = [], look = [0, 0], view = [0, 1000], boil = .9, lite = false, script = null, off = false;
 
@@ -466,7 +590,7 @@ const wear = o => {
   if ('glove' in o) { R.glove = o.glove ? 1 : 0; armR.g.querySelector(`[d="${FIST}"]`).setAttribute('fill', o.glove ? WHITE : PAPER); }
 };
 const dress = () => { const k = I.king, m = k && I.act === 'mj', e = k && !m; wear({ quiff: e, shades: e, fedora: m, curls: m, jacket: m, glove: m, hat: !k && tip, ant: !k && !tip }); see(pockets, 0); I.dressing = I.peek = 0; I.say = null; I.face = ''; I.hum = I.rest = 0; };       // whatever he was halfway through, he ends up properly dressed
-const reset_ = () => { dress(); Object.assign(R, { turn: 1, slide: 0, toes: 0, kick: 0, tilted: 0, heela: 0, heelb: 0 }); I.shout = null; I.brim = 0; R.sway = 0; R.point = 0; R.lean = 0; R.shift = 0; R.swing = 1; R.cross = 0; R.eb = null; R.ll = R.rl = 'mid'; attend(null); I.doze = 0; I.cross = 0; R.crouch = 0; for (const k in props) props[k].on = 0; };
+const reset_ = () => { dress(); Object.assign(R, { turn: 1, slide: 0, toes: 0, kick: 0, tilted: 0, skate: 0, heela: 0, heelb: 0 }); if (I.glide?.led) I.glide = null; I.shout = I.scene = null; I.blind = 0; I.brim = 0; R.sway = 0; R.point = 0; R.lean = 0; R.shift = 0; R.swing = 1; R.cross = 0; R.eb = null; R.ll = R.rl = 'mid'; attend(null); I.doze = 0; I.cross = 0; R.crouch = 0; for (const k in props) props[k].on = 0; };
 
 /* ---------- sitting around ---------- */
 const SITS = [
@@ -627,6 +751,244 @@ const HOBBIES = {
     const startled = I.woke; I.doze = 0; I.woke = 0; if (startled) { R.vq -= 4; R.vhy -= 130; R.van += side() * 800; Q.vy += 24; R.sp = 0; hands({ lx: -50, ly: -16, rx: 50, ry: -16 }, 700); R.lean = 0; attend(0, -3, null); yield* wait(.5); hands('rest'); yield* wait(.4); } else yield* BITS[2]();
   },
 };
+/* ---------- the bigger holiday acts ----------
+   All of them are drawn CALM times a second like everything else he does: never set I.fast here. Poses are held, then change in two or three drawings. */
+const rink = () => { const z = span(Q); return [Math.max(z[0] + 8, SEAT[0] - 230, bounds[0] + 66), Math.min(z[1] - 8, SEAT[0] + 230, bounds[1] - 66)]; };      // how far he can go either side of his seat
+const usual = () => Object.values(special)[0]();                   // where there's no room, he does the holiday's first act instead
+function* home_() { yield* walkTo(SEAT[0]); if (!called()) yield* lower(); }
+const act_ = (room, play) => function* () {                        // gets up, does it, goes home, and tidies up however it ends
+  const [lo, hi] = rink(); if (hi - lo < room) { yield* usual(); return; }
+  const more = hi + lo - 2 * SEAT[0], d = Math.abs(more) < 40 ? side() : Math.sign(more);
+  try { yield* rise(); yield* play(lo, hi, d); I.scene = null; yield* home_(); }
+  finally { const m = I.scene; if (m && !m.air) for (const up of [18, 52]) cloud(m.x + rand(-8, 8), surf(m.on, m.x) - up, 13, rand(-30, 30), -20); R.walking = R.lock = 0; reset_(); }
+};
+const near = (h, x, up, k = 420) => { const [a, b] = loc(x, surf(R.on, x) - up), sx = h === 'r' ? 21 : -20, c = Math.min(1, 58 / Math.max(1, Math.hypot(a - sx, b + 43))); handTo(h, sx + (a - sx) * c, -43 + (b + 43) * c, k); };      // a hand to a spot on the page, as far as his arm goes
+function* pocket(h, n, o = {}) { const d = flip_(h); R[h + 'l'] = 'back'; handTo(h, d * 13, -20, 420); attend(0, 2); yield* wait(.25); R[h + 'l'] = 'front'; if (n) show(n, { at: h, ...o }); handTo(h, d * 42, -42, 340); attend(d * 5, 1, [d * 5, 0]); yield* wait(.3); }
+const hips = (k = 300) => hands({ lx: -25, ly: -10, rx: 26, ry: -10, eb: 1, ll: 'front', rl: 'front' }, k), easy = (k = 300) => hands({ lx: -27, ly: -12, rx: 27, ry: -12 }, k), hooray = () => hands({ lx: -52, ly: -76, rx: 53, ry: -78, ll: 'front', rl: 'front', eb: .1 }, 440);
+const bump = (v = 9) => { I.due = 1; Q.vy += v; };
+function* twirl(n, sec) { try { yield* wait(sec, (t, u) => { R.turn = half(Math.cos(TAU * n * u)); }); } finally { R.turn = 1; } }
+function* yelp(text, sec = .8) { I.shout = { text, at: I.ph }; I.say = .9; I.due = 1; yield* wait(sec); I.shout = null; I.say = null; }
+
+/* skating: push off, then hold it. One loop is 30 drawings: a long glide with one leg out behind, feet together, a second push, and another with the front foot lifted. */
+const SKATE = [];
+for (const [n, free, plant, crouch, lean, front, back] of [
+  [9, [-45, 26, 1.5], [4, 0, 0], 0, 14, [58, -72], [-54, -60]], [2, [-27, 10, 1], [5, 0, 0], 4, 9, [52, -50], [-50, -44]], [2, [-8, 0, 0], [10, 0, 0], 1, 2, [46, -36], [-46, -36]],
+  [2, [-6, 0, 0], [13, 0, 0], 11, 6, [40, -20], [-44, -22]], [2, [10, 0, 0], [-24, 0, .5], 14, 9, [36, -16], [-52, -30]], [1, [16, 9, 0], [-12, 0, .2], 6, 3, [46, -30], [-50, -40]],
+  [9, [22, 18, -.5], [-5, 0, 0], 3, -4, [55, -44], [-52, -48]], [1, [12, 0, 0], [-10, 0, 0], 11, 5, [42, -20], [-46, -26]], [2, [11, 0, 0], [-32, 0, .7], 15, 12, [38, -14], [-54, -34]]]) for (let i = 0; i < n; i++) SKATE.push({ free, plant, crouch, lean, front, back });
+function strike(p, f, swap) { const [a, b] = swap ? [p.plant, p.free] : [p.free, p.plant], side_ = f > 0; R.feet = { a: [f * a[0], a[1], a[2]], b: [f * b[0], b[1], b[2]] }; R.crouch = p.crouch; R.lean = f * p.lean; const r = side_ ? p.front : p.back, l = side_ ? p.back : p.front; aim({ rx: f * r[0], ry: r[1], lx: f * l[0], ly: l[1] }, 420); attend(f * (p.lean < 0 ? 2 : -4), -1, [f * 5, 0]); }
+const together = () => { R.feet = { a: [-12, 0, 0], b: [12, 0, 0] }; };
+const chips = (x, d) => { const y = surf(R.on, x) - 4; for (let i = 0; i < 3; i++) stroke(x, y, d > 0 ? rand(190, 232) : rand(-52, -10), 5 + i * 5, rand(5, 9), 3.4, .34); cloud(x - d * 4, y - 3, rand(3, 5), -d * 70, -60); };
+function* glide(tx) {
+  const d = Math.sign(tx - R.x) || 1; let v = 40, frame = 27, tick = 0, swap = R.swap || 0; R.face = d; R.eb = null; R.ll = R.rl = 'mid'; R.walking = 1;
+  while ((tx - R.x) * d > 1) {
+    const left = Math.abs(tx - R.x);
+    if ((tick -= STEP) <= 0) { tick += 1 / CALM; const i = frame % 30; if (i === 0) { swap = 1 - swap; chips(R.x - d * 32, d); } if (i === 17) chips(R.x - d * 24, d); strike(left < 34 ? SKATE[11] : SKATE[i], d, swap); frame++; if (i >= 27 || i === 15 || i === 16) v += i >= 27 ? 62 : 46; v = Math.min(v, 218); }
+    v *= 1 - .42 * STEP; v = Math.min(v, Math.sqrt(900 * left) + 12); R.x += d * v * STEP; effort(STEP * .006); yield;
+  }
+  R.swap = swap; R.walking = 0; R.crouch = 0; R.lean = 0; together();
+}
+function* halt(d) {                                                // both skates sideways, and a shower of ice
+  R.feet = { a: [-9 + d * 8, 0, 0], b: [9 + d * 8, 0, 0] }; R.crouch = 14; R.lean = -d * 13; hands({ lx: -50, ly: -30, rx: 50, ry: -30 }, 500); attend(d * 5, 3, [d * 5, 3]); I.due = 1; const x = R.x + d * 22, y = surf(R.on, R.x + d * 16) - 6;
+  for (let i = 0; i < 4; i++) { cloud(x + d * i * 5, y - i * 3, rand(4, 8), d * rand(70, 170), rand(-130, -50)); stroke(x, y, d > 0 ? rand(-60, -8) : rand(188, 240), 6, rand(16, 28), 3.6, .35); } R.on.vr += d * 12;
+  yield* wait(.45); R.crouch = 0; R.lean = 0; together(); yield* wait(.2);
+}
+function* leap(tx) {                                               // once round in the air
+  const d = Math.sign(tx - R.x) || 1; R.face = d; R.lock = 1; R.crouch = 17; R.lean = -d * 5; aim({ lx: -44, ly: -6, rx: 44, ry: -6 }, 460); attend(d * 3, 4); yield* wait(.25); R.crouch = 0; push(60);
+  yield* arc(tx, surf(R.on, tx) - STAND - BLADE_H, 82, 0, (left, t) => { const u = t / (t + left); R.lean = 0; R.turn = half(Math.cos(TAU * u)); R.eb = 1; R.ll = R.rl = 'front'; aim({ lx: 9, ly: -33, rx: -8, ry: -38 }, 900); Object.assign(T, { ax: -5, ay: 40, bx: 6, by: 38 }); attend(0, -2, [0, 0]); });
+  R.turn = 1; R.eb = null; R.ll = R.rl = 'mid'; touch(R.on, R.vy); R.lock = 0; chips(tx - d * 14, d);
+}
+const WINTER = {
+  *skate() {
+    const [lo, hi] = rink(), roomy = hi - lo > 90;
+    try {
+      yield* fetch_('skates', { at: 'r', y: 4 }, { lx: -39, ly: 6, rx: 46, ry: -52, rl: 'front' }); attend(6, 1, [6, -1]); yield* wait(.8, t => { props.skates.r = Math.sin(t * 7) * 9 * (1 - t); });
+      R.swing = .1; R.lean = 11; hands({ lx: -15, ly: 9, rx: 17, ry: 9, eb: .6, ll: 'front', rl: 'front' }, 300); attend(0, 12, [0, 6]); yield* wait(.3); drop('skates'); R.skate = 1; I.due = 1; for (const a of [-160, -20]) stroke(R.x, R.y + 42, a, 34, 13, 4, .3);
+      for (let i = 0; i < 4; i++) { aim(i % 2 ? { lx: -24, ly: 1 } : { rx: 26, ry: 1 }, 700); yield* wait(.17); aim({ lx: -15, ly: 9, rx: 17, ry: 9 }, 700); yield* wait(.17); }                      // ties the laces, tight
+      R.lean = 0; const up = rise(); up.next(); R.skate = 1; together(); yield* up;                                                                                                          // getting up puts everything away, so the skates go straight back on
+      I.say = .6; yield* wait(1.2, (t, u) => { const k = 1 - u * .8, a = t * 13; R.lean = Math.sin(t * 8) * 14 * k; R.feet = { a: [-13 - Math.sin(t * 8) * 9 * k, 0, 0], b: [13 - Math.sin(t * 8 + .8) * 9 * k, 0, 0] }; hands({ lx: -48 + Math.cos(a) * 12 * k, ly: -46 + Math.sin(a) * 20 * k, rx: 48 + Math.cos(a) * 12 * k, ry: -46 - Math.sin(a) * 20 * k }, 700); attend(R.lean * -.5, 2, [0, 6]); }); I.say = null; R.lean = 0; together();          // whoa. Slippery
+      if (roomy) {
+        const d = hi - R.x > R.x - lo ? 1 : -1, end = s => s > 0 ? hi : lo;
+        yield* glide(end(d)); yield* halt(d); yield* glide(end(-d)); yield* halt(-d); I.face = 'glad'; yield* glide(end(d)); I.face = ''; yield* wait(.2); yield* leap(clamp(R.x - d * 110, lo, hi)); hands({ lx: -56, ly: -50, rx: 56, ry: -52 }, 340); yield* wait(.5); yield* glide((lo + hi) / 2 + d * 8);
+      }
+      hands({ lx: -52, ly: -44, rx: 52, ry: -44 }, 420); R.crouch = 12; yield* wait(.3); R.crouch = 0; hands({ lx: 11, ly: -34, rx: -9, ry: -40, eb: 1, ll: 'front', rl: 'front' }, 700); effort(.03); yield* twirl(3, 1.5); hands({ lx: -12, ly: -104, rx: 14, ry: -106, eb: .1 }, 500); yield* twirl(3, 1.25);
+      for (const a of [-150, -120, -60, -30]) stroke(R.x, R.y - 60, a, 62, 18, 4.4, .45); hooray(); I.face = 'glad'; attend(0, -5); yield* wait(1); hands({ lx: -44, ly: -20, rx: 6, ry: -26, rl: 'front', eb: 1 }, 300); attend(0, 13); R.lean = 6; R.crouch = 9; yield* wait(.8); R.crouch = R.lean = 0; I.face = ''; attend(null);
+      if (Math.abs(SEAT[0] - R.x) > 3) yield* glide(SEAT[0]); yield* lower();
+      R.swing = .1; R.lean = 11; hands({ lx: -15, ly: 9, rx: 17, ry: 9, eb: .6, ll: 'front', rl: 'front' }, 300); attend(0, 12, [0, 6]); yield* wait(.5); R.skate = 0; show('skates', { at: 'r', y: 4 }); I.due = 1; R.lean = 0; hands({ lx: -39, ly: 6, rx: 40, ry: -30, rl: 'front' }, 300); attend(5, 2, [5, 2]); yield* wait(.6); yield* stash('skates');
+    } finally { R.walking = R.lock = 0; reset_(); }
+  },
+  snowman: act_(150, function* (lo, hi, d) {
+    const h = d > 0 ? 'r' : 'l', o = d > 0 ? 'l' : 'r', X = (d > 0 ? hi : lo) - d * 14, from = d > 0 ? Math.max(lo, X - 220) : Math.min(hi, X + 220);
+    yield* walkTo(from); R.face = d; R.ll = R.rl = 'front'; easy(); attend(0, -7, [0, -6]);
+    const m = I.scene = { kind: 'snowman', on: Q, x: X, d, balls: SNOW.map(() => ({ x: X, h: 0, r: 0, a: 0, hit: -9 })), s0: from + d * 24, s1: X + d * 22, snow: 0, built: 0, eyes: 0, nose: 0, scarf: 0, twigs: 0, wave: 0, hat: 0, melt: 0, gone: 0 };
+    yield* wait(1.3, (t, u) => { m.snow = ease(u); if (t > .8) attend(d * 5, 5, [d * 5, 5]); });                                                                                       // it has settled on the ledge
+    const roll = function* (b, big, to_) {                         // scoops a handful, then leans on it and shoves. It takes up the snow as it goes, and gets heavy
+      b.x = R.x + d * 38; R.crouch = 17; R.lean = d * 10; attend(d * 7, 10, [d * 5, 6]); R[h + 'l'] = 'front'; R[o + 'l'] = 'back'; R.eb = .4;
+      yield* wait(1, (t, u) => { b.r = 3 + 6 * u; b.h = b.r - 1; b.a = Math.sin(t * 9) * .5; near(h, b.x + d * 4, 12 + Math.sin(t * 13) * 5, 600); near(o, b.x - d * 9, 9 - Math.sin(t * 13) * 5, 600); });
+      R.crouch = 7; const len = Math.abs(to_ - b.x); let v = 0, beat = 0, crumb = 0; R.walking = 1;
+      while ((to_ - b.x) * d > 1) {
+        const u = clamp(1 - Math.abs(to_ - b.x) / len, 0, 1), shove = Math.max(.12, Math.sin(beat * TAU)); beat += STEP * lerp(1.25, .85, u); v += (lerp(120, 78, u) * shove - v) * STEP * 9; v = Math.max(5, Math.min(v, Math.sqrt(500 * Math.abs(to_ - b.x)) + 6));
+        b.x += d * v * STEP; b.r = lerp(9, big, u ** .75); b.h = b.r * .93; b.a += d * v * STEP / b.r; if (b === m.balls[0]) m.s0 = d > 0 ? Math.max(m.s0, b.x) : Math.min(m.s0, b.x); else m.snow = Math.max(0, 1 - u * 1.4);
+        R.x += clamp(b.x - d * (b.r * .9 + 31) - R.x, -v * STEP * 1.05, v * STEP * 1.05); R.gait += v * STEP / 74; R.lean = d * (8 + 7 * shove); effort(STEP * .02); near(h, b.x - d * b.r * .6, b.h + b.r * .7, 600); near(o, b.x - d * b.r * .95, b.h + b.r * .1, 600); attend(d * 5, 6 + 3 * shove, [d * 5, 5]);
+        if ((crumb -= STEP) < 0) { crumb = .34; stroke(b.x + d * b.r, surf(Q, b.x + d * b.r) - 3, d > 0 ? -35 : 215, 3, 7, 3, .3); } yield;
+      }
+      R.walking = 0; R.lean = 0; R.crouch = 0; b.hit = I.ph; b.h = b.r * .93; bump();
+    };
+    const place = function* (i) {                                  // bends his knees, heaves it up, sets it down, and pats it firm
+      const b = m.balls[i], r = SNOW[i], hold_ = 30 + r * .4, x0 = b.x, h0 = b.h; R[h + 'l'] = 'front'; R[o + 'l'] = 'back'; R.crouch = 17; R.lean = d * 9; near(h, b.x + d * r * .5, r * .25, 420); near(o, b.x - d * r * .8, r * .4, 420); attend(d * 6, 10, [d * 5, 6]); yield* wait(.42);
+      const lift = () => { near(h, b.x + d * r * .55, b.h - r * .75, 800); near(o, b.x - d * r * .75, b.h - r * .55, 800); };
+      R.shut = 1; yield* wait(.65, (t, u) => { R.crouch = 17 * (1 - ease(u)); R.lean = d * lerp(9, -6, ease(u)) + Math.sin(t * 26) * .8; b.x = lerp(x0, R.x + d * hold_, ease(u)); b.h = lerp(h0, 52, ease(u)); if (u < .7) R.shut = 1; lift(); attend(d * 3, 3); });
+      const goal = X - d * (SNOW[0] + 33), x1 = R.x, far = Math.abs(goal - x1); if (far > 4) { R.walking = 1; yield* wait(far / 62, (t, u) => { R.x = lerp(x1, goal, u); R.gait += 62 * STEP / 74; b.x = R.x + d * hold_; b.h = 52 + Math.abs(Math.sin(R.gait * TAU)) * 3; R.lean = -d * 5; lift(); }); R.walking = 0; }
+      const x2 = b.x; yield* wait(.6, (t, u) => { const e = ease(u); b.x = lerp(x2, X, e); b.h = lerp(52, STACK[i] + 9 * (1 - e), Math.min(1, e * 1.5)); R.lean = d * 9 * e; lift(); }); Object.assign(b, { x: X, h: STACK[i], hit: I.ph }); m.balls[i - 1].hit = I.ph; bump(14); yield* wait(.25);
+      for (let n = 0; n < 3; n++) { near(h, X - d * (r + 4), STACK[i] + (n % 2 ? -8 : 7), 600); attend(d * 6, 3, [d * 5, 2]); yield* wait(.17); near(h, X - d * (r + 15), STACK[i] + 4, 600); yield* wait(.13); } R.lean = 0; easy(); yield* wait(.2);
+    };
+    yield* roll(m.balls[0], SNOW[0], X); yield* wait(.4);
+    yield* walkTo(d > 0 ? Math.max(lo, X - 150) : Math.min(hi, X + 150)); R.face = d; m.s0 = R.x + d * 30; m.s1 = X - d * 30; yield* roll(m.balls[1], SNOW[1], X - d * 54); yield* place(1);
+    const head_ = m.balls[2]; head_.x = R.x + d * 34; R.crouch = 14; R.lean = d * 8; attend(d * 5, 10, [d * 5, 6]); near(h, head_.x, 8); near(o, R.x + d * 18, 8); yield* wait(.35); R.crouch = 0; R.lean = 0; R.eb = .6;                                   // the head is small enough to pack by hand
+    yield* wait(1.25, (t, u) => { const w = Math.sin(t * 15); head_.r = lerp(5, SNOW[2], ease(u * 1.1)); head_.h = 50; head_.a = Math.floor(t * 3) * .9; near(h, head_.x + d * head_.r * .85, 50 + w * 4, 700); near(o, head_.x - d * head_.r * .85, 50 - w * 4, 700); attend(d * 5, 4, [d * 5, 4]); }); yield* place(2); m.built = 1; m.snow = 0;
+    R[h + 'l'] = 'front'; for (let i = 0; i < 2; i++) { near(h, X - d * (i ? 7 : -6), STACK[2] + 4, 460); attend(d * 6, 0, [d * 6, 0]); yield* wait(.34); m.eyes = i + 1; I.due = 1; near(h, X - d * 24, STACK[2] - 3, 460); yield* wait(.25); }                      // two pebbles
+    yield* pocket(h, 'carrot', { r: d > 0 ? 0 : 180 }); near(h, X - d * 10, STACK[2] - 3, 340); yield* wait(.42); drop('carrot'); m.nose = 1; m.balls[2].hit = I.ph; I.due = 1; yield* wait(.3);
+    yield* pocket(h); R[o + 'l'] = 'back'; near(h, X + d * 14, 80); near(o, X - d * 16, 76); R.lean = d * 6; yield* wait(.4); m.scarf = 1; I.due = 1; near(h, X - d * 14, 74, 460); yield* wait(.35); R.lean = 0; easy(); yield* wait(.4, (t, u) => { m.twigs = outBack(u); }); m.twigs = 1;
+    const mine = tip && !I.king;
+    if (mine) {                                                    // it needs a hat, and he has one
+      attend(-d * 4, 2, [d * 5, -4]); yield* wait(.6); R[h + 'l'] = 'front'; worn('cap', h, 300); yield* wait(.4); show('cap', { at: h }); hold('cap', h, 1); wear({ hat: 0, ant: 1 }); R.van += 900; I.due = 1; R.lean = d * 9; attend(d * 6, 0, [d * 6, -2]);
+      yield* wait(.65, (t, u) => { hold('cap', h, lerp(1, .62, u)); const [a, b] = loc(X + d * GRIP.cap * .62, surf(Q, X) - 107 - 16 * Math.sin(u * Math.PI)); handTo(h, a, b, 420); }); drop('cap'); m.hat = 1; m.balls[2].hit = I.ph; bump(); R.lean = 0;
+    }
+    yield* walkTo(d > 0 ? Math.max(lo, X - 104) : Math.min(hi, X + 104)); R.face = d;                                                 // steps back to look at it
+    hips(); I.face = 'glad'; attend(d * 7, 2); yield* wait(1.2, t => { R.lean = -d * 3 + Math.sin(t * 4) * 2; }); I.face = '';
+    R.lean = 0; attend(d * 5, 0, [d * 5, 0]); R[h + 'l'] = 'front'; R.eb = null; for (let i = 0; i < 6; i++) { handTo(h, d * (i % 2 ? 50 : 34), i % 2 ? -72 : -78, 460); yield* wait(.17); } handTo(h, d * 27, -12, 300); yield* wait(.6);                       // hello!
+    let seen = 0; yield* wait(1.5, (t, u) => { m.wave = Math.min(1, u * 6, (1 - u) * 6); if (t > .5 && !seen) { seen = 1; I.say = .7; I.due = 1; R.vhy -= 150; R.van += 900; hands({ lx: -48, ly: -60, rx: 48, ry: -62, ll: 'front', rl: 'front' }, 700); attend(-d * 5, -4, [d * 6, 0]); for (const a of [-125, -90, -55]) stroke(R.x, R.y - 118, a, 10, 16, 4.4, .35); } }); m.wave = 0; yield* wait(.6);        // ...hello?
+    I.say = null; I.face = 'glad'; yield* walkTo(X - d * 50); R.face = d; R[h + 'l'] = 'front'; R[o + 'l'] = 'back'; R.eb = .3; near(h, X + d * 10, 68, 300); near(o, X - d * 6, 50, 300); attend(d * 12, 5); R.lean = d * 9; yield* wait(1.2, t => { R.lean = d * 9 + Math.sin(t * 5) * 2; });               // a hug, which is a warm thing to do to a snowman
+    yield* wait(4.4, (t, u) => { m.melt = u; if (u > .16) { I.face = ''; I.say = u < .5 ? .4 : null; attend(d * 6, 3 + 9 * u, [d * 5, 6]); } if (u < .3) { near(h, X + d * 10, lerp(68, 48, u / .3), 300); near(o, X - d * 6, lerp(50, 34, u / .3), 300); } else { R.lean = d * 4; aim({ lx: -40, ly: -26, rx: 41, ry: -28 }, 260); } }); I.say = null; R.lean = 0; easy(); yield* wait(.7);
+    if (mine) { R.crouch = 18; R.lean = d * 12; R[h + 'l'] = 'front'; near(h, X + d * 6, 12); yield* wait(.45); m.hat = 0; show('cap', { at: h }); hold('cap', h, .62); I.due = 1; R.crouch = 0; R.lean = 0; worn('cap', h, 260); attend(0, 0, [0, -6]); yield* wait(.5, (t, u) => { hold('cap', h, lerp(.62, 1, u)); }); drop('cap'); wear({ hat: 1, ant: 0 }); R.vhy += 60; I.due = 1; yield* wait(.3); }
+    hands({ lx: -52, ly: -30, rx: 53, ry: -30, eb: 1 }, 420); attend(-d * 7, 4, null); yield* wait(1, (t, u) => { m.gone = ease(u); });                                                                       // oh well
+  }),
+};
+const BEACH = {
+  castle: act_(165, function* (lo, hi, d) {                        // three towers and a flag, and then the tide comes in
+    const h = d > 0 ? 'r' : 'l', o = d > 0 ? 'l' : 'r', X = (d > 0 ? hi : lo) - d * 56, spot = X - d * 60, b = props.bucket;
+    yield* walkTo(spot); R.face = d; easy(); const m = I.scene = { kind: 'castle', on: Q, x: X, d, heap: 0, up: [0, 0, 0], hit: [-9, -9, -9], flag: 0, wash: 0, wave: 0, back: 0, gone: 0 };
+    R.crouch = 15; R.lean = d * 9; attend(d * 6, 9, [d * 5, 6]); R[h + 'l'] = 'front'; R[o + 'l'] = 'back'; yield* wait(1.1, (t, u) => { m.heap = Math.max(.05, ease(u)); near(h, X - d * (34 - Math.sin(t * 9) * 8), 9 + Math.cos(t * 9) * 5, 500); near(o, X - d * (46 + Math.sin(t * 9) * 8), 9, 500); }); m.heap = 1; R.crouch = 0; R.lean = 0;         // heaps it up
+    b.full = 0; yield* pocket(h, 'bucket', { y: 4 }); yield* wait(.3);
+    for (const i of d > 0 ? [0, 1, 2] : [1, 0, 2]) {
+      const j = d > 0 ? i : i === 2 ? 2 : 1 - i, [s_, x, w, tall] = TOWERS[i], tx = X + s_ * x * d * (d > 0 ? 1 : 1); R.crouch = 16; R.lean = d * 6; attend(d * 4, 10, [d * 4, 6]); near(h, R.x + d * 34, 16); yield* wait(.34); for (let k = 0; k < 2; k++) { b.r = d * 48; near(h, R.x + d * 40, 11, 600); yield* wait(.17); b.r = d * 14; near(h, R.x + d * 32, 20, 600); yield* wait(.17); } b.full = 1; b.r = 0;     // fills it
+      R.crouch = 0; R.lean = 0; near(h, R.x + d * 40, 62); attend(d * 5, 3, [d * 5, 4]); yield* wait(.4); R.lean = d * 8; near(h, tx, tall + 34, 340); yield* wait(.4, (t, u) => { b.r = d * 180 * ease(u); }); b.r = 180; b.full = 0;                      // tips it out
+      yield* wait(.25, (t, u) => { near(h, tx, lerp(tall + 34, tall + 12, u), 700); }); m.up[i] = 1; m.hit[i] = I.ph; bump(12); for (let k = 0; k < 2; k++) { near(o, tx - d * 6, tall + 22, 700); yield* wait(.13); near(o, tx - d * 6, tall + 13, 700); I.due = 1; yield* wait(.13); } near(h, tx, tall + 44, 340); yield* wait(.3); b.r = 0; R.lean = 0; easy(); R[h + 'l'] = 'front'; handTo(h, d * 40, -30, 340); yield* wait(.25);
+    }
+    R[h + 'l'] = 'back'; handTo(h, d * 13, -20, 420); yield* wait(.25); drop('bucket'); R[h + 'l'] = 'front'; near(h, X, 86, 320); R.lean = d * 8; attend(d * 6, -1, [d * 6, -1]); yield* wait(.45); m.flag = 1; m.hit[2] = I.ph; I.due = 1; R.lean = 0;                 // and a flag
+    yield* walkTo(d > 0 ? Math.max(lo, X - 102) : Math.min(hi, X + 102)); R.face = d; hips(); I.face = 'glad'; attend(d * 7, 2); yield* wait(1.5, t => { R.lean = -d * 3 + Math.sin(t * 4) * 2; }); I.face = ''; R.lean = 0;
+    attend(d * 4, -2, [d * 6, -1]); yield* wait(.9, (t, u) => { m.wave = .34 * ease(u); }); I.say = .5; yield* wait(.4); hands({ lx: -46, ly: -50, rx: 47, ry: -52, ll: 'front', rl: 'front' }, 600); yield* wait(.65, (t, u) => { m.wave = lerp(.34, 1, ease(u)); m.wash = .55 * ease(u * 1.3 - .3); }); for (let i = 0; i < 4; i++) stroke(X - d * 52, surf(Q, X) - 26, d > 0 ? rand(190, 260) : rand(-80, -10), 5, rand(9, 16), 3.6, .35);
+    const x0 = R.x; R.crouch = 4; yield* wait(1.5, (t, u) => { m.back = ease(u * 1.4); m.wave = 1 - ease(u); m.wash = lerp(.55, 1, ease(u)); if (t < .3) R.x = clamp(x0 - d * 40 * t, lo - 6, hi + 6); }); R.crouch = 0; I.say = null; hands({ lx: -30, ly: -4, rx: 31, ry: -4 }, 200); attend(d * 6, 11, [d * 5, 6]); yield* wait(1.3);
+    hands({ lx: -52, ly: -30, rx: 53, ry: -30, eb: 1 }, 420); attend(-d * 7, 4, null); yield* wait(.8, (t, u) => { m.gone = ease(u); });
+  }),
+  maypole: act_(150, function* (lo, hi, d) {                       // round and round until the ribbon runs out
+    const X = clamp(SEAT[0], lo + 66, hi - 66); yield* walkTo(X - d * 50); R.face = d; easy();
+    const m = I.scene = { kind: 'maypole', on: Q, x: X, up: 0, wrap: 0, held: 0, bound: 0, front: 0, gone: 0 }; R.crouch = 15; attend(d * 6, 8, [d * 5, 5]); near(d > 0 ? 'r' : 'l', X, 8); yield* wait(.35); R.crouch = 0; hooray(); attend(d * 4, -6, [d * 3, -6]); yield* wait(.55, (t, u) => { m.up = outBack(u); }); m.up = 1; bump(26); yield* wait(.6);
+    hands({ lx: -34, ly: -16, rx: 24, ry: -100, rl: 'front' }, 340); yield* wait(.4); m.held = 1; I.due = 1; yield* wait(.3); I.face = 'glad'; I.hum = 1; let a = d > 0 ? Math.PI : 0; const laps = 4, sec = 9.2, a0 = a; R.walking = 1;
+    yield* wait(sec, (t, u) => {
+      const e = u < .08 ? u * u / .16 : u - .04, r = lerp(lerp(50, 62, ease(u * 5)), 13, ease((u - .45) / .5)), was = R.x; a = a0 + e / .96 * TAU * laps; R.x = X + Math.cos(a) * r; m.front = Math.sin(a) < 0 ? 1 : 0; const v = (R.x - was) / STEP; if (Math.abs(v) > 14) R.face = Math.sign(v); R.gait += STEP * 1.5; m.wrap = u;
+      R.crouch = 5 * Math.abs(Math.sin(R.gait * TAU)); R.lean = clamp(v * .05, -9, 9); aim({ lx: -44, ly: -34 + Math.sin(R.gait * TAU) * 14, rx: 24, ry: -100 }, 300); attend(R.face * 4, Math.sin(R.gait * TAU) * 3, [R.face * 4, -1]); if (u > .82) { m.bound = Math.ceil((u - .82) / .045); I.face = ''; I.hum = 0; }
+    }); R.walking = 0; m.front = 1; m.bound = 4; R.x = X; R.lean = 0; R.crouch = 0; I.hum = 0; I.face = ''; m.held = 0;                                                                            // ah
+    hands({ lx: -21, ly: -14, rx: 22, ry: -14, eb: .3, ll: 'mid', rl: 'mid' }, 420); attend(-6, 5, [-4, 5]); yield* wait(.7); attend(6, 5, [4, 5]); yield* wait(.6); I.say = .35; yield* wait(1.3, t => { R.lean = Math.sin(t * 13) * 5; attend(Math.sin(t * 13) * 6, 3, [0, 4]); }); I.say = null; R.lean = 0; yield* wait(.3);
+    R.face = -d; const to_ = d > 0 ? Math.max(lo, X - 84) : Math.min(hi, X + 84), x0 = R.x; try { yield* wait(1.7, (t, u) => { R.turn = half(Math.cos(TAU * 4 * u)); R.x = lerp(x0, to_, ease(u)); m.bound = Math.ceil(4 * (1 - u * 2.2)); m.wrap = 1 - u; }); } finally { R.turn = 1; }                                   // and unwinds
+    m.wrap = 0; m.bound = 0; I.face = 'dizzy'; hands({ lx: -48, ly: -34, rx: 48, ry: -36 }, 300); yield* wait(1.9, (t, u) => { const k = 1 - u * .6; R.lean = Math.sin(t * 5) * 10 * k; attend(Math.cos(t * 5) * 12 * k, 3 + Math.sin(t * 5) * 5 * k); if (u > .5) m.up = 1 - ease(u * 2 - 1); }); I.face = ''; R.lean = 0; I.scene = null; attend(Math.sin(9) * 4, 0, null); yield* wait(.4);
+  }),
+};
+const SPOOK = {
+  *ghost() {                                                       // boo! Then he finds a mirror
+    try {
+    const c = props.boo, low = { lx: -18, ly: -18, rx: 19, ry: -18, eb: 1, ll: 'front', rl: 'front' }; c.limp = 0; yield* fetch_('linen', { y: -22 }, low); attend(4, 5, [0, 5]); yield* wait(.7); attend(-8, 0, [-6, 0]); yield* wait(.45); attend(8, 0, [6, 0]); yield* wait(.45);
+    drop('linen'); show('boo', { y: -96, s: .7 }); I.due = 1; hands({ lx: -36, ly: -92, rx: 37, ry: -94, ll: 'front', rl: 'front' }, 420); attend(0, -3, [0, -4]); yield* wait(.45, (t, u) => { c.y = -96 * (1 - u * u); c.s = lerp(.7, 1, u); }); c.y = 0; c.s = 1; R.vq += 2; hands('rest'); yield* wait(.7);
+    for (let i = 0; i < 2; i++) { const s_ = i ? 1 : -1; hands({ lx: -54, ly: -74, rx: 55, ry: -76, ll: 'front', rl: 'front' }, 480); attend(s_ * 7, 0, [s_ * 6, 0]); R.vhy -= 60; yield* yelp('boo!', .35); yield* wait(.85, t => { R.lean = s_ * 5 + Math.sin(t * 8) * 4; aim({ ly: -74 + Math.sin(t * 9) * 8, ry: -76 - Math.sin(t * 9) * 8 }, 400); }); hands('rest'); R.lean = 0; yield* wait(.4); }
+    yield* wait(1, t => { R.lean = Math.sin(t * 9) * 3; attend(Math.sin(t * 9) * 4, 3 + Math.sin(t * 24) * 2); });                                                                   // very pleased with himself
+    R.lean = 0; aim({ rx: 24, ry: -14 }, 420); yield* wait(.25); show('mirror', { x: 34, y: -30, s: .4 }); aim({ rx: 48, ry: -44 }, 300); yield* wait(.35, (t, u) => { Object.assign(props.mirror, { x: lerp(34, 80, ease(u)), y: lerp(-30, -72, ease(u)), s: lerp(.4, 1.1, ease(u)) }); }); attend(0, 0, [-4, 0]); yield* wait(.6);
+    attend(7, 0, [6, 0]); yield* wait(.7); blink(); yield* wait(.4); R.lean = 5; attend(10, 1, [7, 1]); yield* wait(.7);                                                                                     // who's that?
+    R.lean = 0; R.lock = 1; const y0 = R.y; I.shout = { text: 'AAAH!', at: I.ph }; I.say = 1; I.due = 1; R.vhy -= 160; drop('mirror'); hands({ lx: -52, ly: -78, rx: 53, ry: -80, ll: 'front', rl: 'front' }, 700); for (const a of [-150, -115, -65, -30]) stroke(R.x, R.y - 80, a, 74, 20, 4.6, .45); c.limp = 1; R.mode = 'free'; Q.vy += 50;
+    yield* wait(.5, (t, u) => { R.y = y0 - 260 * t + 520 * t * t; Object.assign(T, { ax: -28, ay: 30, bx: 27, by: 30 }); attend(0, -4, [0, -3]); c.y = -150 * ease(u); c.x = -34 * u; c.r = -16 * u; }); R.mode = 'sit'; R.lock = 0; Q.vy += 70; R.vq += 4; I.shout = null; I.say = .5; hands('fold', 500);
+    yield* wait(1.3, (t, u) => { c.x = -34 - 96 * ease(u); c.y = -150 + 122 * u * u; c.r = -16 + Math.sin(t * 5) * 14; c.s = 1 - .45 * u; R.lean = Math.sin(t * 38) * 1.6; attend(-8, -3 + 6 * u, [-6, -4 + 7 * u]); }); cloud(R.x + c.x, R.y + c.y - 40, 15, -10, -20); cloud(R.x + c.x + 14, R.y + c.y - 26, 12, 20, -10); drop('boo');       // the sheet floats down beside him
+    yield* wait(1, t => { R.lean = Math.sin(t * 38) * 1.4; attend(t < .5 ? 9 : -9, 2, [t < .5 ? 6 : -6, 0]); }); I.say = null; R.lean = 0; attend(-7, 5, [-5, 5]); yield* wait(.7); yield* BITS.find(b => b.name === 'giggle')();
+    } finally { R.lock = 0; reset_(); }
+  },
+};
+const EASTERLY = {
+  hunt: act_(140, function* (lo, hi) {                             // they duck whenever he looks
+    const m = I.scene = { kind: 'eggs', on: Q, x: SEAT[0], lo, hi, eggs: [lo + 48, hi - 6, (lo + hi) / 2 + 12].map(x => ({ x, up: 0 })), gone: 0 }, b = props.basket, f = props.found; b.n = 0; yield* pocket('l', 'basket', { y: 16 }); const carry_ = { lx: -42, ly: -20 };
+    for (let i = 0; i < 3; i++) {
+      const e = m.eggs[i], s_ = Math.sign(e.x - R.x) || 1; aim({ ...carry_, rx: 27, ry: -12 }, 300); R.rl = 'mid'; hands({ ...carry_, rx: 20, ry: -84, rl: 'front', eb: 1 }, 300); attend(-s_ * 7, 2, [-s_ * 6, 0]); yield* wait(.5); yield* wait(1.1, (t, u) => { e.up = .86 * Math.min(1, u * 5); }); attend(s_ * 7, 2, [s_ * 6, 2]); yield* wait(.13); e.up = .3; yield* wait(.09); e.up = 0; I.due = 1; R.vhy -= 50; yield* wait(.6);       // was that...?
+      const spot = clamp(e.x - 40, lo - 4, hi); if (Math.abs(spot - R.x) > 4) { yield* walkTo(spot); } R.face = 1; hands({ ...carry_, rx: 44, ry: -20 }, 300); attend(5, 8, [5, 6]); yield* wait(.4); R.crouch = 17; R.lean = 11; R.rl = 'back'; near('r', e.x, 4, 420); yield* wait(.45);
+      yield* wait(.8, t => { near('r', e.x + Math.sin(t * 15) * 7, 2, 700); attend(6 + Math.sin(t * 15) * 3, 9, [5, 5]); }); if (i === 2) { I.say = .4; yield* wait(.6, t => { R.lean = 11 + Math.sin(t * 30) * 2; e.up = .2 + Math.sin(t * 30) * .06; }); I.say = null; }                   // feels about behind the ledge
+      yield* wait(.35, (t, u) => { e.up = Math.max(e.up, ease(u)); near('r', e.x + 10, 4 + 16 * u, 700); R.crouch = 17 * (1 - u); R.lean = 11 * (1 - u); }); e.up = 0; R.rl = 'front'; f.which = i; show('found', { at: 'r', y: -14 }); aim({ rx: 46, ry: -62 }, 340); attend(6, -2, [5, -4]); I.face = 'glad'; bump(); yield* wait(.8); I.face = '';
+      if (i < 2) { aim({ rx: -16, ry: -40 }, 340); attend(-6, 5, [-5, 5]); yield* wait(.4); drop('found'); b.n = i + 1; I.due = 1; aim({ rx: 27, ry: -12 }, 340); yield* wait(.35); }
+    }
+    attend(6, 0, [6, -3]); yield* wait(1, t => { f.r = Math.sin(t * 26) * 9; if (t % .34 < STEP) { const [x, y] = world('r'); stroke(x, y - 14, rand(-150, -30), 20, 9, 3.4, .28); } }); { const [x, y] = world('r'); for (const a of [-160, -110, -60, -10, 60]) stroke(x, y - 14, a, 12, 16, 4, .35); } f.r = 0; drop('found'); show('chick', { at: 'r', y: -18, s: .4 }); I.say = .6; I.due = 1; R.vhy -= 90; yield* wait(.35, (t, u) => { props.chick.s = lerp(.4, 1, outBack(u)); }); yield* wait(.6); I.say = null;      // the last one hatches
+    const c = props.chick, [cx, cy] = [P.rx, P.ry - 18]; c.at = ''; aim({ rx: 30, ry: -16 }, 260); yield* wait(.5, (t, u) => { c.x = lerp(cx, 0, u); c.y = lerp(cy, -138, u) - 34 * Math.sin(u * Math.PI); }); R.vhy += 90; I.due = 1; attend(0, 2, [0, -6]); I.face = 'glad'; yield* wait(1.7, t => { c.y = -138 + R.hy - Math.abs(Math.sin(t * 6)) * 5; if (t % .5 < STEP) stroke(R.x + 24, R.y - 146, rand(-40, 0), 4, 9, 3, .25); }); c.y = -138;
+    yield* wait(.5, (t, u) => { c.x = -60 * u; c.y = -138 + 230 * u * u * .45 - 50 * Math.sin(u * Math.PI); }); cloud(R.x + c.x, R.y + c.y, 9, -20, -20); drop('chick'); I.face = ''; attend(-6, 5, [-6, 4]); yield* wait(.5); R.ll = 'back'; aim({ lx: -13, ly: -20 }, 420); yield* wait(.25); drop('basket'); easy();
+  }),
+};
+const LIGHTS = {
+  rangoli: act_(150, function* (lo, hi, d) {
+    const X = clamp(SEAT[0], lo + 70, hi - 70), h = d > 0 ? 'r' : 'l', o = d > 0 ? 'l' : 'r', a = Math.max(lo, X - 62), b = Math.min(hi, X + 62), put_ = 14;
+    yield* walkTo(d > 0 ? a : b); R.face = d; const m = I.scene = { kind: 'rangoli', on: Q, x: X, front: 1, n: 0, lit: 0, pour: 0, hand: h, gone: 0 }; yield* pocket(o, 'pot', { y: 2 }); yield* wait(.3);
+    for (let i = 0; i < 4; i++) {                                  // a pinch from the pot, then a slow walk along it, letting it fall
+      const to_ = (i % 2 ? -d : d) > 0 ? b : a, x0 = R.x, way = Math.sign(to_ - x0) || 1; R[o + 'l'] = R[h + 'l'] = 'front'; handTo(o, -d * 34, -26, 340); handTo(h, -d * 22, -38, 420); attend(-d * 5, 6, [-d * 5, 5]); yield* wait(.45); R.face = way; m.pour = 1; R.walking = 1; attend(way * 4, 11, [way * 4, 6]);
+      yield* wait(1.9, (t, u) => { R.x = lerp(x0, to_, u); R.gait += STEP * .75; R.lean = d * 7; R.crouch = 9; handTo(h, d * (38 + Math.sin(t * 8) * 9), -8, 340); m.n = (i + u) / 4; }); m.pour = 0; R.walking = 0; R.lean = 0; R.crouch = 0; yield* wait(.2);
+    }
+    m.n = 1; R[o + 'l'] = 'back'; handTo(o, -d * 13, -20, 420); yield* wait(.25); drop('pot'); easy(); yield* wait(.2);
+    for (const s_ of [0, 1]) { yield* walkTo(s_ ? b : a); const g_ = s_ ? 'r' : 'l'; R.face = s_ ? 1 : -1; R[g_ + 'l'] = 'front'; R.crouch = 15; near(g_, X + (s_ ? 92 : -92), 14, 400); attend(R.face * 6, 9, [R.face * 5, 6]); yield* wait(.5); m.lit = s_ + 1; if (!s_) m.lit = 1; I.due = 1; yield* wait(.3); R.crouch = 0; easy(); yield* wait(.2); }                  // a lamp at each end
+    yield* walkTo(X); attend(0, 6, [0, 5]); yield* wait(.5); hands({ lx: -6, ly: -34, rx: 7, ry: -34, eb: 1, ll: 'front', rl: 'front' }, 320); I.face = 'glad'; yield* wait(.6); attend(0, 13); R.lean = 0; R.crouch = 6; yield* wait(1.1); R.crouch = 0; attend(0, 0); yield* wait(1.3, t => { R.lean = Math.sin(t * 4) * 3; }); I.face = ''; R.lean = 0; easy();
+    yield* wait(1.2, (t, u) => { m.n = 1 - u; if (u > .6) m.lit = u > .8 ? 0 : 1; });                                                                              // and the wind takes it
+  }),
+};
+const POST = {
+  *lovenote() {                                                    // sends one off, and gets an answer
+    const pose = { lx: -17, ly: -20, rx: 18, ry: -22, eb: .8, ll: 'front', rl: 'front' }, l = props.letter; l.big = l.pair = 0; yield* fetch_('letter', { y: -28 }, pose); attend(4, 5, [0, 5]); yield* wait(.3); show('pencil', { at: 'r', x: 2, y: -2 });
+    yield* wait(1.5, (t, u) => { const a = u * TAU; aim({ rx: 4 + Math.sin(a) * 11, ry: -26 - Math.cos(a) * 9 }, 600); l.big = u; I.say = .1; }); I.say = null; l.big = 1; drop('pencil'); hands(pose); yield* wait(.4); I.face = 'glad'; attend(6, 3); yield* wait(.7); I.face = '';                                                            // draws a heart
+    hands({ lx: -16, ly: -40, rx: 17, ry: -42, eb: .9, ll: 'front', rl: 'front' }, 340); yield* wait(.4, (t, u) => { l.y = -28 - 20 * ease(u); }); R.shut = 1; attend(2, 9, [0, 4]); I.say = .16; I.scene = { kind: 'hearts', air: 1, list: [{ x: R.x + 30, y: R.y - 66, t: I.ph }] }; yield* wait(.5, () => { R.shut = 1; }); I.say = null; hands(pose); yield* wait(.35, (t, u) => { l.y = -48 + 20 * ease(u); });            // a kiss for luck
+    for (let i = 0; i < 4; i++) { attend(4, 5, [i % 2 ? 4 : -4, 5]); aim(i % 2 ? { lx: -4, ly: -30 } : { rx: 4, ry: -14 }, 420); yield* wait(.26); l.s = 1 - i * .16; l.r = i % 2 ? -14 : 10; aim({ lx: -14, ly: -20, rx: 15, ry: -20 }, 420); yield* wait(.2); }
+    drop('letter'); show('valentine', { at: 'r', x: 4, y: -8 }); hands({ lx: -39, ly: 4, rx: 30, ry: -62, rl: 'front' }, 300); attend(5, 0, [6, -2]); yield* wait(.45); R.lean = -8; aim({ rx: 12, ry: -70 }, 260); yield* wait(.3); R.lean = 8; aim({ rx: 62, ry: -62 }, 1100); yield* wait(.1); drop('valentine');
+    const far = Math.min(bounds[1] + 70, R.x + 900), g = I.glide = { love: 1, led: 1, x: R.x + 66, y: R.y - 66, vx: 300, vy: -60, t: 0 }, fly = (x0, y0, x1, y1, up, sec) => wait(sec, (t, u) => { const x = lerp(x0, x1, u), y = lerp(y0, y1, u) - up * Math.sin(u * Math.PI) + Math.sin(t * 5) * 9; g.vx = (x - g.x) / STEP; g.vy = (y - g.y) / STEP; g.x = x; g.y = y; attend(clamp((x - R.x) * .02, -8, 8), -2, [clamp((x - R.x) * .06, -7, 7), clamp((y - R.y + 70) * .05, -6, 6)]); if (t > .4) { R.lean = 2; aim(POSE.rest, 200); } });
+    yield* fly(g.x, g.y, far, R.y - 90, 46, clamp((far - g.x) / 260, 1.2, 2.4)); I.glide = null; yield* wait(.6); hands('chin'); R.lean = 3; attend(6, 3, [6, -2]); yield* wait(1.7); hands('lap'); attend(6, 6, [2, 6]); R.vq += .05; yield* wait(.9);                             // waits
+    const from = Math.max(bounds[0] - 70, R.x - 900); Object.assign(g, { x: from, y: R.y - 120 }); I.glide = g; { const x0 = g.x, y0 = g.y, x1 = R.x - 44, y1 = R.y - 84, sec = clamp((x1 - x0) / 260, 1.1, 2.4); yield* wait(sec, (t, u) => { const x = lerp(x0, x1, u), y = lerp(y0, y1, u) - 30 * Math.sin(u * Math.PI) + Math.sin(t * 5) * 7 * (1 - u); g.vx = (x - g.x) / STEP; g.vy = (y - g.y) / STEP; g.x = x; g.y = y; }); }
+    I.glide = null; R.lean = 9; R.vhy += 140; R.vhr += 200; R.van += 1200; I.say = .5; I.due = 1; for (const a of [150, 190, 230]) stroke(R.x - 46, R.y - 84, a, 5, 14, 4, .35); show('valentine', { x: -30, y: -96 }); yield* wait(.4, (t, u) => { Object.assign(props.valentine, { x: lerp(-30, 2, u), y: lerp(-96, -16, u * u) - 26 * Math.sin(u * Math.PI), r: 200 * u }); }); R.lean = 0; I.say = null; drop('valentine'); l.pair = 1; l.big = 1; Object.assign(l, { r: 0, s: .5 }); show('letter', { y: -28, s: .5 }); hands(pose, 420); attend(4, 5, [0, 5]);     // bonk. It's for him!
+    yield* wait(.35, (t, u) => { l.s = lerp(.5, 1.1, outBack(u)); }); yield* wait(1.1); I.face = 'glad'; const list = []; for (let i = 0; i < 9; i++) list.push({ x: R.x + rand(-58, 58), y: R.y - rand(60, 104), t: I.ph + i * .22 }); I.scene = { kind: 'hearts', air: 1, list }; hands({ lx: -9, ly: -36, rx: 10, ry: -34, eb: 1, ll: 'front', rl: 'front' }, 300); l.y = -34; yield* wait(3.3, t => { R.lean = Math.sin(t * 3.4) * 5; attend(Math.sin(t * 3.4) * 7, 3); R.swing = 1.8; }); I.face = ''; I.scene = null; R.lean = 0; yield* stash('letter');
+  },
+};
+const FIREWORKS = {
+  *rocket() {                                                      // hold on tight
+    const c = props.rocket, d = SEAT[0] - bounds[0] > bounds[1] - SEAT[0] ? -1 : 1, h = d > 0 ? 'l' : 'r', o = d > 0 ? 'r' : 'l'; c.way = d; c.burn = 0;
+    try {
+      yield* fetch_('rocket', { y: -20 }, { lx: -26, ly: -14, rx: 27, ry: -14, eb: .8, ll: 'front', rl: 'front' }); attend(4, 4, [0, 5]); yield* wait(.9); I.face = 'glad'; yield* wait(.5); I.face = ''; yield* wait(.35, (t, u) => { c.y = lerp(-20, 9, ease(u)); }); R.vq += 2; yield* wait(.25);
+      show('match', { at: h, y: -8 }); R[h + 'l'] = 'front'; handTo(h, -d * 46, -34, 340); attend(-d * 7, 4, [-d * 6, 4]); yield* wait(.5); handTo(h, -d * 54, -6, 300); yield* wait(.45); c.burn = .25; I.due = 1; yield* wait(.25); drop('match'); handTo(h, -d * 40, -30, 300);
+      yield* wait(1.1, t => { if (t % .17 < STEP) stroke(R.x - d * 52, R.y + 10, rand(0, 360), 4, rand(6, 12), 3, .2); }); hands({ lx: d > 0 ? 6 : -46, ly: d > 0 ? -4 : -2, rx: d > 0 ? 46 : -6, ry: d > 0 ? -2 : -4, eb: 1, ll: 'front', rl: 'front' }, 420); attend(d * 5, 4, [d * 5, 4]); R.lean = -d * 3; yield* wait(.5, t => { R.lean = Math.sin(t * 30) * 1.5; c.burn = .5; });
+      R.lock = 1; R.mode = 'free'; c.burn = 1; I.say = .7; Q.vy += 70; const x0 = R.x, y0 = R.y, head_ = y0 - 130 - view[0], under = view[1] - y0 - 90, up = head_ > 190 || head_ > under ? 1 : -1, H = clamp((up > 0 ? head_ : under) / 2, 40, 130), W = clamp((d > 0 ? bounds[1] - x0 : x0 - bounds[0]) - 70, 40, 210), wide = Math.min(W, clamp((d > 0 ? x0 - bounds[0] : bounds[1] - x0) - 70, 40, 210)); let puff_ = 0;
+      const smoke_ = () => { if ((puff_ -= STEP) < 0) { puff_ = .085; const a = R.rot / 57.3; cloud(R.x - d * Math.cos(a) * 62, R.y - d * Math.sin(a) * 62 + 8, rand(6, 10), rand(-20, 20), rand(-10, 26)); } }, tuck = () => { Object.assign(T, { ax: -17, ay: 34, bx: 16, by: 34 }); R.fk = 260; };
+      yield* wait(5.2, (t, u) => {                                 // twice round, and the way he points follows the way he goes
+        const e = u < .15 ? u * u / .3 : u - .075, a = e / .925 * TAU * 2; R.x = x0 + d * wide * Math.sin(a); R.y = y0 - up * H * (1 - Math.cos(a)) - 8 * Math.min(1, t * 3); const f = Math.atan2(H * Math.sin(a), wide * Math.cos(a)), turn = a + Math.atan2(Math.sin(f - a), Math.cos(f - a)); R.lean = -d * up * turn * 57.3; tuck(); smoke_(); attend(-d * 6, -2, [d * 5, 0]); I.say = .45 + .3 * Math.sin(t * 7); if (t > 1.6) { I.face = 'glad'; }
+      });
+      R.lean -= -d * up * 720; R.rot -= -d * up * 720; const y1 = R.y, top = Math.max(view[0] + 130, y1 - 90); I.face = ''; I.say = .5; yield* wait(.5, (t, u) => { R.y = lerp(y1, top, ease(u)); R.lean = -d * 8 * u; c.burn = u % .34 < .17 ? .3 : .9; tuck(); });                                             // it sputters...
+      I.scene = { kind: 'burst', air: 1, x: R.x, y: R.y - 20, t: I.ph }; drop('rocket'); I.shout = { text: 'BANG!', at: I.ph }; I.due = 1; for (let i = 0; i < 6; i++) cloud(R.x + rand(-34, 34), R.y + rand(-30, 26), rand(12, 19), rand(-60, 60), rand(-60, 30)); I.face = 'dizzy'; hands({ lx: -54, ly: -74, rx: 55, ry: -76, ll: 'front', rl: 'front' }, 700); R.lean = 0;
+      yield* arc(SEAT[0], surf(Q, SEAT[0]) - STAND, 26); I.shout = null; touch(Q, R.vy); R.lock = 0; hands({ lx: -48, ly: -30, rx: 48, ry: -32 }, 300); yield* wait(1.5, (t, u) => { R.lean = Math.sin(t * 5) * 9 * (1 - u * .5); attend(Math.cos(t * 5) * 11, 3); }); I.face = ''; R.lean = 0; I.say = .5; attend(3, 8, [0, 5]); R.vhy += 120; cloud(R.x + 10, R.y - 56, 8, 70, -10); yield* wait(.5); I.say = null; I.face = 'glad'; hooray(); attend(0, -4); yield* wait(1.1); I.face = ''; easy(); I.scene = null; yield* home_();        // again!
+    } finally { R.walking = R.lock = 0; if (R.mode === 'free') R.lean = 0; reset_(); }
+  },
+};
+const PARTY = {
+  pinata: act_(150, function* (lo, hi, d) {
+    const h = d > 0 ? 'r' : 'l', X = (d > 0 ? hi : lo) - d * 26, spot = d > 0 ? Math.max(lo, X - 92) : Math.min(hi, X + 92), b = props.bat; yield* walkTo(spot); R.face = d; easy();
+    const m = I.scene = { kind: 'pinata', on: Q, x: X, top: clamp(surf(Q, X) - view[0] + 10, 170, 330), drop: 0, swing: 0, shake: 0, sweets: null, gone: 0 }; let w = 0; const sway = () => { w += (-15 * Math.sin(m.swing) - .5 * w) * STEP; m.swing += w * STEP; }, hang = (sec, fn) => wait(sec, (t, u) => { sway(); if (fn) fn(t, u); });
+    attend(d * 5, -6, [d * 4, -6]); yield* wait(.7, (t, u) => { m.drop = outBack(u); }); m.drop = 1; w = d * .5; I.face = 'glad'; hooray(); yield* hang(1); I.face = ''; hands({ lx: -36, ly: -72, rx: 37, ry: -74, ll: 'front', rl: 'front', eb: .6 }, 340); attend(0, 2, [0, 0]); yield* hang(.45); I.blind = 1; I.due = 1; yield* hang(.4); easy();
+    R[h + 'l'] = 'back'; handTo(h, d * 13, -20, 420); yield* hang(.25); R[h + 'l'] = 'front'; show('bat', { at: h, r: d * 20 }); handTo(h, d * 40, -30, 340); yield* hang(.4); try { yield* hang(1.5, (t, u) => { R.turn = half(Math.cos(TAU * 3 * u)); }); } finally { R.turn = 1; }                    // three times round
+    const swat = function* (s_, low, lunge = 0) {                  // winds up, and swings with everything he has
+      const g_ = s_ > 0 ? 'r' : 'l'; if (b.at !== g_) { b.at = g_; easy(); R[g_ + 'l'] = 'front'; } R.lean = -s_ * 9; handTo(g_, -s_ * 6, -66, 340); b.r = -s_ * 60; attend(s_ * 3, -2); yield* hang(.45); R.lean = s_ * 13; const x0 = R.x;
+      yield* hang(.25, (t, u) => { b.r = s_ * lerp(-60, low ? 112 : 96, u); handTo(g_, s_ * lerp(0, 56, u), lerp(-66, low ? -16 : -34, u), 1500); if (lunge) R.x = clamp(x0 + s_ * lunge * u, lo, hi); }); for (const a of [-50, -20, 12]) stroke(R.x + s_ * 74, R.y - 42, s_ > 0 ? a : 180 - a, 16, 20, 4, .3); yield* hang(.4); R.lean = 0; b.r = s_ * 20; handTo(g_, s_ * 40, -30, 300); yield* hang(.35);
+    };
+    yield* swat(-d, 0); attend(-d * 6, 2); yield* hang(.4); yield* swat(d, 1); w += d * 1.1; yield* hang(.5);                                                                                                         // wrong way; too low
+    R.lean = -d * 8; handTo(h, -d * 6, -70, 340); b.r = -d * 70; yield* hang(.5); try { yield* hang(1.2, (t, u) => { R.turn = half(Math.cos(TAU * 2 * u)); b.r = d * 92; handTo(h, d * 52, -36, 900); R.lean = Math.sin(t * 9) * 7; }); } finally { R.turn = 1; } drop('bat'); easy(); I.due = 1;                                                // round he goes, and the bat goes with him
+    hands({ lx: -48, ly: -34, rx: 48, ry: -36 }, 300); yield* hang(1.2, (t, u) => { R.lean = Math.sin(t * 6) * 11 * (1 - u * .6); attend(Math.cos(t * 6) * 11, 3); }); R.lean = 0; hands({ lx: -34, ly: -70, rx: 35, ry: -72, ll: 'front', rl: 'front', eb: .6 }, 340); yield* hang(.4); I.blind = .5; I.due = 1; blink(); easy(); attend(d * 6, -3, [d * 6, -4]); yield* hang(.9);
+    hands({ lx: -30, ly: -4, rx: 31, ry: -4 }, 240); attend(d * 3, 9, [0, 6]); I.say = .3; yield* hang(.5); I.say = null; cloud(R.x + d * 14, R.y - 50, 6, d * 60, 10); yield* hang(.9);                                                                               // not a scratch on it
+    attend(d * 5, -4, [d * 5, -5]); yield* hang(.5, () => { m.shake = Math.sin(I.ph * 40) * 5; }); I.say = .5; const y = -118, L_ = m.top - 118, sx = Math.sin(m.swing) * L_; m.sweets = Array.from({ length: 18 }, (_, i) => ({ x: sx + rand(-14, 14), y: y + rand(-14, 14), vx: rand(-150, 90) * d, vy: rand(-260, -40), r: rand(0, 90), w: rand(-400, 400) })); I.due = 1; for (let a = 0; a < 360; a += 45) stroke(X + sx, surf(Q, X) - 118, a, 26, 20, 4.6, .4);       // and it gives up by itself
+    const e0 = surf(Q, X), low = [lo - X - 14, hi - X + 14]; R.vhy += 60; hooray(); yield* wait(1.5, t => { for (const q of m.sweets) if (!q.down) { q.vy += 900 * STEP; q.x = clamp(q.x + q.vx * STEP, low[0], low[1]); q.y += q.vy * STEP; q.r += q.w * STEP; const f = surf(Q, X + q.x) - e0 - 4; if (q.y > f) { q.y = f; if (q.vy < 160) q.down = 1; q.vy *= -.32; q.vx *= .5; q.w *= .4; } } if (t > .3) { I.say = null; I.face = 'glad'; I.blind = 0; } });
+    yield* wait(1.4, t => { R.lean = Math.sin(t * 7) * 5; R.crouch = 4 + Math.sin(t * 14) * 4; }); R.lean = 0; R.crouch = 15; R.lean = d * 9; near(h, R.x + d * 34, 6); attend(d * 5, 10, [d * 5, 6]); yield* wait(.45); R.crouch = 0; R.lean = 0; handTo(h, d * 10, -50, 340); yield* wait(.35); I.face = ''; for (let i = 0; i < 6; i++) { I.say = i % 2 ? .1 : .4; yield* wait(.17); } I.say = null; I.face = 'glad'; easy(); yield* wait(.5, (t, u) => { m.gone = ease(u); }); I.face = '';                     // worth it
+  }),
+};
 const SEASONAL = {
   christmas: { *gift() {
     const pose = { lx: -26, ly: -14, rx: 27, ry: -14, eb: .8, ll: 'front', rl: 'front' }, g = props.gift; g.up = 0; yield* fetch_('gift', { y: -22 }, pose); attend(4, 4, [0, 5]); yield* wait(.8);
@@ -634,21 +996,21 @@ const SEASONAL = {
     g.x = 0; g.y = -22; g.r = 0; R.lean = 0; hands(pose, 420); attend(3, 5, [0, 5]); yield* wait(.4); g.y = -6; hands({ ...pose, ly: 0, ry: 0 }, 420); yield* wait(.35); aim({ rx: 12, ry: -30 }, 420); yield* wait(.25);
     show('toy', { y: -16, s: .2 }); g.on = 1; yield* wait(.5, (t, u) => { g.up = outBack(u); props.toy.s = Math.max(.2, outBack(u)); props.toy.y = -14 - 6 * outBack(u); }); R.vq -= 4; R.vhy -= 90; hands({ lx: -46, ly: -52, rx: 48, ry: -54, ll: 'front', rl: 'front' }, 600); attend(0, -5, [0, 4]);
     for (const a of [-150, -120, -60, -30]) stroke(R.x, R.y - 36, a, 34, 18, 4.4, .45); yield* wait(1.6, t => { props.toy.r = Math.sin(t * 13) * 14 * Math.exp(-t * 1.4); }); props.toy.on = 0; g.up = 0; g.y = -22; hands(pose); yield* wait(.4); yield* stash('gift');
-  } },
+  }, ...WINTER },
   easter: { *egg() {
     const pose = { lx: -16, ly: -16, rx: 28, ry: -22, eb: .9, ll: 'front', rl: 'front' }; props.egg.done = 0; yield* fetch_('egg', { x: -4, y: -26 }, pose); show('brush', { at: 'r', x: -2, y: 0 });
     for (let i = 0; i < 3; i++) { attend(-3, 5, [-3, 5]); for (let k = 0; k < 6; k++) { aim({ rx: k % 2 ? 30 : 16, ry: -26 + i * 9 }, 600); if (k === 2) props.egg.done = i + 1; yield* wait(.2); } hands(pose); attend(7, 0, [-3, 4]); yield* wait(.6); }
     drop('brush'); R.lean = -4; hands({ lx: 40, ly: -72, rx: 62, ry: -74, eb: .4, ll: 'front', rl: 'front' }, 300); attend(6, 0, [6, -2]); yield* wait(1.6, (t, u) => { props.egg.x = P.lx + 11; props.egg.y = P.ly - 22; }); R.lean = 0; props.egg.x = -4; props.egg.y = -26; hands(pose); yield* wait(.3); yield* stash('egg');
-  } },
-  valentine: { *heart() { const pose = { lx: -14, ly: -18, rx: 15, ry: -18, eb: 1, ll: 'front', rl: 'front' }; yield* fetch_('heart', { y: -26 }, pose); attend(6, 3, [0, 4]); yield* wait(2.6, t => { props.heart.s = 1 + .16 * Math.max(0, Math.sin(t * 8)); }); hands({ lx: -39, ly: 4, rx: 50, ry: -50, rl: 'front' }); yield* wait(1.4, () => { props.heart.x = P.rx - 2; props.heart.y = P.ry - 14; }); props.heart.x = 0; props.heart.y = -26; hands(pose); yield* wait(.3); yield* stash('heart'); } },
-  halloween: { *pumpkin() { const pose = { lx: -27, ly: -14, rx: 28, ry: -14, eb: .8, ll: 'front', rl: 'front' }; yield* fetch_('pumpkin', { y: -18 }, pose); attend(4, 4, [0, 5]); yield* wait(1.2); hands({ lx: -30, ly: -74, rx: 32, ry: -76, eb: .5, ll: 'front', rl: 'front' }, 300); yield* wait(1.8, t => { props.pumpkin.y = (P.ly + P.ry) / 2 - 2; props.pumpkin.r = Math.sin(t * 9) * 8; R.lean = Math.sin(t * 9) * 4; }); props.pumpkin.y = -18; props.pumpkin.r = 0; R.lean = 0; hands(pose, 420); R.vhy -= 60; yield* wait(1); yield* stash('pumpkin'); } },
-  newyear: { *sparkler() { yield* fetch_('sparkler', { at: 'r', y: -4 }, { lx: -39, ly: 5, rx: 48, ry: -56, rl: 'front' }); let k = 0; yield* wait(5, t => { aim({ rx: 62 + 14 * Math.cos(t * 5), ry: -64 + 16 * Math.sin(t * 5) }, 300); attend(5, 0, [6, -4]); if ((k -= STEP) < 0) { k = .05; { const [x, y] = world('r'); stroke(x, y - 34, rand(0, 360), 3, rand(8, 16), 3, .22); } } }); yield* stash('sparkler'); } },
+  } , ...EASTERLY },
+  valentine: { *heart() { const pose = { lx: -14, ly: -18, rx: 15, ry: -18, eb: 1, ll: 'front', rl: 'front' }; yield* fetch_('heart', { y: -26 }, pose); attend(6, 3, [0, 4]); yield* wait(2.6, t => { props.heart.s = 1 + .16 * Math.max(0, Math.sin(t * 8)); }); hands({ lx: -39, ly: 4, rx: 50, ry: -50, rl: 'front' }); yield* wait(1.4, () => { props.heart.x = P.rx - 2; props.heart.y = P.ry - 14; }); props.heart.x = 0; props.heart.y = -26; hands(pose); yield* wait(.3); yield* stash('heart'); } , ...POST },
+  halloween: { *pumpkin() { const pose = { lx: -27, ly: -14, rx: 28, ry: -14, eb: .8, ll: 'front', rl: 'front' }; yield* fetch_('pumpkin', { y: -18 }, pose); attend(4, 4, [0, 5]); yield* wait(1.2); hands({ lx: -30, ly: -74, rx: 32, ry: -76, eb: .5, ll: 'front', rl: 'front' }, 300); yield* wait(1.8, t => { props.pumpkin.y = (P.ly + P.ry) / 2 - 2; props.pumpkin.r = Math.sin(t * 9) * 8; R.lean = Math.sin(t * 9) * 4; }); props.pumpkin.y = -18; props.pumpkin.r = 0; R.lean = 0; hands(pose, 420); R.vhy -= 60; yield* wait(1); yield* stash('pumpkin'); } , ...SPOOK },
+  newyear: { *sparkler() { yield* fetch_('sparkler', { at: 'r', y: -4 }, { lx: -39, ly: 5, rx: 48, ry: -56, rl: 'front' }); let k = 0; yield* wait(5, t => { aim({ rx: 62 + 14 * Math.cos(t * 5), ry: -64 + 16 * Math.sin(t * 5) }, 300); attend(5, 0, [6, -4]); if ((k -= STEP) < 0) { k = .05; { const [x, y] = world('r'); stroke(x, y - 34, rand(0, 360), 3, rand(8, 16), 3, .22); } } }); yield* stash('sparkler'); }, ...WINTER, ...FIREWORKS },
   diwali: { *diya() {                                              // lights a lamp, admires it, then gets the sparkler out
     const pose = { lx: -17, ly: -21, rx: 18, ry: -21, eb: 1, ll: 'front', rl: 'front' }, d = props.diya; d.lit = 0; yield* fetch_('diya', { y: -31 }, pose); attend(4, 4, [0, 5]); yield* wait(.5);
     show('match', { at: 'r', x: -4, y: -10, r: -32 }); aim({ rx: 50, ry: -34 }, 420); attend(7, 2, [5, 1]); yield* wait(.5); aim({ rx: 26, ry: -28 }, 300); yield* wait(.45); yield* wait(.4, (t, u) => { d.lit = Math.max(.05, outBack(u)); });
     aim({ rx: 54, ry: -34 }, 420); yield* wait(.2, t => { aim({ rx: 54 + Math.sin(t * 40) * 7 }, 900); }); drop('match'); hands(pose, 320); I.face = 'glad'; attend(5, 4); yield* wait(2.2, t => { R.lean = Math.sin(t * 2.4) * 3; }); I.face = ''; R.lean = 0;
     d.lit = 0; cloud(R.x, R.y - 46, 4, 8, -30); drop('diya'); yield* SEASONAL.newyear.sparkler();
-  } },
+  } , ...LIGHTS },
   midsummer: { *lolly() {                                          // shades on, and a lolly that melts faster than he can eat it
     const cool_ = !I.king, l = props.lolly; l.melt = l.fall = 0;
     if (cool_) { yield* fetch_('specs', { at: 'r', x: -30, y: -5 }, { lx: -39, ly: 6, rx: 34, ry: -40, rl: 'front' }); hold('specs', 'r', 1); worn('specs', 'r', 260); yield* wait(.4); drop('specs'); wear({ shades: 1 }); I.due = 1; R.vhy -= 40; attend(-5, -2); yield* wait(.5); }
@@ -660,7 +1022,7 @@ const SEASONAL = {
     yield* wait(.35, (t, u) => { l.melt = .9 + .1 * u; }); { const [x, y] = world('r'); stroke(x - 4, y - 8, 120, 4, 14, 4, .35); stroke(x + 4, y - 8, 60, 4, 14, 4, .35); } attend(7, 6, [6, 4]); R.vhy += 60; yield* wait(1.1);            // plop
     attend(-2, 1, null); hands({ lx: -48, ly: -26, rx: 48, ry: -28, ll: 'front', rl: 'front' }, 420); yield* wait(.9); yield* stash('lolly');
     if (cool_ && !I.king) { hands({ lx: -39, ly: 6, rx: 28, ry: -72, rl: 'front' }, 340); yield* wait(.3); wear({ shades: 0 }); show('specs', { at: 'r' }); hold('specs', 'r', 1); I.due = 1; yield* stash('specs'); }
-  } },
+  } , ...BEACH },
   aprilfools: { *cushion() {                                       // nobody is looking...
     const pose = { lx: -24, ly: -14, rx: 28, ry: -14, eb: .8, ll: 'front', rl: 'front' }, c = props.trap; props.cushion.squash = c.squash = 0; yield* fetch_('cushion', { y: -18 }, pose); attend(4, 5, [0, 5]); yield* wait(.8);
     attend(-9, 0, [-6, 0]); yield* wait(.6); attend(9, 0, [6, 0]); yield* wait(.6); I.face = 'glad'; attend(0, 2); yield* wait(.6, t => { R.lean = Math.sin(t * 30) * 1.2; }); I.face = '';
@@ -679,7 +1041,7 @@ const SEASONAL = {
       yield* wait(.3, (t, u) => { c.lit = Math.max(.05, outBack(u)); }); R.vhy -= 90; attend(0, -3, [0, 6]); yield* wait(.7); if (n === 1) { I.cross = 1; attend(4, 4, [0, 5]); yield* wait(.8); I.cross = 0; }
     }
     I.face = 'glad'; attend(0, 1); for (const a of [-150, -120, -60, -30]) stroke(R.x, R.y - 40, a, 44, 18, 4.4, .5); yield* wait(1.8, t => { R.lean = Math.sin(t * 7) * 5; attend(Math.sin(t * 7) * 6, 2); }); I.face = ''; R.lean = 0; yield* stash('cake');
-  } },
+  } , ...PARTY },
 };
 function seasonal() {                                              // hat, weather and habits for the time of year
   season = PAGE.dataset.season || 'normal'; tip = tips[season] || null; flakes = drift[season]?.particles || []; special = SEASONAL[season] || {};
@@ -1110,7 +1472,7 @@ function finishPeek() {
 }
 function peekFromHeader() {
   if (off || still.matches || document.hidden || peekMotion || performance.now() - lastPeek < 24000) return;
-  if (queue.length || R.lock || I.dressing || I.disco || I.doze || Object.values(props).some(p => p.on) || R.mode !== 'sit') return;
+  if (queue.length || R.lock || I.dressing || I.disco || I.doze || I.scene || Object.values(props).some(p => p.on) || R.mode !== 'sit') return;
   lastPeek = performance.now();
   svg.classList.add('peeking');
   windowSlot.append(head);
@@ -1202,7 +1564,7 @@ for (const a of $$('[data-ask]')) a.addEventListener('click', () => {
 
 /* ---------- one physics step ---------- */
 const seat = () => { const a = Q.r * Math.PI / 180, top = Q.H * (1 - Q.s) - (SEAT[1] - Q.top); return [Q.x + Q.cx + Math.sin(a) * top + (SEAT[0] - Q.cx) + R.sh, Q.y + Q.base - Math.cos(a) * top - 1]; };
-const blink = () => { R.shut2 = .13; };
+const blink = () => { R.shut2 = .13; }, BLADE_H = 7;                 // his skates lift him this much
 function stepBot(dt) {
   I.away += dt; I.ph += dt; if ((I.calm -= dt) < 0) I.pokes = 0;
   R.fk = R.mode === 'free' ? R.fk || 260 : 200; if (!R.lock || R.mode !== 'free') R.point *= R.point < 1 ? 0 : 1;
@@ -1215,8 +1577,8 @@ function stepBot(dt) {
   } else if (R.mode === 'stand') {                                 // feet are pinned to the real outline of whatever he is standing on
     spring(R, 'dip', R.crouch, 520, 27, dt); if (R.dip > 25) { R.dip = 25; R.vdip = Math.min(0, R.vdip); } R.on.load = Math.max(R.on.html ? 5 : 3, R.on.load * (1 - dt * 8)); R.w += ((R.walking ? 1 : 0) - R.w) * f(18);
     const step = k => { const p = (R.gait + k) % 1, s = 37; return p < .5 ? [s * (.5 - 2 * p) * R.face, 0] : [s * (-.5 + (p - .5) * 2) * R.face, Math.sin((p - .5) * TAU) * 13]; };
-    R.y = surf(R.on, R.x - (R.tilted ? R.sway : 0)) - STAND + R.dip - R.w * Math.abs(Math.sin(R.gait * TAU)) * (R.slide ? .6 : 3.5);
-    for (const [h, b, k] of [['a', -13, 0], ['b', 13, .5]]) { const [o, up] = step(k), z = R.slide ? span(R.on) : zone(R.on), heel = R.slide ? Math.min(1, Math.max(0, Math.sin(((R.gait + k) % 1 - .5) * TAU)) * 2.4) * R.w : R.toes, out = R.kick && h === (R.kick > 0 ? 'b' : 'a') ? Math.abs(R.kick) : 0, x = clamp(R.x - R.sway + lerp(b, o, R.w), Math.min(R.x, z[0] - 7), Math.max(R.x, z[1] + 7)); R['heel' + h] = heel - out; const y = surf(R.on, x) - 10 - (R.slide ? 0 : up * R.w) - 9 * heel; pin(h, lerp(x, R.x + Math.sign(R.kick) * 42, out), lerp(y, R.y + 9, out)); }
+    R.y = surf(R.on, R.x - (R.tilted ? R.sway : 0)) - STAND + R.dip - BLADE_H * R.skate - R.w * Math.abs(Math.sin(R.gait * TAU)) * (R.slide ? .6 : 3.5) * (R.skate ? 0 : 1);
+    for (const [h, b, k] of [['a', -13, 0], ['b', 13, .5]]) { if (R.skate) { const [o, up, heel] = R.feet[h], z = span(R.on), x = R.x + o; R['heel' + h] = heel; pin(h, x, surf(R.on, up > 3 ? R.x : clamp(x, z[0] - 7, z[1] + 7)) - 10 - BLADE_H - up); continue; } const [o, up] = step(k), z = R.slide || I.scene ? span(R.on) : zone(R.on), heel = R.slide ? Math.min(1, Math.max(0, Math.sin(((R.gait + k) % 1 - .5) * TAU)) * 2.4) * R.w : R.toes, out = R.kick && h === (R.kick > 0 ? 'b' : 'a') ? Math.abs(R.kick) : 0, x = clamp(R.x - R.sway + lerp(b, o, R.w), Math.min(R.x, z[0] - 7), Math.max(R.x, z[1] + 7)); R['heel' + h] = heel - out; const y = surf(R.on, x) - 10 - (R.slide ? 0 : up * R.w) - 9 * heel; pin(h, lerp(x, R.x + Math.sign(R.kick) * 42, out), lerp(y, R.y + 9, out)); }
   }
   for (const h of ['lx', 'ly', 'rx', 'ry']) { V[h] += (R.k * (T[h] - P[h]) - 1.3 * Math.sqrt(R.k) * V[h]) * dt; P[h] += V[h] * dt; }        // hands overshoot a little, like hands do
   if (R.mode !== 'stand') for (const h of ['ax', 'ay', 'bx', 'by']) { V[h] += (R.fk * (T[h] - P[h]) - 1.4 * Math.sqrt(R.fk) * V[h]) * dt; P[h] += V[h] * dt; }
@@ -1237,12 +1599,11 @@ function stepBot(dt) {
 function stepWorld(dt) {
   for (const s of smoke) if (s.on) { s.t += dt / s.slow; s.x += s.vx * dt; s.y += s.vy * dt; s.vx *= .985; s.vy *= .985; if (s.t > .55) s.on = 0; }
   if (props.pack.on && props.pack.thrust > .1 && (I.puffT = (I.puffT || 0) - dt) < 0) { I.puffT = .06; const s = side(); cloud(R.x + s * 25, R.y + 34, rand(6, 10), rand(-40, 40), 170); }
-  const g = I.glide; if (g) { g.t += dt; const v = Math.hypot(g.vx, g.vy), lift = Math.sin(g.t * 3.1) * 420; g.vx += (-g.vy / v * lift * .3) * dt; g.vy += (90 - lift * .55 - g.vy * .5) * dt; g.x += g.vx * dt; g.y += g.vy * dt; if (g.x > bounds[1] + 60 || g.x < bounds[0] - 60 || g.t > 6) I.glide = null; }
+  const g = I.glide; if (g && !g.led) { g.t += dt; const v = Math.hypot(g.vx, g.vy), lift = Math.sin(g.t * 3.1) * 420; g.vx += (-g.vy / v * lift * .3) * dt; g.vy += (90 - lift * .55 - g.vy * .5) * dt; g.x += g.vx * dt; g.y += g.vy * dt; if (g.x > bounds[1] + 60 || g.x < bounds[0] - 60 || g.t > 6) I.glide = null; }
   for (const f of flakes) { f.v += f.sp * dt; f.p += dt; if (f.v > 1.04) { f.v = -.04; f.u = Math.random(); } }
 }
 
 /* ---------- drawing ---------- */
-const n2 = v => v.toFixed(2);
 function put(e, v) { if (e._t !== v) { e._t = v; e.setAttribute('transform', v); } }
 function see(e, on) { if (e._v !== on) { e._v = on; e.setAttribute('visibility', on ? 'inherit' : 'hidden'); } }
 const xf = b => `translate(${n2(b.x / K + b.drawn[0])} ${n2(b.y / Ky + b.drawn[1])})rotate(${n2(b.r)})scale(${n2(1 + b.s * .5)} ${(1 - b.s).toFixed(4)})translate(${-b.drawn[0]} ${-b.drawn[1]})`;
@@ -1276,6 +1637,14 @@ function draw() {
     put(arm.g, `translate(${n2(x)} ${n2(y)})rotate(${n2(a - 90)})scale(${right ? .95 : -.95} .95)`); see(arm.finger, R.point > .5 && right === (R.dir > 0 ? 1 : 0));
   }
   for (const k in props) { const p = props[k]; see(p.g, p.on); if (p.on) put(p.g, `translate(${n2(p.x + (p.at ? P[p.at + 'x'] : 0))} ${n2(p.y + (p.at ? P[p.at + 'y'] : 0))})rotate(${n2(p.r)})scale(${n2(Math.max(.01, p.s))})`); }
+  for (const e of blades) see(e, R.skate ? 1 : 0);
+  drawScenes(); see(blind, I.blind ? 1 : 0); put(blind, `translate(692 ${n2(190.6 - 19 * (I.blind === .5 ? 1 : 0))})rotate(-8)`);
+  if (props.bucket.on) see(props.bucket.load, props.bucket.full ? 1 : 0);
+  if (props.found.on) props.found.eggs.forEach((e, i) => see(e, i === props.found.which ? 1 : 0));
+  if (props.basket.on) props.basket.eggs.forEach((e, i) => see(e, i < props.basket.n ? 1 : 0));
+  if (props.letter.on) { const { one, two, big, pair } = props.letter; see(one, big > .02 ? 1 : 0); put(one, at_(pair ? -7 : 0, 1, pair ? -8 : 0, Math.max(.01, big * (pair ? .8 : 1.1)))); see(two, pair ? 1 : 0); put(two, at_(8, 3, 9, .75)); }
+  if (props.rocket.on) { const { b, fire_, burn, way } = props.rocket, l = burn * rand(26, 44); put(b, `scale(${way} 1)`); see(fire_, burn > .05 ? 1 : 0); fire_.setAttribute('d', `M-47-9Q${n2(-52 - l * .6)}-11 ${n2(-50 - l)} ${n(5)}Q${n2(-52 - l * .6)} 12-47 11Z`); }
+  if (props.boo.on) drawSheet(props.boo);
   if (props.book.on) { const f = props.book.flip || 0, a = f * Math.PI, x = 31 * Math.cos(a), y = -16 - 11 * Math.sin(a); props.book.page.setAttribute('d', f ? `M0-12Q${n2(x * .5)} ${n2(y - 7)} ${n2(x)} ${n2(y)}V${n2(y + 24)}Q${n2(x * .5)} ${n2(y + 19)} 0 14Z` : ''); }
   if (props.yoyo.on) { const l = props.yoyo.len || 14; props.yoyo.string.setAttribute('d', `M0-10V${n2(l)}`); put(props.yoyo.disc, `translate(0 ${n2(l)})rotate(${n2(props.yoyo.turn || 0)})`); }
   if (props.gift.on) put(props.gift.lid, `translate(${n2(30 * (props.gift.up || 0))} ${n2(-10 * (props.gift.up || 0))})rotate(${n2(48 * (props.gift.up || 0))})`);
@@ -1307,7 +1676,12 @@ function draw() {
     rope.setAttribute('d', `M${n2(x)} ${n2(y)}C${n2(lerp(x, ex, .3) + nx)} ${n2(lerp(y, ey, .3) + p.sag)} ${n2(lerp(x, ex, .7) - nx)} ${n2(lerp(y, ey, .7) + p.sag)} ${n2(ex)} ${n2(ey)}`);
     let D = ''; for (let i = 0; i <= 16; i++) { const [u, v] = rim(p.spin + i / 16 * TAU); D += `${i ? 'L' : 'M'}${n2(u + (i % 16 ? n(.5) : 0))} ${n2(v)}`; } loop.setAttribute('d', D);
   }
-  see(glider, !!I.glide); if (I.glide) put(glider, `translate(${n2(I.glide.x)} ${n2(I.glide.y)})rotate(${n2(Math.atan2(I.glide.vy, I.glide.vx) * 57.3)})`);
+  see(glider, !!I.glide); if (I.glide) { glider.setAttribute('fill', I.glide.love ? 'var(--pink)' : WHITE); put(glider, `translate(${n2(I.glide.x)} ${n2(I.glide.y)})rotate(${n2(Math.atan2(I.glide.vy, I.glide.vx) * 57.3)})`); }
+}
+function drawSheet({ cloth, folds, eyes_, gob, limp }) {
+  const L_ = limp ? [-43, -8] : [Math.min(-40, P.lx - 9), Math.min(4, P.ly)], R_ = limp ? [44, -8] : [Math.max(41, P.rx + 9), Math.min(4, P.ry)], c = R.hr * .9, j = Math.sin(I.ph * 5) * 2, peak = tip && season === 'halloween' ? -170 : -128, hem = 17;
+  cloth.setAttribute('d', `M${n2(c + 6)} ${n2(peak - R.hy * -1)}C${n2(c - 14)} ${n2(peak + 8)}-52-128-53-100Q-50-74 ${n2(L_[0])} ${n2(L_[1] - 10)}Q${n2(L_[0] - 7)} ${n2(L_[1] + 3)} ${n2(lerp(L_[0], -45, .6))} ${n2(lerp(L_[1] + 8, hem, .55))}L-44 ${n2(hem + j)}Q-34 5-25 ${hem + 2}Q-13 6 0 ${n2(hem + 3 - j)}Q13 6 25 ${hem + 2}Q35 5 45 ${n2(hem + j)}L${n2(lerp(R_[0], 46, .6))} ${n2(lerp(R_[1] + 8, hem, .55))}Q${n2(R_[0] + 7)} ${n2(R_[1] + 3)} ${n2(R_[0])} ${n2(R_[1] - 10)}Q50-74 53-100C52-128 ${n2(c + 26)} ${n2(peak + 8)} ${n2(c + 6)} ${n2(peak - R.hy * -1)}Z`);
+  folds.setAttribute('d', `M-24-34Q-27-14-25 2M4-40Q2-18 4 4M27-32Q30-14 27 1`); eyes_.forEach((e, i) => { put(e, at_([-24, 16][i] + c * .8 + (limp ? 0 : R.ex * .7), [-74, -79][i] + R.hy + (limp ? 0 : R.ey * .7), -7, 1, R.shut2 > 0 && !limp ? .2 : 1)); }); see(gob, I.mouth > .2 && !limp ? 1 : 0); put(gob, at_(-3 + c * .8, -56 + R.hy, -7, 1, Math.max(.1, I.mouth)));
 }
 const n = v => +rand(-v, v).toFixed(1);
 
@@ -1414,7 +1788,7 @@ if (off) shutdown(); else startup(() => life(true));
 const nav = document.querySelector('nav'), tag = document.querySelector('.pull'), root = document.documentElement, phone = matchMedia('(max-width: 700px)');
 const tellRobot = () => dispatchEvent(new Event('scroll'));          // the menu words have moved
 const isOpen = () => nav.classList.contains('open'), bar = nav.parentElement;
-let trail = 0, swiped = scrollY;
+let trail = 0, swiped = scrollY, tall = innerHeight;
 /* The thread, the tag and the flags are simulated: beads on a string, with a heavy tag tied on and a flag for each link.
    Positions are in the tag's own drawing, where the thread leaves the top of the screen at 26,0 and the tag's middle rests at 26,56. */
 const calmly = matchMedia('(prefers-reduced-motion: reduce)'), thread = tag.querySelector('.thread'), hang = tag.querySelector('.hang'), cord = nav.querySelector('.cord path'), flags = [...nav.querySelectorAll('a')];
@@ -1481,32 +1855,42 @@ function frame(t) {                                                  // drawn 30
   still = quiet ? still + 1 : 0; if (still > 12) return settle();
   if (t - drawn >= 1000 / 30 - 2) { drawn = t; show(); } raf = requestAnimationFrame(frame);
 }
-function wake() { if (!phone.matches || calmly.matches) return settle(); still = 0; if (!raf) { last = performance.now(); spare = 0; raf = requestAnimationFrame(frame); } }
+function wake() { if (!phone.matches || calmly.matches || !Number.isFinite(heart.x + heart.y)) return settle(); still = 0; if (raf && performance.now() - last > 400) { cancelAnimationFrame(raf); raf = 0; }      // the browser can drop a frame it promised, after a spell in the background
+  if (!raf) { last = performance.now(); spare = 0; raf = requestAnimationFrame(frame); } }
 function swing(push = 55) { kick(heart, push * (heart.x > 26 ? -1 : 1), 0); wake(); }
 
-/* Take hold of the tag: fling it, or pull it down like a light cord. */
+/* Take hold of the tag: tap it, fling it, or pull it down like a light cord. What the finger did is settled the moment it lifts, so the click that
+   follows, however late, is ignored. Keyboards and screen readers only send the click. */
 let swallow = 0;
+const echo = e => e.detail > 0 && performance.now() < swallow;
 const spot = e => { const r = tag.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
 tag.addEventListener('pointerdown', e => {
-  if (e.button || !phone.matches || calmly.matches) return; const [x, y] = spot(e); try { tag.setPointerCapture(e.pointerId); } catch {}
-  held = { id: e.pointerId, dx: heart.x - x, dy: heart.y - y, x: heart.x, y: heart.y + 5, sx: x, sy: y, moved: 0, pulled: 0 }; wake();
+  if (e.button || !e.isPrimary || !phone.matches || calmly.matches) return; const [x, y] = spot(e); try { tag.setPointerCapture(e.pointerId); } catch {}
+  held = { id: e.pointerId, dx: heart.x - x, dy: heart.y - y, x: heart.x, y: heart.y + 5, sx: x, sy: y, moved: 0, pulled: 0, at: performance.now() }; wake();
 });
 tag.addEventListener('pointermove', e => {
-  if (!held) { if (e.pointerType === 'mouse' && phone.matches) { kick(heart, Math.max(-8, Math.min(8, e.movementX)) * 2, 0); wake(); } return; }
-  if (e.pointerId !== held.id) return; const [x, y] = spot(e); held.moved = Math.max(held.moved, Math.hypot(x - held.sx, y - held.sy));
+  if (!held) { if (e.pointerType === 'mouse' && phone.matches) { if (speed(heart) < 400) kick(heart, Math.max(-8, Math.min(8, e.movementX)) * 2, 0); wake(); } return; }
+  if (e.pointerId !== held.id) return; if (e.pointerType === 'mouse' && !e.buttons) return drop(); const [x, y] = spot(e); held.moved = Math.max(held.moved, Math.hypot(x - held.sx, y - held.sy));
   if (held.moved > 5) { held.x = x + held.dx; held.y = y + held.dy; }
 });
 function letGo(e) {
   if (!held || e.pointerId !== held.id) return; const h = held; held = null; giveV = 0;
   const v = speed(heart); if (v > 700) { heart.px = heart.x - (heart.x - heart.px) * 700 / v; heart.py = heart.y - (heart.y - heart.py) * 700 / v; }
-  if (h.moved > 5) { swallow = performance.now() + 150; if (e.type === 'pointerup' && h.pulled > 20 && heart.y > 60) pull(!isOpen()); } wake();
+  if (e.type === 'pointerup') {
+    swallow = performance.now() + 700; const tapped = h.moved <= 5 || (h.moved < 18 && performance.now() - h.at < 500);      // a finger is never quite still
+    if (tapped || (h.pulled > 20 && heart.y > 60)) pull(!isOpen());
+  }
+  wake();
 }
-tag.addEventListener('pointerup', letGo); tag.addEventListener('pointercancel', letGo);
+function drop() { if (held) letGo({ pointerId: held.id, type: 'lost' }); }      // the finger went away without saying so
+addEventListener('pointerup', letGo); addEventListener('pointercancel', letGo); tag.addEventListener('lostpointercapture', letGo); addEventListener('blur', drop);
+addEventListener('pointerdown', () => { swallow = 0; }, true);
+document.addEventListener('visibilitychange', () => { drop(); if (!document.hidden) wake(); });
 tag.addEventListener('dragstart', e => e.preventDefault());
 /* Scrolling down rolls the menu up and sends the bar out of the way; scrolling back up brings the bar down again. */
 function rollUp() { pull(false); bar.classList.add('up'); }
 addEventListener('scroll', () => {
-  const y = Math.max(0, Math.min(scrollY, root.scrollHeight - innerHeight)), d = y - swiped; swiped = y; if (!d || !phone.matches) return;
+  const y = Math.max(0, Math.min(scrollY, root.scrollHeight - innerHeight)), d = y - swiped, same = tall === innerHeight; swiped = y; tall = innerHeight; if (!d || !same || !phone.matches) return;      // the browser's own bar sliding in or out is not a scroll
   trail = d > 0 === trail > 0 ? trail + d : d;
   if (y < 40 && d < 0) bar.classList.remove('up'); else if (trail > 14 && y > 40 && !held) rollUp(); else if (trail < -10) bar.classList.remove('up');
 }, { passive: true });
@@ -1524,9 +1908,10 @@ function pull(open) {
   giveV += 2.5; swing(35);
   tellRobot(); setTimeout(tellRobot, 460);
 }
-tag.addEventListener('click', () => { if (performance.now() < swallow) { swallow = 0; return; } pull(!isOpen()); });
+tag.addEventListener('click', e => { if (!echo(e)) pull(!isOpen()); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { pull(false); tag.focus(); } });
-document.addEventListener('click', e => { if (isOpen() && (e.target === nav || !e.target.closest('header'))) pull(false); });
+const outside = e => { if (isOpen() && !echo(e) && (e.target === nav || e.target === bar || !e.target.closest('header'))) pull(false); };
+document.addEventListener('click', outside); nav.addEventListener('click', outside);      // iPhones only send a tap on the page to something that is listening itself
 flags.forEach((a, i) => {
   const on = () => { over = i; if (isOpen()) wake(); }, away = () => { if (over === i) { over = -1; if (isOpen()) wake(); } };
   a.addEventListener('pointerenter', on); a.addEventListener('pointerleave', away);
@@ -1536,7 +1921,7 @@ flags.forEach((a, i) => {
   });
 });
 phone.addEventListener?.('change', () => { pull(false); bar.classList.remove('up'); settle(); });
-addEventListener('pageshow', e => { if (e.persisted) pull(false); });       // came back with the Back button
+addEventListener('pageshow', e => { if (e.persisted) { pull(false); settle(); } });       // came back with the Back button
 
 settle(); setTimeout(swing, 500, 45);                             // it has only just been hung up
 }

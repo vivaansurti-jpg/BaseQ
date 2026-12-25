@@ -132,6 +132,7 @@ header::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:70p
 /* The open menu hangs over the page: nothing below it moves. */
 nav{position:absolute;inset:39px 0 auto;display:block;height:0;pointer-events:none;visibility:hidden;color:var(--on-ground);transition:visibility 0s .42s}
 nav.open{height:380px;visibility:visible;transition-delay:0s}
+nav:not(.open) a{pointer-events:none}      /* on its way up it can't catch a tap meant for the page */
 header{transition:transform .32s cubic-bezier(.4,0,.2,1),z-index 0s .42s}
 header:has(nav.open){z-index:3;transition-delay:0s}      /* stays in front of the robot until the menu is back up */
 header.up{transform:translateY(calc(-100% - 48px));pointer-events:none}
