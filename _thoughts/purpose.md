@@ -86,4 +86,4 @@ For now, I want to learn, question, experiment and create.
 
 Where that eventually takes me is something I'd rather discover than predetermine.
 
-But here at BaseQ Labs, we can never end on a serious note, so here’s to curiosity, hard work and always enjoying the process!
+But here at BaseQ Labs, we can never end on a serious note, so here’s to curiosity, hard work, and always enjoying the process!
