@@ -33,7 +33,7 @@ content:
         required: true
       - name: date
         label: Date
-        description: The page shows the month and year. The newest thought comes first.
+        description: The page shows it as day/month/year. The newest thought comes first.
         type: date
         required: true
       - name: body

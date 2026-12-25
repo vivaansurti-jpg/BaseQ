@@ -9,7 +9,6 @@ import { load } from './_lib/js-yaml.mjs';
 const at = name => new URL(name, import.meta.url);
 const read = name => readFileSync(at(name), 'utf8');
 const escape = text => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const PERCHES = ['.72', '.4', '.6'];      // where Milo sits on each picture in turn
 
 // Straight quotes become curly ones, as on the rest of the site. Code is left alone.
@@ -142,12 +141,12 @@ const SIGNATURE = read('index.html').match(/<svg class="sig"[\s\S]*?<\/svg>/)[0]
 const posts = readdirSync(at('_thoughts/')).filter(file => file.endsWith('.md')).map(file => {
   const parts = /^\uFEFF?---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)([\s\S]*)$/.exec(read('_thoughts/' + file));
   if (!parts) throw Error('_thoughts/' + file + ' needs its title and date between two --- lines');
-  const data = load(parts[1]) || {}, date = /^(\d{4})-(\d\d)/.exec(data.date);
-  if (!data.title || !date || !MONTHS[date[2] - 1]) throw Error('_thoughts/' + file + ' needs a title and a date like 2026-12-25');
+  const data = load(parts[1]) || {}, date = /^(\d{4})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])/.exec(data.date);
+  if (!data.title || !date) throw Error('_thoughts/' + file + ' needs a title and a date like 2026-12-25');
   const id = file.slice(0, -3).normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   return { file, id, body: parts[2], date: String(data.date), hidden: data.hidden === true, featured: data.featured === true, signed: data.signed === true, note: data.note,
     title: curl(escape(data.title)), description: curl(escape(data.description || '')),
-    time: `<time datetime="${date[1]}-${date[2]}">${MONTHS[date[2] - 1]} ${date[1]}</time>` };
+    time: `<time datetime="${date[0]}">${date[3]}/${date[2]}/${date[1]}</time>` };
 }).filter(post => !post.hidden).sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
 const twin = posts.find((post, i) => posts.some((other, j) => j < i && other.id === post.id));
 if (twin) throw Error('Two posts would share the page thought-' + twin.id + '.html');
