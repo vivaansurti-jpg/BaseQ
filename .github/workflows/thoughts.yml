@@ -1,0 +1,39 @@
+# Runs when a thought is saved. It writes the pages, commits them, and asks GitHub Pages to publish them.
+name: Publish thoughts
+on:
+  push:
+    branches: [main]
+    paths: ['_thoughts/**', 'assets/thoughts/**', 'build-thoughts.mjs', '_lib/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: publish-thoughts
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Write the pages and publish them
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for try in 1 2 3; do
+            node build-thoughts.mjs && node sync-featured.mjs && node sync-site.mjs || exit 1
+            git add -A
+            if git diff --cached --quiet; then echo 'The pages are already up to date.'; exit 0; fi
+            git commit -q -m 'Publish thoughts'
+            if git push -q origin HEAD:main; then
+              # GitHub Pages ignores commits made by a workflow, so it has to be asked.
+              gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+              exit 0
+            fi
+            git fetch -q origin main && git reset -q --hard origin/main      # something else was saved meanwhile: start again from it
+          done
+          exit 1

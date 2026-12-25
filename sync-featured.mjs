@@ -1,6 +1,6 @@
-// Mark cards in projects.html and articles in thoughts.html with data-featured,
+// Mark cards in projects.html with data-featured, and turn on featured in a thought's own file in _thoughts,
 // then run node sync-featured.mjs. The published site needs no build tools.
-// thoughts.html holds every thought. all-research.html holds every paper, and the newest few are copied to research.html.
+// thoughts.html holds every thought, filled in by build-thoughts.mjs, so run that first. all-research.html holds every paper, and the newest few are copied to research.html.
 const LATEST = 5;
 import { readFileSync, writeFileSync } from 'node:fs';
 const read = name => readFileSync(new URL(name, import.meta.url), 'utf8');
@@ -31,6 +31,7 @@ const notes = entries('thoughts').filter(e => e.marks.includes('data-featured'))
   <i class="rule" data-perch=".73" aria-hidden="true"></i>
   <a href="thought-${e.id}.html"><span>${e.title}</span>${e.date}<b aria-hidden="true">↗</b></a>
 </li>`);
+if (!notes.length) notes.push('<li>My thoughts will appear here as I write them.</li>');
 // The first three published papers appear in the homepage preview.
 const papers = entries('research').slice(0, 3).map(e => `<li><i class="rule" data-perch=".73" aria-hidden="true"></i>
   <a href="${e.page}#${e.id}"><span>${e.title}</span>${e.date}<b aria-hidden="true">↗</b></a></li>`);

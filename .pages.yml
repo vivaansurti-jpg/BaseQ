@@ -1,0 +1,54 @@
+# What Pages CMS (app.pagescms.org) can edit: the thoughts and their pictures, nothing else.
+# Saving there commits the post, and .github/workflows/thoughts.yml turns it into a page.
+# Every setting a post can have must be listed here: saving removes the ones that aren't.
+media:
+  input: assets/thoughts
+  output: /assets/thoughts
+  extensions: [jpg, jpeg, png, webp, gif]
+  rename: safe
+  maxsize: 5MB
+content:
+  - name: thoughts
+    label: Thoughts
+    type: collection
+    path: _thoughts
+    filename: '{primary}.md'
+    subfolders: false
+    view:
+      fields: [title, date, featured, hidden]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: One line about it
+        description: Shown under the title and in the list on Thoughts.
+        type: string
+        required: true
+      - name: date
+        label: Date
+        description: The page shows the month and year. The newest thought comes first.
+        type: date
+        required: true
+      - name: body
+        label: Post
+        type: rich-text
+      - name: note
+        label: Small print
+        description: Optional. A small line at the end, for picture credits.
+        type: string
+      - name: featured
+        label: Show on the homepage
+        type: boolean
+        default: true
+      - name: hidden
+        label: Hidden
+        description: Turn on to keep it off the site while you write. The file can still be found on GitHub, because the repo is public.
+        type: boolean
+        default: false

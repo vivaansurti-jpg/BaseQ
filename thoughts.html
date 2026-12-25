@@ -79,15 +79,15 @@ if (performance.getEntriesByType?.('navigation')[0]?.type === 'reload' && !match
     </div>
   </div>
   <div class="entries">
-    <!-- Every thought is listed here, newest first: a title and one line under it. Clicking the row opens the thought on its own page, thought-its-id.html.
-         To add one: copy a thought-….html page and write it. Then copy an <article> here to the top of the list, give it the same id, and point its link at the new page.
-         Go easy on styling: <em> for titles of games and a light stress, <strong> once at most, and underlining only for links.
-         Then run node sync-featured.mjs and node sync-site.mjs. The ones marked data-featured show on the homepage.
+    <!-- Don't edit this list. Every thought is a file in _thoughts, written in Pages CMS or by hand, and build-thoughts.mjs fills in the rows, newest first.
          The page starts with the five newest, and Read more shows five more each time. The button is only there when there is more to read. -->
+    <p class="empty">I haven’t written any thoughts here yet.</p>
+    <!-- posts -->
     <article id="purpose" data-featured>
       <i class="rule" data-perch=".73" aria-hidden="true"></i>
       <a class="row" href="thought-purpose.html"><h2>Purpose</h2><p>Why BaseQ Labs exists.</p><time datetime="2026-12">Dec 2026</time><b aria-hidden="true">↗</b></a>
     </article>
+    <!-- end posts -->
   </div>
   <i class="rule" data-perch=".73" aria-hidden="true"></i>
   <div class="page-links"><button class="try more" type="button" hidden>Read more</button><a href="index.html#contact">Get in touch ↗</a></div>

@@ -13,7 +13,7 @@ h1{margin-top:calc(var(--clear) - .2em);font-size:clamp(36px,3.6vw,48px);line-he
 .rule{position:relative;display:block;height:1px;margin-top:72px;opacity:.65}
 figure{position:relative;max-width:min(var(--picture),100% - 8px);margin:72px auto 0}
 figure::before{content:"";position:absolute;inset:0;transform:translate(8px,8px);background:var(--specks),var(--pink);background-size:300px,auto;z-index:-1}
-figure>img{display:block;width:100%;height:auto}
+figure img{display:block;width:100%;height:auto}
 /* Two pictures side by side, for a before and an after. --cols sets their widths when they aren't the same shape. .small is for a narrow or a tiny picture. */
 .pair{display:grid;grid-template-columns:var(--cols,1fr 1fr);gap:28px;max-width:var(--column);margin:72px auto 0;padding-right:8px}
 .pair figure{max-width:none;margin:0}
@@ -31,6 +31,25 @@ section strong{font-weight:600}
 section a{color:var(--green);font-weight:550;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
 section a:is(:hover,:focus-visible){text-decoration-thickness:2px}      /* its one line gets a little bolder */
 h2{font-size:26px;line-height:1.25;letter-spacing:-.015em;margin-bottom:10px}
+/* What a thought can have besides plain words. */
+section h3{margin-top:1.5em;font-size:20px;font-weight:600;line-height:1.35}
+section h3 + *{margin-top:.4em}
+section h3:first-child{margin-top:0}
+section :is(ul,ol){padding-left:1.35em}
+section li + li,section li>:is(ul,ol){margin-top:.35em}
+section li::marker{color:var(--green)}
+section blockquote{padding-left:20px;border-left:3px solid var(--pink)}
+section :is(code,pre){font:.88em/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
+section :not(pre)>code{padding:.12em .35em;background:color-mix(in srgb,var(--green) 11%,transparent)}
+section pre{overflow-x:auto;padding:16px 18px;background:color-mix(in srgb,var(--green) 11%,transparent)}
+section pre code{font:inherit}
+section hr{height:1px;border:0;background:var(--green);opacity:.4}
+section table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;font-size:16px}
+section :is(th,td){padding:8px 18px 8px 0;text-align:left;vertical-align:top;border-bottom:1px solid color-mix(in srgb,var(--green) 35%,transparent)}
+section th{font-weight:600}
+section :is(ul,ol,blockquote,pre,table) + *,section * + :is(ul,ol,blockquote,pre,table){margin-top:1em}
+section * + hr,section hr + *{margin-top:1.8em}
+section li>*,section :is(thead,tbody,tr,th,td){margin-top:0}
 main .pen{display:inline-block;font-size:22px;color:var(--green)}
 /* The next one, as a row like the ones on Thoughts. */
 main>.rule{margin-top:0}      /* its dot is in site.css */
@@ -70,6 +89,8 @@ small{display:block;color:var(--soft);font-weight:400}
   .legal{font-size:calc(15px * var(--k))}
   section{font-size:calc(18px * var(--k))}
   h2{font-size:calc(26px * var(--k))}
+  section h3{font-size:calc(20px * var(--k))}
+  section table{font-size:calc(16px * var(--k))}
   main .pen{font-size:calc(22px * var(--k))}
   .next span{font-size:calc(31px * var(--k))}
   .next b{font-size:calc(28px * var(--k))}
