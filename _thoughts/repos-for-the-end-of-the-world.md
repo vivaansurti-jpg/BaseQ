@@ -22,8 +22,17 @@ If the internet went away tomorrow, most of the tools I like would go with it. A
 4. **Check the result.** It measures two things: how often the model still refuses, and how far its ordinary answers have drifted from the original.
 5. **Repeat and pick the best balance.** It does this many times with slightly different settings, looking for few refusals with little drift. The final model answers increasingly restricted requests that it would have turned down before.
 6. **Use it carefully (or not!).** With other settings, the same idea can make a model flatter you less, or get to the point sooner. But some refusals are there for good reasons, so I don't think of it as a toy.
+7. Oh, and one more thing: it just takes a few terminal commands to install and run the repo; Heretic does ALL of this for you. The commands:
 
-And what intrigues me is that it takes a whole company to build one of these models, and then one person with a gaming PC can sit down and reshape it. Unfortunately, though, on 28 November 2026, its maker, Philipp Emanuel Weidmann, posted [a goodbye](https://github.com/p-e-w/heretic/issues/601) and archived the repo. You can still read it and copy the repo, but the original has stopped moving; it has been archived, though, so get to it!
+python3 -m venv \~/heretic-env
+
+source \~/heretic-env/bin/activate
+
+pip install -U heretic-llm
+
+heretic (model name)
+
+And what intrigues me is that it takes a whole company to build one of these models, and then one person with a gaming PC can sit down and reshape it. Unfortunately, though, on 28 November 2026, its maker, Philipp Emanuel Weidmann, posted [a goodbye](https://github.com/p-e-w/heretic/issues/601) and archived the repo. You can still read it and copy the repo, but the original has stopped moving, so get to it!
 
 ![An AI agent is asked what a small Mac program does. REA opens it in a disassembler and answers: nothing, on purpose](/assets/thoughts/rea.jpg)
 
