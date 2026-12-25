@@ -62,7 +62,7 @@ Things that would previously have taken months to build can now be prototyped wi
 
 But this raises another question. If our ability to create continues to increase, what actually differentiates the things we create?
 
-I think the ability to identify interesting problems, develop original ideas and question existing systems will become increasingly important (I mean there is a reason why AI labs are now recruiting [philosophers](https://www.economist.com/science-and-technology/2026/06/24/why-big-ai-labs-are-hiring-so-many-philosophers)). Being able to build something is one thing; understanding why it deserves to exist is another.
+I think the ability to identify interesting problems, develop original ideas and question existing systems will become increasingly important (I mean there is a reason why AI labs are now [recruiting philosophers](https://www.economist.com/science-and-technology/2026/06/24/why-big-ai-labs-are-hiring-so-many-philosophers)). Being able to build something is one thing; understanding why it deserves to exist is another.
 
 At the same time, I don't think this means everything we build needs to be revolutionary. Experimentation has its own significance, particularly because we don't always know where it might lead us.
 
