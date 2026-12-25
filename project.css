@@ -32,44 +32,6 @@ section a{color:var(--green);font-weight:550;text-decoration:underline;text-deco
 section a:is(:hover,:focus-visible){text-decoration-thickness:2px}      /* its one line gets a little bolder */
 h2{font-size:26px;line-height:1.25;letter-spacing:-.015em;margin-bottom:10px}
 main .pen{display:inline-block;font-size:22px;color:var(--green)}
-/* The picture viewer. The script at the end of every page makes it. A picture fills the space between the arrows, up to one and a half times its real size. */
-figure>[role=button]{cursor:zoom-in;-webkit-tap-highlight-color:transparent}
-:root:has(.viewer[open]){overflow:hidden}
-.viewer{--side:104px;--tall:calc(100vh - 128px);position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;overscroll-behavior:contain;background:var(--ink);background:color-mix(in srgb,var(--ink) 95%,transparent);color:var(--on-ground);outline:0}
-.viewer::backdrop{background:none}
-.viewer :focus-visible{outline-color:currentColor}
-.frame{position:absolute;inset:64px var(--side);display:grid;place-items:center}
-.frame>*{display:block;width:min(100%,var(--w) * 1.5px,var(--tall) * var(--w) / var(--h));height:auto;aspect-ratio:var(--w)/var(--h);user-select:none;-webkit-user-select:none}
-.viewer button{position:absolute;width:56px;height:56px;border-radius:50%}
-.viewer button svg{display:block;width:40px;margin:auto;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}
-.shut{top:8px;right:24px}
-.step{top:calc(50% - 28px)}
-.step.back{left:24px}
-.step.on{right:24px}
-.step.back:hover svg{transform:translateX(-4px)}
-.step.on:hover svg{transform:translateX(4px)}
-.shut:hover svg{transform:scale(1.12)}
-.viewer .count{position:absolute;inset:auto 0 20px;margin:0;text-align:center;font-size:16px;font-variant-numeric:tabular-nums;pointer-events:none}
-.said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.alone :is(.step,.count){display:none}
-@supports(height:1dvh){.viewer{--tall:calc(100dvh - 128px)}}
-@media(max-width:700px){
-  .viewer{--side:12px;--tall:calc(100dvh - 160px)}
-  .frame{inset:72px var(--side) 88px}
-  .shut{right:12px}
-  .step{top:auto;bottom:16px}
-  .step.back{left:12px}
-  .step.on{right:12px}
-  .viewer .count{bottom:32px}
-}
-@media(prefers-reduced-motion:no-preference){
-  .viewer[open]{animation:viewer-in .16s ease-out}
-  .frame>*{animation:picture-in .2s ease-out}
-  .frame[data-way="1"]{--from:28px}
-  .frame[data-way="-1"]{--from:-28px}
-}
-@keyframes viewer-in{from{opacity:0}}
-@keyframes picture-in{from{opacity:0;transform:translateX(var(--from,0))}}
 /* The next one, as a row like the ones on Thoughts. */
 main>.rule{margin-top:0}      /* its dot is in site.css */
 .next{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:24px;padding-block:26px 34px;-webkit-tap-highlight-color:transparent}
