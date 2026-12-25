@@ -2,8 +2,8 @@
 title: Purpose
 description: Why BaseQ Labs exists.
 date: 2026-12-24
-featured: true
 signed: true
+featured: true
 hidden: false
 ---
 I've been thinking about purpose lately. Not necessarily the purpose of life, but the purpose behind the things we choose to do. Why do we pursue certain interests? Why do we create things? And more importantly, does everything we do need to have a purpose to begin with?
@@ -34,7 +34,7 @@ I don't necessarily want to become an expert in everything. I simply want to und
 
 I am someone who cannot tolerate uncertainty, it frightens me to my core when I’m uncertain about something, hence why I have so many systems in place.
 
-But by being curious, I begin to develop that pattern where: Curiosity —> Idea —> Creation. It is that pattern that I find calmness in the uncertainty around me. That pattern is what makes learning addictive.
+But by being curious, I begin to develop that pattern where: Curiosity —&gt; Idea —&gt; Creation. It is that pattern that I find calmness in the uncertainty around me. That pattern is what makes learning addictive.
 
 And on top of that, not everything I learn needs to contribute towards my career. Sometimes, knowing something I didn't know yesterday is rewarding enough.
 
@@ -81,3 +81,5 @@ Perhaps purpose isn't something we're supposed to establish before doing somethi
 For now, I want to learn, question, experiment and create.
 
 Where that eventually takes me is something I'd rather discover than predetermine.
+
+But here at BaseQ Labs, we can never end on a serious note, so here’s to curiosity, hard work and always enjoying the process!
