@@ -103,6 +103,7 @@ function page(post) {
     }
     flush();
   }
+  if (post.signed) section.push('<p class="signed">' + SIGNATURE + '</p>');
   if (post.note) section.push('<p class="legal">' + curl(escape(post.note)) + '</p>');
   close();
 
@@ -135,13 +136,16 @@ ${blocks.join('')}    </article>
 // The same stylesheets, at the same versions, as the project pages.
 const STYLES = read('obby.html').match(/^ *<link rel="stylesheet" href="(site|project)\.css.*$/gm).join('\n');
 
+// The signature from the footer, for posts with signed turned on.
+const SIGNATURE = read('index.html').match(/<svg class="sig"[\s\S]*?<\/svg>/)[0];
+
 const posts = readdirSync(at('_thoughts/')).filter(file => file.endsWith('.md')).map(file => {
   const parts = /^\uFEFF?---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)([\s\S]*)$/.exec(read('_thoughts/' + file));
   if (!parts) throw Error('_thoughts/' + file + ' needs its title and date between two --- lines');
   const data = load(parts[1]) || {}, date = /^(\d{4})-(\d\d)/.exec(data.date);
   if (!data.title || !date || !MONTHS[date[2] - 1]) throw Error('_thoughts/' + file + ' needs a title and a date like 2026-12-25');
   const id = file.slice(0, -3).normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  return { file, id, body: parts[2], date: String(data.date), hidden: data.hidden === true, featured: data.featured === true, note: data.note,
+  return { file, id, body: parts[2], date: String(data.date), hidden: data.hidden === true, featured: data.featured === true, signed: data.signed === true, note: data.note,
     title: curl(escape(data.title)), description: curl(escape(data.description || '')),
     time: `<time datetime="${date[1]}-${date[2]}">${MONTHS[date[2] - 1]} ${date[1]}</time>` };
 }).filter(post => !post.hidden).sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));

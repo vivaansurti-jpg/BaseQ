@@ -43,6 +43,11 @@ content:
         label: Small print
         description: Optional. A small line at the end, for picture credits.
         type: string
+      - name: signed
+        label: Sign it
+        description: Puts your signature at the end.
+        type: boolean
+        default: false
       - name: featured
         label: Show on the homepage
         type: boolean
