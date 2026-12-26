@@ -3,6 +3,7 @@ title: Repos for the end of the world
 description: Two bits of code I’d want on a hard drive if the internet went away.
 date: 2026-12-25
 note: Pictures credited to REA and Heretic. Cropped to fit.
+signed: false
 featured: true
 hidden: false
 ---
@@ -20,19 +21,19 @@ The numbers are only labels, not my personal rankings. Also, the scenario does a
 
 1. **Start with a finished model.** Heretic works on an open model, one you can download and run yourself, that has already been taught to refuse certain requests.
 2. **Find the refusal pattern.** It shows the model ordinary questions and ones it would normally refuse, then compares what happens inside. The difference points to a "refusal signal", the pattern that appears when the model is about to say no.
-3. **Turn that signal down.** Heretic makes small changes inside the model so the signal gets weaker. It isn't teaching the model anything new, only weakening a habit.
+3. **Turn that signal down.** Heretic makes small changes inside the model, so the signal gets weaker. It isn't teaching the model anything new, only weakening a habit.
 4. **Check the result.** It measures two things: how often the model still refuses, and how far its ordinary answers have drifted from the original.
 5. **Repeat and pick the best balance.** It does this many times with slightly different settings, looking for few refusals with little drift. The final model answers increasingly restricted requests that it would have turned down before.
 6. **Use it carefully (or not!).** With other settings, the same idea can make a model flatter you less, or get to the point sooner. But some refusals are there for good reasons, so I don't think of it as a toy.
 7. Oh, and one more thing: it just takes a few terminal commands to install and run the repo; Heretic does ALL of this for you. The commands:
 
-  python3 -m venv \~/heretic-env
+   python3 -m venv \~/heretic-env
 
-  source \~/heretic-env/bin/activate
+   source \~/heretic-env/bin/activate
 
-  pip install -U heretic-llm
+   pip install -U heretic-llm
 
-  heretic (model name)
+   heretic (model name)
 
 And what intrigues me is that it takes an entire company to build one of these models, and then one person with a gaming PC can sit down and reshape it according to their fancy. 
 
