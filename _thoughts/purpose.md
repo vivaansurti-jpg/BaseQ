@@ -22,7 +22,7 @@ Some of the projects I've enjoyed building the most have had very little practic
 
 A key example is [BaseQ Experimental](baseq-experimental.html), it’s a recreation of the Marvel Intro sequence that I was inspired to recreate after watching Avengers: Doomsday. I made it because I wanted to. I was not required to at all.
 
-And you’ll know when you're making something for yourself. It’s that sort of idea where you need to wake up at 2 AM to jot down in your notepad, and you keep visualising iterations of it, again and again and again, and before long it’s morning, and you can’t wait to get to creating it.
+And you’ll know when you're making something for yourself. It’s that sort of idea where you need to wake up at 2 AM to jot down in your notepad, and you keep visualising iterations of it, again and again and again. And, before long, it’s morning, and you can’t wait to get to creating it.
 
 ## **Does curiosity need a purpose?**
 
