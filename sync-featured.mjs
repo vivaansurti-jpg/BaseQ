@@ -14,6 +14,8 @@ const cards = [...read('projects.html').matchAll(/<li data-featured>([\s\S]*?)<\
     if (caption) {
       card = card.replace(/<p>(.*?)<\/p>/, `<p><span class="full-caption">$1</span><span class="short-caption">${caption}</span></p>`);
     }
+    // The homepage cards sit below the hero and biography.
+    card = card.replace(/<img (?![^>]*loading=)/g, '<img loading="lazy" ');
     return '<li>' + card.replace(/<(\/?)h2\b/g, '<$1h3') + '</li>';
   });
 const entries = name => [...read((name === 'research' ? 'all-' : '') + name + '.html').replace(/<!--[\s\S]*?-->/g, '').matchAll(/<article id="([a-z0-9-]+)"([^>]*)>[\s\S]*?<\/article>/g)]

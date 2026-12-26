@@ -1,5 +1,6 @@
 // Run node sync-site.mjs after editing the shared chrome or robot in index.html.
 // Retain inline JS and SVG so static previews work without a server.
+import { publishMetadata } from './seo.mjs';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 const file = name => new URL(name + '.html', import.meta.url);
 const read = name => readFileSync(file(name), 'utf8');
@@ -15,7 +16,8 @@ const footer = home.slice(home.indexOf('<footer class="end">')).replace(
   '<a href="changelog.html">', '<a href="index.html">Home</a><a href="changelog.html">');
 const mark = between(read('projects'), '<svg class="mark"', '</h1>');
 const thoughts = readdirSync(new URL('.', import.meta.url)).filter(f => /^thought-.+\.html$/.test(f)).map(f => f.slice(0, -5));      // one page per thought
-for (const name of ['projects', 'research', 'all-research', 'thoughts', 'buckshot', 'losers-bar', 'robot', 'amora', 'alstroemeria', 'baseq-experimental', 'chapters-and-co', 'erodium', 'jobscroll', 'mochila', 'obby', 'personalos', 'prototype-1', 'psych', 'vector', 'changelog', ...thoughts]) {
+const pages = ['projects', 'research', 'all-research', 'thoughts', 'buckshot', 'losers-bar', 'robot', 'amora', 'alstroemeria', 'baseq-experimental', 'chapters-and-co', 'erodium', 'jobscroll', 'mochila', 'obby', 'personalos', 'prototype-1', 'psych', 'vector', 'changelog', ...thoughts];
+for (const name of pages) {
   const page = read(name);
   const head = between(page, '<!','</head>').split('<script>')[0];
   const main = between(page, '<main ', '</main>') + '</main>';
@@ -31,3 +33,4 @@ for (const name of ['projects', 'research', 'all-research', 'thoughts', 'bucksho
   const end = name === 'changelog' ? footer.replace('<a href="changelog.html">Changelog</a>', '') : footer;
   writeFileSync(file(name), head + season + body + menu + layer + main + '\n' + end);
 }
+publishMetadata(pages);

@@ -3,7 +3,7 @@ name: Publish thoughts
 on:
   push:
     branches: [main]
-    paths: ['_thoughts/**', 'assets/thoughts/**', 'build-thoughts.mjs', '_lib/**']
+    paths: ['_thoughts/**', 'assets/thoughts/**', 'build-thoughts.mjs', '_lib/**', 'sync-site.mjs', 'sync-featured.mjs', 'seo.mjs', '*.html', 'film/index.html']
   workflow_dispatch:
 permissions:
   contents: write
