@@ -71,7 +71,7 @@ const marked = new Marked({
   }],
 });
 
-function page(post) {
+function page(post, next) {
   let pictures = 0, section = [];
   const blocks = [];
   const close = () => { if (section.length) blocks.push('      <section>\n' + section.map(html => '        ' + html + '\n').join('') + '      </section>\n'); section = []; };
@@ -123,8 +123,9 @@ ${STYLES}
       <p class="meta">${post.time}</p>
       <i class="rule" data-perch=".73" aria-hidden="true"></i>
 ${blocks.join('')}    </article>
-    <i class="rule" data-perch=".73" aria-hidden="true"></i>
-    <div class="page-links"><a class="try" href="thoughts.html"><span aria-hidden="true">←</span> Thoughts</a></div>
+${next ? `    <i class="rule" data-perch=".73" aria-hidden="true"></i>
+    <a class="next" href="thought-${next.id}.html"><small>Read another one?</small><span>${next.title}</span><b aria-hidden="true">→</b></a>
+` : ''}    <div class="page-links"><a class="try" href="thoughts.html"><span aria-hidden="true">←</span> Back to all thoughts</a></div>
   </main>
 `;
 }
@@ -148,7 +149,10 @@ const posts = readdirSync(at('_thoughts/')).filter(file => file.endsWith('.md'))
 const twin = posts.find((post, i) => posts.some((other, j) => j < i && other.id === post.id));
 if (twin) throw Error('Two posts would share the page thought-' + twin.id + '.html');
 
-const pages = new Map(posts.map(post => ['thought-' + post.id + '.html', page(post)]));
+const pages = new Map(posts.map((post, i) => {
+  const next = posts.length > 1 ? posts[(i + 1) % posts.length] : null;
+  return ['thought-' + post.id + '.html', page(post, next)];
+}));
 const list = read('thoughts.html'), START = '<!-- posts -->\n', from = list.indexOf(START) + START.length, to = list.indexOf('    <!-- end posts -->');
 if (from < START.length || to < from) throw Error('Check the posts markers in thoughts.html');
 const rows = posts.map(post => `    <article id="${post.id}"${post.featured ? ' data-featured' : ''}>
