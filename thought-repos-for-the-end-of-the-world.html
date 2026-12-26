@@ -125,9 +125,9 @@ if (performance.getEntriesByType?.('navigation')[0]?.type === 'reload' && !match
 </li>
 <li><p>Oh, and one more thing: it just takes a few terminal commands to install and run the repo; Heretic does ALL of this for you. The commands:</p>
 <p>python3 -m venv ~/heretic-env</p>
-<p>source ~/heretic-env/bin/activate</p>
-<p>pip install -U heretic-llm</p>
-<p>heretic (model name)</p>
+<p> source ~/heretic-env/bin/activate</p>
+<p> pip install -U heretic-llm</p>
+<p> heretic (model name)</p>
 </li>
 </ol>
         <p>And what intrigues me is that it takes an entire company to build one of these models, and then one person with a gaming PC can sit down and reshape it according to their fancy. </p>
@@ -147,7 +147,7 @@ if (performance.getEntriesByType?.('navigation')[0]?.type === 'reload' && !match
 <li>The agent returns an answer backed by evidence, down to the exact instructions it found.</li>
 <li>Use that knowledge to understand, modify or rebuild the software.</li>
 </ol>
-        <p>Heads up, it’s a pretty heavy repo, around 2 gigabytes with the entire commit history for me, so be mindful when downloading it, and it bloats up your AI’s context window pretty rapidly, around 400K gone, so KV cache in local models is lower, but I feel, for the Pros that it offers, it’s definitely one worth keeping on your disk. </p>
+        <p>Heads up, it’s a pretty heavy repo, around 2 gigabytes with the entire commit history for me, so be mindful when downloading it, and it bloats up your AI’s context window pretty rapidly, around 400K gone, so KV cache headroom for local models is lower, but I feel, for the Pros that it offers, it’s definitely one worth keeping on your disk. </p>
         <p>Everything good has a bad: REA is prone to traps, false assumptions and unexpected complexities. But if the people who built something are gone, and the documentation went with them, this might be your best shot at figuring out how it works. Definitely worth having around in case it’s the end of the world.</p>
         <p>Gotta love the open-source community! ❤️</p>
         <p class="legal">Pictures credited to REA and Heretic. Cropped to fit.</p>
