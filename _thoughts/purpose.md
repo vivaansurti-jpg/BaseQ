@@ -26,7 +26,7 @@ And you’ll know when you're making something for yourself. It’s that sort of
 
 ## **Does curiosity need a purpose?**
 
-One thing I've never particularly liked is the idea of confining yourself to a specific discipline. Being interested in law shouldn't prevent me from exploring computer science, or wanting to learn python just as being interested in technology shouldn't prevent me from exploring philosophy, psychology or design.
+One thing I've never particularly liked is the idea of confining yourself to a specific discipline. Being interested in law shouldn't prevent me from exploring computer science or wanting to learn Python, just as being interested in technology shouldn't prevent me from exploring philosophy, psychology or design.
 
 What fascinates me is how interconnected these disciplines actually are, despite how distinctly we categorise them.
 
