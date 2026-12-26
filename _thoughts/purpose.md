@@ -85,5 +85,3 @@ I want it to be somewhere I can experiment with ideas, document my thoughts, bui
 Some projects might eventually become something commercially viable. Others might remain experiments that very few people ever interact with. I'm equally comfortable with either outcome.
 
 More than anything, I want BaseQ to serve as a record of my curiosity and how it evolves over time.
-
-But here at BaseQ Labs, we can never end on a serious note, so here’s to curiosity, hard work, and always enjoying the process!
