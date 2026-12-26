@@ -29,11 +29,11 @@ The numbers are only labels, not my personal rankings. Also, the scenario does a
 
    python3 -m venv \~/heretic-env
 
-   source \~/heretic-env/bin/activate
+    source \~/heretic-env/bin/activate
 
-   pip install -U heretic-llm
+    pip install -U heretic-llm
 
-   heretic (model name)
+    heretic (model name)
 
 And what intrigues me is that it takes an entire company to build one of these models, and then one person with a gaming PC can sit down and reshape it according to their fancy. 
 
@@ -53,7 +53,7 @@ Unfortunately, though, on 28 November 2026, its maker, Philipp Emanuel Weidmann,
 4. The agent returns an answer backed by evidence, down to the exact instructions it found.
 5. Use that knowledge to understand, modify or rebuild the software.
 
-Heads up, it's a pretty heavy repo, around 2 gigabytes with the entire commit history for me, so be mindful when downloading it, and it bloats up your AI's context window pretty rapidly, around 400K gone, so KV cache in local models is lower, but I feel, for the Pros that it offers, it's definitely one worth keeping on your disk. 
+Heads up, it's a pretty heavy repo, around 2 gigabytes with the entire commit history for me, so be mindful when downloading it, and it bloats up your AI's context window pretty rapidly, around 400K gone, so KV cache headroom for local models is lower, but I feel, for the Pros that it offers, it's definitely one worth keeping on your disk. 
 
 Everything good has a bad: REA is prone to traps, false assumptions and unexpected complexities. But if the people who built something are gone, and the documentation went with them, this might be your best shot at figuring out how it works. Definitely worth having around in case it's the end of the world.
 
