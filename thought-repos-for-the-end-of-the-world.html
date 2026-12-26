@@ -111,18 +111,25 @@ if (performance.getEntriesByType?.('navigation')[0]?.type === 'reload' && !match
         <p><a href="https://github.com/p-e-w/heretic">Heretic</a> changes how an AI model behaves without training it again. You point it at a model that runs on your own computer, and by default it takes out the refusals, the part where the model says it can’t help you; this can be especially useful when trying to access certain restricted parts of the model that otherwise you would be locked out of. In a world where everything is forced to be regulated, from the knowledge that you are able to access (those who know!) to local AI models, it is refreshing to have a tool which allows you to fight back, even if it may be your own personal rebellion.</p>
         <p><strong>Heretic works as such</strong>: </p>
         <ol>
-<li><strong>Start with a finished model.</strong> Heretic works on an open model, one you can download and run yourself, that has already been taught to refuse certain requests.</li>
-<li><strong>Find the refusal pattern.</strong> It shows the model ordinary questions and ones it would normally refuse, then compares what happens inside. The difference points to a “refusal signal”, the pattern that appears when the model is about to say no.</li>
-<li><strong>Turn that signal down.</strong> Heretic makes small changes inside the model so the signal gets weaker. It isn’t teaching the model anything new, only weakening a habit.</li>
-<li><strong>Check the result.</strong> It measures two things: how often the model still refuses, and how far its ordinary answers have drifted from the original.</li>
-<li><strong>Repeat and pick the best balance.</strong> It does this many times with slightly different settings, looking for few refusals with little drift. The final model answers increasingly restricted requests that it would have turned down before.</li>
-<li><strong>Use it carefully (or not!).</strong> With other settings, the same idea can make a model flatter you less, or get to the point sooner. But some refusals are there for good reasons, so I don’t think of it as a toy.</li>
-<li>Oh, and one more thing: it just takes a few terminal commands to install and run the repo; Heretic does ALL of this for you. The commands:</li>
+<li><p><strong>Start with a finished model.</strong> Heretic works on an open model, one you can download and run yourself, that has already been taught to refuse certain requests.</p>
+</li>
+<li><p><strong>Find the refusal pattern.</strong> It shows the model ordinary questions and ones it would normally refuse, then compares what happens inside. The difference points to a “refusal signal”, the pattern that appears when the model is about to say no.</p>
+</li>
+<li><p><strong>Turn that signal down.</strong> Heretic makes small changes inside the model, so the signal gets weaker. It isn’t teaching the model anything new, only weakening a habit.</p>
+</li>
+<li><p><strong>Check the result.</strong> It measures two things: how often the model still refuses, and how far its ordinary answers have drifted from the original.</p>
+</li>
+<li><p><strong>Repeat and pick the best balance.</strong> It does this many times with slightly different settings, looking for few refusals with little drift. The final model answers increasingly restricted requests that it would have turned down before.</p>
+</li>
+<li><p><strong>Use it carefully (or not!).</strong> With other settings, the same idea can make a model flatter you less, or get to the point sooner. But some refusals are there for good reasons, so I don’t think of it as a toy.</p>
+</li>
+<li><p>Oh, and one more thing: it just takes a few terminal commands to install and run the repo; Heretic does ALL of this for you. The commands:</p>
+<p>python3 -m venv ~/heretic-env</p>
+<p>source ~/heretic-env/bin/activate</p>
+<p>pip install -U heretic-llm</p>
+<p>heretic (model name)</p>
+</li>
 </ol>
-        <p>python3 -m venv ~/heretic-env</p>
-        <p>source ~/heretic-env/bin/activate</p>
-        <p>pip install -U heretic-llm</p>
-        <p>heretic (model name)</p>
         <p>And what intrigues me is that it takes an entire company to build one of these models, and then one person with a gaming PC can sit down and reshape it according to their fancy. </p>
         <p>Unfortunately, though, on 28 November 2026, its maker, Philipp Emanuel Weidmann, posted <a href="https://github.com/p-e-w/heretic/issues/601">a goodbye</a> and archived the repo. You can still read it and copy the repo, but the original has stopped moving, so get to it!</p>
       </section>
