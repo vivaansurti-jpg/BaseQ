@@ -38,3 +38,12 @@
   .cap :is(time,span){font-size:calc(15px * var(--k))}
   .jobs p{font-size:calc(16px * var(--k))}
 }
+
+/* Temporary Projects notice */
+main:has(#closed-projects) .hero{
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;text-align:center;
+  padding-top:clamp(80px,14svh,180px);min-height:60svh;
+}
+main:has(#closed-projects) .hero>div{margin:clamp(42px,7svh,84px) 0 0}
+main:has(#closed-projects) .hero h1{margin-bottom:0}
+main:has(#closed-projects) .bot-toggle{margin-top:28px}

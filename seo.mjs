@@ -8,7 +8,7 @@ const file = path => new URL(path, import.meta.url);
 const decode = text => text.replace(/&(amp|lt|gt|quot|#39);/g,
   (_, entity) => ({amp:'&', lt:'<', gt:'>', quot:'"', '#39':"'"})[entity]);
 
-function update(path) {
+function update(path, closed) {
   const html = readFileSync(file(path), 'utf8');
   const head = html.split('</head>')[0].replace(/ *<!-- seo -->[\s\S]*?<!-- end seo -->\n/, '');
   const title = head.match(/<title>(.*?)<\/title>/)?.[1];
@@ -31,7 +31,8 @@ function update(path) {
   const metadata = [
     '<!-- seo -->',
     '<link rel="canonical" href="' + url + '">',
-    '<meta name="robots" content="index,follow,max-image-preview:large">',
+    ...(closed ? ['<meta name="robots" content="noindex">', '<meta http-equiv="refresh" content="0; url=projects.html">']
+      : ['<meta name="robots" content="index,follow,max-image-preview:large">']),
     '<meta name="theme-color" content="' + (path === 'film/index.html' ? '#000000' : '#ede9e5') + '">',
     '<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">',
     ...[16,32,96].map(n => `<link rel="icon" type="image/png" sizes="${n}x${n}" href="/favicon-${n}.png">`),
@@ -52,8 +53,13 @@ function update(path) {
   return url;
 }
 
-export function publishMetadata(pages) {
-  const urls = ['index.html', ...pages.map(name => name + '.html').sort(), 'film/index.html'].map(update);
+export function publishMetadata(pages, closedPages = []) {
+  const closed = new Set(closedPages.map(name => name + '.html'));
+  const urls = ['index.html', ...pages.map(name => name + '.html').sort(), 'film/index.html']
+    .map(path => {
+      const url = update(path, closed.has(path));
+      return closed.has(path) ? null : url;
+    }).filter(Boolean);
   writeFileSync(file('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(url => '  <url><loc>' + url + '</loc></url>').join('\n')}
