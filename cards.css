@@ -1,10 +1,8 @@
 .jobs{display:grid;list-style:none;gap:72px 32px;padding:0}
 .pic{position:relative;aspect-ratio:3/2;will-change:transform;isolation:isolate}
 .jobs>li>a{display:block;height:100%}
-.pic>img,.pic>.shot{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-select:none}
+.pic>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-select:none}
 .jobs li:nth-child(even) .pic::before{background-color:var(--print)}
-.shot svg{position:absolute;left:50%;bottom:0;height:82%;transform:translateX(-50%);overflow:visible;--bot-ink:#0c1016;--bot-paper:#ede9e5}
-.shot{overflow:hidden;position:relative;aspect-ratio:3/2}
 .cap{display:flex;align-items:baseline;gap:4px 12px;margin-top:18px}
 .cap :is(h2,h3){font:400 21px/1.2 "BaseQ Serif",Georgia,serif;letter-spacing:-.012em}
 .cap time{font-size:15px;font-weight:500;color:var(--green)}
