@@ -12,6 +12,3 @@
 .neon:hover{animation:strike .9s steps(1)}
 @keyframes strike{0%{filter:brightness(.3) saturate(.45)}12%{filter:brightness(1.25)}18%{filter:brightness(.35) saturate(.5)}38%{filter:brightness(1.1)}44%{filter:brightness(.4) saturate(.6)}58%{filter:none}66%{filter:brightness(.6)}72%{filter:none}}
 @media (prefers-reduced-motion:reduce){.neon:hover{animation:none}}
-
-.project-notice{margin:0;text-align:center;font:400 clamp(32px,4vw,52px)/1.1 "BaseQ Serif",Georgia,serif;letter-spacing:-.025em;color:var(--print)}
-.project-notice span{display:block;margin-top:14px;font:400 .7em/1.25 "BaseQ Pen",cursive;letter-spacing:0;color:var(--ink);transform:rotate(-3deg)}

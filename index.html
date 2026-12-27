@@ -145,9 +145,12 @@ if (performance.getEntriesByType?.('navigation')[0]?.type === 'reload' && !match
     </i>
     <a href="projects.html">All projects <b aria-hidden="true">↗</b></a>
   </div>
+  <ol class="jobs">
 <!-- featured projects -->
-<p class="project-notice">Coming soon. <span>Stay Ready.</span></p>
+<li><a href="buckshot.html" aria-labelledby="buckshot-title"><div class="pic" data-perch=".62" data-mood="spooked"><img loading="lazy" src="assets/buckshot.jpg" width="900" height="600" alt="The game’s badge: a grinning, hollow-eyed face holding a shotgun" draggable="false"></div><div class="cap"><h3 id="buckshot-title">Buckshot Roulette for Mac</h3><time>2026</time></div><p><span class="full-caption">An unofficial installer and launcher for Mike Klubnika’s game on macOS.</span><span class="short-caption">An unofficial macOS installer and launcher.</span></p></a></li>
+<li><a href="losers-bar.html" aria-labelledby="losers-bar-title"><div class="pic" data-perch=".4"><img loading="lazy" class="neon" src="assets/losers-bar-logo.jpg" width="1200" height="800" alt="The Loser’s Bar logo in neon tubes: Loser’s in pink, Bar and a spade in orange" draggable="false"></div><div class="cap"><h3 id="losers-bar-title">Loser’s Bar</h3><time>2026</time></div><p><span class="full-caption">A card game set in a smoky bar. I designed the visuals and built the interactions.</span><span class="short-caption">A card game set in a smoky bar.</span></p></a></li>
 <!-- end projects -->
+  </ol>
 </section>
 <section class="wrap selection" id="research" aria-labelledby="research-heading">
   <div class="section-title">
@@ -202,12 +205,12 @@ if (performance.getEntriesByType?.('navigation')[0]?.type === 'reload' && !match
       <a href="mailto:vivaan.surti@gmail.com">vivaan.surti@gmail.com</a>
       <p>Questions about a project or an idea for a collaboration? I’d love to hear from you.</p>
     </div>
-    <form class="message" action="mailto:vivaan.surti@gmail.com" method="post" enctype="text/plain" aria-label="Write a message">
+    <form class="message" method="post" autocomplete="on" aria-label="Write a message">
       <label>Your name<input name="name" autocomplete="name" required maxlength="80" pattern=".*\S.*"></label>
       <label>Your email<input name="email" type="email" autocomplete="email" required maxlength="180"></label>
       <label class="wide">Message<textarea name="message" rows="2" required maxlength="1000"></textarea></label>
       <div class="wide compose">
-        <button type="submit">Open email app <span aria-hidden="true">↗</span></button>
+        <button type="submit" disabled>Open email app <span aria-hidden="true">↗</span></button>
         <small>Review and send your draft there.</small>
       </div>
     </form>
@@ -216,6 +219,7 @@ if (performance.getEntriesByType?.('navigation')[0]?.type === 'reload' && !match
   {
     const form = document.querySelector('.message');
     const message = form.elements.message;
+    const recipient = document.querySelector('#contact a[href^="mailto:"]').href;
     let sending = false;
     message.addEventListener('input', () => message.setCustomValidity(''));
     form.addEventListener('submit', event => {
@@ -228,12 +232,13 @@ if (performance.getEntriesByType?.('navigation')[0]?.type === 'reload' && !match
       }
       const name = form.elements.namedItem('name').value.trim();
       const body = message.value.trim() + '\n\n' + name + '\n' + form.elements.email.value.trim();
-      const draft = form.action + '?subject=' + encodeURIComponent('BaseQ Labs — ' + name) + '&body=' + encodeURIComponent(body);
+      const draft = recipient + '?subject=' + encodeURIComponent('BaseQ Labs — ' + name) + '&body=' + encodeURIComponent(body);
       const open = () => { sending = false; location.href = draft; };
       // If the robot is about, he throws a paper plane first. If he isn't, the draft opens straight away.
       if (document.dispatchEvent(new CustomEvent('robot', { detail: 'send', cancelable: true }))) open();
       else { sending = true; setTimeout(open, 1000); }
     });
+    form.querySelector('button[type="submit"]').disabled = false;
   }
   </script>
   <i class="divider closing" data-perch=".3" aria-hidden="true">

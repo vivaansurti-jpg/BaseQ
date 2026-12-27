@@ -8,9 +8,7 @@ const desktopCaptions = new Map([
   ['buckshot.html', 'An unofficial macOS installer and launcher.'],
   ['losers-bar.html', 'A card game set in a smoky bar.'],
 ]);
-const projects = read('projects.html');
-const closed = projects.includes('<template id="closed-projects">');
-const cards = [...projects.matchAll(/<li data-featured>([\s\S]*?)<\/li>/g)]
+const cards = [...read('projects.html').matchAll(/<li data-featured>([\s\S]*?)<\/li>/g)]
   .map(([, card]) => {
     const caption = desktopCaptions.get(card.match(/href="([^"]+)"/)?.[1]);
     if (caption) {
@@ -20,9 +18,6 @@ const cards = [...projects.matchAll(/<li data-featured>([\s\S]*?)<\/li>/g)]
     card = card.replace(/<img (?![^>]*loading=)/g, '<img loading="lazy" ');
     return '<li>' + card.replace(/<(\/?)h2\b/g, '<$1h3') + '</li>';
   });
-const featuredProjects = closed
-  ? [projects.match(/<p class="project-notice">.*?<\/p>/)?.[0]].filter(Boolean)
-  : ['  <ol class="jobs">', ...cards, '  </ol>'];
 const entries = name => [...read((name === 'research' ? 'all-' : '') + name + '.html').replace(/<!--[\s\S]*?-->/g, '').matchAll(/<article id="([a-z0-9-]+)"([^>]*)>[\s\S]*?<\/article>/g)]
   .map(([html, id, marks], i) => ({ html, id, marks, page: (name === 'thoughts' || i < LATEST ? '' : 'all-') + name + '.html', title: html.match(/<h[23]>(.*?)<\/h[23]>/)[1], date: html.match(/<time .*?<\/time>/)[0] }));
 for (const [name, one, many] of [['research', 'paper', 'papers']]) {
@@ -47,7 +42,7 @@ const papers = entries('research').slice(0, 3).map(e => `<li><i class="rule" dat
   <a href="${e.page}#${e.id}"><span>${e.title}</span>${e.date}<b aria-hidden="true">↗</b></a></li>`);
 if (!papers.length) papers.push('<li>My research papers will appear here as I publish them.</li>');
 let html = read('index.html');
-for (const [name, items] of Object.entries({ projects: featuredProjects, research: papers, thoughts: notes })) {
+for (const [name, items] of Object.entries({ projects: cards, research: papers, thoughts: notes })) {
   const start = '<!-- featured ' + name + ' -->';
   const end = '<!-- end ' + name + ' -->';
   const from = html.indexOf(start), to = html.indexOf(end);

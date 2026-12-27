@@ -17,14 +17,11 @@ const footer = home.slice(home.indexOf('<footer class="end">')).replace(
 const mark = between(read('projects'), '<svg class="mark"', '</h1>');
 const thoughts = readdirSync(new URL('.', import.meta.url)).filter(f => /^thought-.+\.html$/.test(f)).map(f => f.slice(0, -5));      // one page per thought
 const pages = ['projects', 'research', 'all-research', 'thoughts', 'buckshot', 'losers-bar', 'robot', 'amora', 'alstroemeria', 'baseq-experimental', 'chapters-and-co', 'erodium', 'jobscroll', 'mochila', 'obby', 'personalos', 'prototype-1', 'psych', 'vector', 'changelog', ...thoughts];
-const closed = read('projects').includes('<template id="closed-projects">');
-const closedPages = [];
 for (const name of pages) {
   const page = read(name);
   const head = between(page, '<!','</head>').split('<script>')[0];
   const main = between(page, '<main ', '</main>') + '</main>';
   const topic = thoughts.includes(name) ? 'thoughts' : name.replace('all-', ''), section = ['research', 'thoughts', 'changelog'].includes(topic) ? topic : 'projects';
-  if (closed && section === 'projects' && name !== 'projects') closedPages.push(name);
   const active = name === section ? 'href="#top" aria-current="page"' : 'href="' + section + '.html" aria-current="location"';
   const menu = header.replace('href="#top" aria-current="page"', 'href="index.html"')
     .replace('href="#top"', 'href="index.html"')
@@ -36,4 +33,4 @@ for (const name of pages) {
   const end = name === 'changelog' ? footer.replace('<a href="changelog.html">Changelog</a>', '') : footer;
   writeFileSync(file(name), head + season + body + menu + layer + main + '\n' + end);
 }
-publishMetadata(pages, closedPages);
+publishMetadata(pages);
