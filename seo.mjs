@@ -2,8 +2,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const origin = 'https://baseqlabs.com/';
-const image = origin + 'assets/social-preview.png';
-const alt = 'The BQ monogram and BaseQ Labs wordmark above Projects, Research and Thoughts';
+const image = origin + 'assets/social-preview.png?v=2';
+const alt = 'The BQ monogram and BaseQ Labs wordmark';
 const file = path => new URL(path, import.meta.url);
 const decode = text => text.replace(/&(amp|lt|gt|quot|#39);/g,
   (_, entity) => ({amp:'&', lt:'<', gt:'>', quot:'"', '#39':"'"})[entity]);
