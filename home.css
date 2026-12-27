@@ -183,14 +183,6 @@
   .featured-work .full-caption{display:none}
   .featured-work .short-caption{display:inline}
   .featured-work img[src="assets/buckshot.jpg"]{padding:3%;object-fit:contain;background:black}
-  .featured-work a:is(:hover,:focus-visible) .pic::before{transform:translate(6px,6px)}
-}
-@media(min-width:1001px) and (prefers-reduced-motion:no-preference){
-  .featured-work .pic>img{transition:translate .18s ease-out}
-  .featured-work a:is(:hover,:focus-visible) .pic>img{translate:-2px -3px}
-}
-@media(min-width:1001px) and (prefers-reduced-motion:reduce){
-  .featured-work .pic::before{transition:none}
 }
 @media(max-width:360px){
   .section-title{gap:8px}

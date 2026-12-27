@@ -62,7 +62,18 @@ h1{position:relative}
 .bot-toggle i::after{content:"";position:absolute;left:2px;top:2px;width:10px;height:10px;border-radius:50%;background:currentColor;transition:transform .15s}
 .bot-toggle[aria-checked=true] i{background:var(--green);border-color:var(--green)}
 .bot-toggle[aria-checked=true] i::after{background:var(--paper);transform:translateX(12px)}
-/* Match the featured project lift and springy ink offset. */
+/* Project cards and article images share the same ink offset. */
+@media (hover:hover){
+  .pic::before,figure::before{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;visibility:hidden;
+    background:var(--specks),var(--pink);background-size:300px,auto;
+  }
+  .pic:hover::before,figure:has(img:hover)::before{visibility:visible;transform:translate(9px,9px)}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .pic::before,figure::before{transition:transform .16s cubic-bezier(.3,1.6,.5,1)}
+}
+/* Button lift and ink offset. */
 :is(main button:not(.bot-toggle), main .try, main .bot-toggle i){
   --lift:-2px -3px;
   --offset:8px 9px;

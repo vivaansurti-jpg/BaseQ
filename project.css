@@ -12,7 +12,6 @@ h1{margin-top:calc(var(--clear) - .2em);font-size:clamp(36px,3.6vw,48px);line-he
 /* On a thought: the drawn line between the date and the text, where Milo sits. */
 .rule{position:relative;display:block;height:1px;margin-top:72px;opacity:.65}
 figure{position:relative;max-width:min(var(--picture),100% - 8px);margin:72px auto 0}
-figure::before{content:"";position:absolute;inset:0;transform:translate(8px,8px);background:var(--specks),var(--pink);background-size:300px,auto;z-index:-1}
 figure img{display:block;width:100%;height:auto}
 /* Two pictures side by side, for a before and an after. --cols sets their widths when they aren't the same shape. .small is for a narrow or a tiny picture. */
 .pair{display:grid;grid-template-columns:var(--cols,1fr 1fr);gap:28px;max-width:var(--column);margin:72px auto 0;padding-right:8px}
@@ -27,6 +26,8 @@ figure.small{max-width:calc(360px * var(--k))}
 section{margin-top:36px;font-size:18px;line-height:1.62}
 section p{text-wrap:pretty}
 section p + p{margin-top:1em}
+section p.milo-prompt{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px;margin-top:8px}
+.milo-prompt .bot-toggle{flex:none}
 section strong{font-weight:600}
 section a{color:var(--green);font-weight:550;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
 section a:is(:hover,:focus-visible){text-decoration-thickness:2px}      /* its one line gets a little bolder */
