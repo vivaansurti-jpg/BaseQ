@@ -1,6 +1,8 @@
 ---
 title: Rose-coloured glasses
-description: How a project can seem almost finished before I've written a line of code, and nowhere near finished once people are using it.
+description: >-
+  How a project can seem almost finished before I've written a line of code, and
+  nowhere near finished once people are using it.
 date: 2026-12-29
 signed: false
 featured: true
@@ -14,7 +16,7 @@ I've yet to write a single line of code, but as far as I'm concerned, the diffic
 
 By Sunday evening, I'm trying to work out why the keyboard covers the button you're supposed to press.
 
-I think there's a fair bit of selective memory involved in starting a new project. Having built a few websites, I should have a reasonably good idea of how long it takes me to build one. Somehow, every new idea seems considerably simpler than the last.
+I think there's a fair bit of selective memory involved in starting a new project. Having built a few websites, I should have a reasonably good idea of how long it takes me to build one. Somehow, every new idea seems considerably simpler than the last, yet fails to appeal to me once it's been built.
 
 In fairness, if I could remember in great detail everything that went into building this website, I doubt I'd be particularly keen to build another one.
 
