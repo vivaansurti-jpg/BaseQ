@@ -97,3 +97,17 @@ small{display:block;color:var(--soft);font-weight:400}
   .next b{font-size:calc(28px * var(--k))}
   .page-links .try{font-size:calc(17px * var(--k))}
 }
+
+/* Jakob's Law comparison. The two outlines follow the brand and links in each screenshot. */
+.nav-comparison{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:2em 0 1em;text-align:center;font-size:15px}
+.nav-preview{display:block;position:relative;overflow:hidden;aspect-ratio:1.6;margin-bottom:8px;border-radius:4px;box-shadow:0 0 0 1px #173b3026}
+.nav-preview img{display:block;width:100%;max-width:none}
+.nav-preview.baseq img{width:144%;margin:-4.8% 0 0 -4.7%}
+.nav-preview::before,.nav-preview::after{content:"";position:absolute;top:var(--top);height:var(--height);border:1.5px solid #ff659f;box-shadow:0 0 0 1px #2229;border-radius:3px}
+.nav-preview::before{left:var(--brand);width:var(--brand-width)}
+.nav-preview::after{left:var(--links);width:var(--links-width)}
+.nav-preview.baseq{--top:1%;--height:7%;--brand:7%;--brand-width:16%;--links:55%;--links-width:38%}
+.nav-preview.wodniack{--top:2%;--height:10%;--brand:1%;--brand-width:7%;--links:33%;--links-width:31%}
+.nav-preview.wodniack::before,.nav-preview.wodniack::after{border-color:#fff}
+.nav-preview.lindberg{--top:6%;--height:9%;--brand:23%;--brand-width:22%;--links:66%;--links-width:11%}
+@media(max-width:640px){.nav-comparison{grid-template-columns:1fr;max-width:360px;margin-inline:auto;gap:24px}}

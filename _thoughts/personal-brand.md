@@ -110,27 +110,33 @@ I still wanted to leave room for experimentation and little moments of curiosity
 
 If somebody wants to see my work, they shouldn't have to sit through an elaborate sequence of animations to find it.
 
-## 4. The perceived similarity effect
+## 4. Familiarity and Jakob's Law
 
 Here's where a bit of psychology comes into play.
 
-The perceived similarity effect refers to the association between the similarities we believe we share with another person and the attraction or liking we feel towards them.
+[Jakob's Law](https://lawsofux.com/jakobs-law/) suggests that people prefer your website or app to work the same way as the other digital products they already use.
 
-A [2014 study published in the *International Journal of Design*](https://www.ijdesign.org/index.php/IJDesign/article/download/1504/640) surveyed 344 blog readers. The more they felt they had in common with the person writing the blog, the more willing they said they were to come back.
+Over time, we develop mental models of how websites should function. We expect certain elements to be in certain places and certain interactions to produce predictable outcomes.
 
 Which got me thinking.
 
-**If I took all the projects off my website, what would you actually know about me?**
+**How much creative freedom can I exercise before my website becomes unintuitive?**
 
-A portfolio shows somebody what you're capable of, but a personal website can also show them what you're curious about, what you value and how you think.
+I wanted BaseQ Labs to have its own identity without requiring somebody to learn an entirely new way of navigating a website.
 
-That's one of the reasons BaseQ Labs has separate Research and Thoughts sections. Somebody might arrive because they're interested in software, and discover that we share an interest in research, AI, games or design.
+There's a difference between making a website visually unfamiliar and making it functionally unfamiliar. The former can make it interesting; the latter can make it frustrating.
 
-Equally, somebody who has no interest in one of my projects might find something they resonate with in one of my [articles](thoughts.html).
+A personal website should encourage exploration, but that exploration should come from curiosity rather than confusion.
 
-[![The Research and Featured Thoughts sections of BaseQ Labs.](assets/thoughts/brand-research.jpg)](index.html#research)
+The experience can be different without the interaction feeling foreign.
 
-The aim isn't to manufacture similarities or appeal to everyone. It's to make your genuine interests visible enough that people who share them can recognise them.
+<div class="nav-comparison" role="group" aria-label="Website headers compared">
+  <a href="index.html"><span class="nav-preview baseq"><img loading="lazy" src="assets/thoughts/brand-desktop-mobile.jpg" alt="BaseQ Labs wordmark on the left and five navigation links on the right."></span>BaseQ Labs</a>
+  <a href="https://wodniack.dev/"><span class="nav-preview wodniack"><img loading="lazy" src="assets/thoughts/brand-wodniack.jpg" alt="Monogram on the left with About, Work and Contact across the top."></span>Antoine Wodniack</a>
+  <a href="https://elliotlindberg.com/"><span class="nav-preview lindberg"><img loading="lazy" src="assets/thoughts/brand-lindberg.jpg" alt="Portrait and name on the left, Writing link on the right."></span>Elliot Lindberg</a>
+</div>
+
+Similar interactions but completely different identities.
 
 ## 5. Easy and intuitive to navigate
 
