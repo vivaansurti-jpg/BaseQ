@@ -8,9 +8,7 @@ hidden: false
 ---
 To look at the world through rose-coloured glasses is to see things in a more favourable light than they actually are, often overlooking their shortcomings in the process.
 
-It's an expression generally associated with naivety, excessive optimism and a somewhat distorted perception of reality.
-
-I've always found it interesting that we're so often encouraged to take them off.
+It's an expression generally associated with naivety, excessive optimism, delusion and a somewhat distorted perception of reality.
 
 ## **Is a little delusion necessary?**
 
