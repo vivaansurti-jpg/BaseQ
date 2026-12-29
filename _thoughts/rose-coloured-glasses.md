@@ -1,37 +1,83 @@
 ---
 title: Rose-coloured glasses
-description: How a project can seem almost finished before I've written a line of code, and nowhere near finished once people are using it.
+description: Why does the future look so much better?
 date: 2026-12-29
 signed: false
 featured: true
 hidden: false
 ---
-I'm quite generous with what I think I can get done over a weekend.
+To look at the world through rose-coloured glasses is to see things in a more favourable light than they actually are, often overlooking their shortcomings in the process.
 
-By Friday evening, I've usually got a fairly good idea of what the finished product will look like. I can picture someone opening it on their phone, using it on the way to work and occasionally recommending it to a friend.
+It's an expression generally associated with naivety, excessive optimism and a somewhat distorted perception of reality.
 
-I've yet to write a single line of code, but as far as I'm concerned, the difficult bit is over.
+I've always found it interesting that we're so often encouraged to take them off.
 
-By Sunday evening, I'm trying to work out why the keyboard covers the button you're supposed to press.
+## **Is a little delusion necessary?**
 
-I think there's a fair bit of selective memory involved in starting a new project. Having built a few websites, I should have a reasonably good idea of how long it takes me to build one. Somehow, every new idea seems considerably simpler than the last.
+There's something inherently unreasonable about ambition.
 
-In fairness, if I could remember in great detail everything that went into building this website, I doubt I'd be particularly keen to build another one.
+To genuinely believe that you're capable of accomplishing something extraordinary, particularly when you've done very little to suggest that you are, requires a certain degree of confidence that is difficult to justify.
 
-What I find strange is how quickly that generosity disappears once there's something to look at.
+I occasionally find myself making plans that are considerably beyond my current capabilities. At the time, the discrepancy between what I know and what I'd need to know seems fairly inconsequential.
 
-I've gone to bed perfectly happy with the way this website looks and woken up the following morning wanting to redesign the entire thing. Occasionally, all it takes is seeing somebody else's website over breakfast.
+I'm assuming that somewhere along the way, I'll figure it out.
 
-Theirs, of course, I get to see for the first time. I know exactly which bits of mine I intended to come back to.
+Whether that's confidence, optimism or simply a gross underestimation of what's involved (I think the latter!), I'm not entirely sure.
 
-Take that person on the way to work on Monday morning. Suppose a few weeks go by and they send a message asking if there's a way to export their work.
+But I do wonder how many things people would never have attempted had they possessed an entirely accurate understanding of what they were getting themselves into.
 
-It's easy enough to spend the rest of the evening thinking about how to add an export button and miss the rather lovely implication that somebody has done enough work using something you built to want to keep it.
+## **Do we fall in love with potential?**
 
-That's probably the bit I'd have been most excited to hear about on Friday.
+I think we're particularly susceptible to seeing what we want to see when we're excited about something.
 
-I always assumed wearing rose-coloured glasses meant looking at something and thinking it was better than it actually was. In my case, I think I'm usually looking a few weeks ahead.
+A business idea becomes a successful company. A new acquaintance becomes a lifelong friend. An opportunity becomes the beginning of an entirely different life.
 
-I'd quite like to know what this website would look like to me if I could see it for the first time.
+All before very much has actually happened.
 
-I wonder how long it would take me to want to change something.
+I notice this when starting new projects. Within a few hours of having an idea, I've already imagined what the finished product looks like, who's using it and where it might eventually lead.
+
+Occasionally, the most enjoyable part of a project is the period in which it exists exclusively in my head.
+
+It's remarkably difficult to compete with something that hasn't had the opportunity to disappoint you yet.
+
+I suspect we do something similar with people, places and even ourselves.
+
+## **When did the things we wanted become ordinary?**
+
+There's probably a version of yourself from a few years ago who would be incredibly excited about certain aspects of your life today.
+
+I find that quite easy to forget.
+
+Things that once occupied a considerable amount of our imagination gradually become part of our everyday lives. The novelty wears off, our expectations adjust and something else takes their place.
+
+I sometimes wonder how much of what I currently consider unremarkable would have absolutely fascinated me at thirteen.
+
+What's particularly strange is that we spend so much time imagining how wonderful it'll be to reach a particular point in our lives, yet spend comparatively little time acknowledging when we've arrived there.
+
+We're remarkably good at moving the goalposts.
+
+## **Should we take the glasses off?**
+
+I'm not entirely sure I'd like to.
+
+I quite like the fact that people can look at an empty piece of land and imagine a home, or recognise something in someone that they haven't quite recognised in themselves.
+
+Some of my favourite things about people are a consequence of their slightly unreasonable expectations of what's possible.
+
+I've often wondered where exactly optimism ends and delusion begins.
+
+I suppose there's a considerable difference between believing that something could happen and convincing yourself that it inevitably will. Especially when you're doing very little to make it happen.
+
+I'm occasionally guilty of this myself. There's a surprising amount of satisfaction to be derived from imagining yourself accomplishing something without actually having accomplished anything at all.
+
+That’s where the analogy becomes harmful. Imagining a better future can be sufficiently gratifying in itself that we neglect to do anything about it.
+
+But, what I’m curious about is, how selectively we apply that optimism.
+
+We're incredibly generous towards the people we might become and remarkably critical of the people we currently are.
+
+We romanticise the lives we haven't lived yet and occasionally forget that we're already living parts of the lives we once romanticised.
+
+Perhaps there's nothing particularly wrong with wearing rose-coloured glasses.
+
+I just wish I remembered to look around every once in a while.
