@@ -4,7 +4,7 @@ description: Two bits of code I’d want on a hard drive if the internet went aw
 date: 2026-12-25
 note: Pictures credited to REA and Heretic. Cropped to fit.
 signed: false
-featured: true
+featured: false
 hidden: false
 ---
 If the internet went away tomorrow, most of the tools I like would go with it. A backed-up repo is different. It’s a folder with all a project’s code, so once you have a copy on your own disk, nobody can take it down. My collection is at two repos for now, but it'll keep growing as I identify repos I think might be useful to back up. 
