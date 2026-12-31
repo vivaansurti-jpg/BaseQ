@@ -10,7 +10,7 @@ I've been looking forward to 2027.
 
 I've got an absurd number of ideas and absolutely no intention of keeping things modest this year.
 
-For the past few months, I've been taking things apart, reverse-engineering systems, questioning established approaches, and working on something that has grown beyond its original scope.
+Over the past few months, I've been up to something. Reverse-engineering systems, questioning established approaches and developing a hybrid of my own.
 
 Something big is on the horizon. Closer than you think.
 
