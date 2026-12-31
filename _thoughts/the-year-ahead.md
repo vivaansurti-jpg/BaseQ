@@ -1,6 +1,6 @@
 ---
 title: The Year Ahead
-description: More software, more open-source releases, more ambitious experiments, and considerably less hesitation.
+description: So much to look forward to.
 date: 2026-12-31
 signed: false
 featured: true
