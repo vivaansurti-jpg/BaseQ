@@ -16,7 +16,7 @@ Something big is on the horizon. Closer than you think.
 
 I won't disclose what it is just yet, but I'm not building it to be another alternative in an already crowded market. I'm building it to challenge the very names that dominate it. I want to deliver something that makes people question what they've been settling for.
 
-I want it to blow minds.
+**I want it to blow minds.**
 
 There's something to prove this year. I intend to take on projects that seem unreasonable in scale, compete where I'm not expected to compete, and build things that people wouldn't expect from a single individual.
 
