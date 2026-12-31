@@ -20,7 +20,7 @@ I want it to blow minds.
 
 There's something to prove this year. I intend to take on projects that seem unreasonable in scale, compete where I'm not expected to compete, and build things that people wouldn't expect from a single individual.
 
-Why start small when the bigger problem is infinitely more interesting?
+**Why start small when the bigger problem is infinitely more interesting?**
 
 Expect more software, more open-source releases, more ambitious experiments, and considerably less hesitation. I have no interest in spending another year sitting on ideas that could be turned into something substantial.
 
