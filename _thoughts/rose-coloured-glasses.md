@@ -30,7 +30,7 @@ I think we as conscious beings are particularly susceptible to seeing what we wa
 
 You might be familiar with the concept of ‘daydreaming’, not to be confused with its very close counterpart, visualisation.
 
-A business idea becomes a successful company. A new acquaintance becomes a lifelong friend. An opportunity becomes the beginning of an entirely different life.
+You begin imagining scenarios in your head: A business idea becomes a successful company. A new acquaintance becomes a lifelong friend. An opportunity becomes the beginning of an entirely different life.
 
 All before very much has actually happened.
 
@@ -50,9 +50,9 @@ Things that once occupied a considerable amount of our imagination gradually bec
 
 I sometimes wonder how much of what I currently consider unremarkable would have absolutely fascinated me at thirteen.
 
-Yo**u know what's frustrating, though?** 
+**You know what's frustrating, though?** 
 
-We spend so much time imagining how wonderful it'll be to reach a particular point in our lives, yet spend comparatively little time acknowledging when we've arrived there.
+We spend so much time imagining how wonderful it'll be to reach a certain point in our lives, yet spend comparatively little time acknowledging when we've arrived there.
 
 We're remarkably good at moving the goalposts.
 
