@@ -30,7 +30,7 @@ I think we as conscious beings are particularly susceptible to seeing what we wa
 
 You might be familiar with the concept of ‘daydreaming’, not to be confused with its very close counterpart, visualisation.
 
-You begin imagining scenarios in your head: A business idea becomes a successful company. A new acquaintance becomes a lifelong friend. An opportunity becomes the beginning of an entirely different life.
+You begin ‘dreaming’ of certain outcomes in your head: A business idea becomes a successful company. A new acquaintance becomes a lifelong friend. An opportunity becomes the beginning of an entirely different life.
 
 All before very much has actually happened.
 
